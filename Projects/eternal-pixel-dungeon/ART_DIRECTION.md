@@ -1,14 +1,28 @@
 # Eternal Pixel Dungeon — art direction
 
-**Status:** Initial production baseline; subject to revision after the Estranged asset atlas is inspected.  
-**Genre / mood:** Dark fantasy roguelike, with a steadily intensifying descent into corruption and the supernatural.  
-**Production mode:** Autonomous iteration, maximum five successful renders per asset.
+**Status:** Brand baseline for release 0.0.0.5.  
+**Product identity:** Eternal Pixel Dungeon (EPD).  
+**Brand concept:** The Obsidian Reliquary.  
+**Core line:** The depths remember.  
+**Genre / mood:** Dark-fantasy, grid-based roguelike. Ancient, monumental, restrained and increasingly uncanny.
 
 ## Core visual identity
 
-Eternal should begin in a recognisable, physically grounded dungeon: old stone, worn masonry, damp passages, rusted iron, bones, dust and restrained torchlight. As the player descends, defeats major bosses and advances through difficulty chapters, the world becomes increasingly hostile and unnatural. Architecture can become distorted, materials can appear diseased or fossilised, and light sources can become spectral. By the later difficulties, the environment should communicate that reality itself is failing.
+Eternal Pixel Dungeon should feel like an ancient place sealed beneath the world. Its visual language is built from monumental dark stone, weathered masonry, relic metal, old bone, restrained ember light and a narrow spectral glow that draws the eye downward.
 
-The escalation must be visible in the art, not just in enemy statistics. Each chapter should still feel like the same world evolving, rather than a disconnected collection of unrelated palettes.
+The world begins physically grounded and becomes increasingly corrupted and supernatural with descent, boss victories and higher difficulty chapters. The progression must be visible in materials, lighting, silhouettes and environmental details, not only enemy statistics. Each chapter should feel like the same world changing rather than a disconnected collection of palettes.
+
+Avoid generic neon fantasy, excessive ornament, cute/cartoon proportions and visual noise that competes with tactical information.
+
+## Brand mark — the Reliquary Sigil
+
+The primary mark is a compact, symmetrical ancient descent-gate formed from dark stone and worn relic-gold, with a narrow spectral-teal light descending through its centre.
+
+- Use the mark without text for app icons and compact interface contexts.
+- Use the complete product name, **Eternal Pixel Dungeon**, in title and long-form contexts.
+- The stacked title lockup may use ETERNAL above PIXEL DUNGEON; it is still one game name.
+- Keep the symbol readable at 48px and below. Avoid fine linework, microtext and decorative clutter.
+- The master pixel-art render is submitted as Inbox/jobs/epd-brand-sigil-001.json. Only state=completed plus verified revision files means the asset is rendered. The Android vector mark is a scalable platform fallback, not proof that the Gallery render has completed.
 
 ## Pixel-art rules
 
@@ -23,29 +37,42 @@ The escalation must be visible in the art, not just in enemy statistics. Each ch
 - Keep transparent backgrounds for standalone actors, items and effects unless the brief explicitly calls for an opaque tile.
 - Never upscale or downscale a final asset with smoothing. If a size conversion is needed, use nearest-neighbour and validate the result.
 
-## Provisional palette language
-
-These are starting swatches, not a locked global palette. Individual biomes may introduce their own accents while retaining shared value and lighting logic.
+## Canonical palette
 
 | Role | Hex | Intended use |
 |---|---|---|
-| Deep ink | `#10141B` | Deepest outline and void |
-| Obsidian | `#1B2029` | Core shadows |
-| Dungeon slate | `#333B48` | Main stone |
-| Weathered stone | `#596271` | Lit masonry and edges |
-| Cold highlight | `#8793A0` | Small stone highlights |
-| Bone | `#B8B09F` | Skeletons, old remains, pale details |
-| Rust | `#8D4B3B` | Iron oxidation, wounds, old metal |
-| Ember | `#C27A49` | Fire and rare warm focal points |
-| Miasma | `#52716F` | Early corruption and toxic growth |
-| Arcane violet | `#76649B` | Magic and later supernatural accents |
+| Void | #080B11 | Deepest outline and negative space |
+| Night | #0C1119 | Primary brand background |
+| Obsidian | #111923 | Core shadows and panels |
+| Basalt | #202C38 | Main dark stone |
+| Slate | #354553 | Stone midtone |
+| Weathered stone | #566878 | Lit masonry and edges |
+| Bone | #D8C9A7 | Remains and readable light text |
+| Relic gold | #B58A4C | Primary brand accent |
+| Pale gold | #E7C98B | Small focal highlights |
+| Ember | #C66B46 | Fire, danger and rare warm points |
+| Deep teal | #245D58 | Corruption and spectral shadow |
+| Spectral teal | #4F9E8B | Secondary brand accent |
+| Pale spectral | #9AD9C2 | Rare magical highlight |
+| Late-depth violet | #76649B | Later supernatural accents |
 
 ### Progression palette
 
-1. **Early descent:** slate, muted earth, iron, bone and restrained amber.
-2. **Middle descent:** colder shadows, mould-green and miasma teal, oxidised reds and sickly highlights.
-3. **Late descent:** violet, spectral blue, bruised magenta and near-black, with carefully rationed high-energy accents.
-4. **Higher difficulties:** reuse familiar materials but progressively corrupt their hue, texture, silhouette and environmental context. Keep gameplay readability intact.
+1. **Upper depths:** slate, muted earth, iron, bone and restrained ember light.
+2. **Middle depths:** colder shadows, mould-green and miasma teal, oxidised reds and sickly highlights.
+3. **Lower depths:** spectral teal, bruised violet, near-black and carefully rationed high-energy accents.
+4. **Higher difficulties:** reuse familiar materials but progressively corrupt hue, texture, silhouette and environmental context. Keep gameplay readability intact.
+
+## Typography and interface
+
+- Use the existing crisp pixel font for in-game title and interface text.
+- Use bone or pale gold for the primary title; spectral teal is a secondary accent.
+- Secondary copy should use weathered stone, not bright white.
+- Use uppercase sparingly for short labels and the title lockup.
+- Keep gameplay information readable before decoration.
+- Use dark stone surfaces, restrained gold borders and carefully rationed teal focus states.
+- Make button states, selection, warnings and disabled states distinct without relying on colour alone.
+- Do not recolour every inherited sprite sheet indiscriminately. Rebuild related asset families coherently and validate at native scale.
 
 ## Asset families
 
