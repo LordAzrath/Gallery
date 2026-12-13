@@ -182,7 +182,8 @@ Index scans image files under Projects, reads source-job metadata where availabl
 
 - `scripts/pixel-art-studio` is the engine dispatcher and intentionally verifies its current directory.
 - `scripts/install-termux-shortcuts.sh` installs the global shell wrappers and self-locating widget launchers.
-- `Shortcut-Check` verifies expected widget scripts and managed shell entries.
+- `Shortcut-Check` verifies expected widget scripts, their launch paths and shell syntax, plus managed shell entries.
+- `scripts/test-termux-shortcuts.sh` integration-tests repeat installation, preservation of unrelated `.bashrc` content, every widget's launch directory, and global shell argument forwarding. It runs in GitHub Actions.
 - `scripts/asset_library.py` builds/searches the derived catalogue.
 - Runtime remains `pixel_art_v3.py`; schema remains `pixel-art-job/v2`.
 - Catalogue operations never modify existing assets.
