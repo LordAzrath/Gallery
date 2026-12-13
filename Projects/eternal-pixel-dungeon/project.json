@@ -2,7 +2,7 @@
   "schema": "pixel-art-project/v1",
   "name": "Eternal Pixel Dungeon",
   "slug": "eternal-pixel-dungeon",
-  "description": "Original dark-fantasy Pixel Dungeon-inspired roguelike art project. Establishes a consistent, readable asset language that becomes increasingly corrupted and otherworldly as the player descends and advances through difficulty chapters.",
+  "description": "Independent dark-fantasy, turn-based roguelike art project. The Obsidian Reliquary identity uses monumental dark stone, worn relic-gold, old bone and restrained spectral light; its world becomes increasingly corrupted and otherworldly as the player descends.",
   "created_at": "2026-12-13T18:14:00Z",
   "references_file": "REFERENCES.md",
   "review_file": "asset-review.json"
