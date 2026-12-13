@@ -35,6 +35,7 @@ write_widget "Run" run
 write_widget "Once" once
 write_widget "Index" index
 write_widget "Assets" assets
+write_widget "Preflight" preflight
 write_widget "Test" test
 write_widget "Check" check
 write_widget "Status" status
