@@ -5,7 +5,7 @@ This is the user's own Android/Termux pixel-art engine. It is the preferred prod
 ## Read first
 1. Read `AGENTS.md` and `README.md`.
 2. Repository: https://github.com/LordAzrath/Gallery
-3. Termux checkout: `~/pixel-art-v2`; V1 at `~/pixel-art-v1` must remain untouched.
+3. Termux checkout: `~/pixel-art-engine` (permanent checkout path).
 4. Use `pixel_art_v3.py` on branch `v3-development`. It accepts existing `pixel-art-job/v2` jobs.
 5. Read the renderer and at least one valid example job before authoring unfamiliar operations.
 
