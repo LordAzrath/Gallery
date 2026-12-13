@@ -139,7 +139,8 @@ def search_assets(catalog: dict, query: str = "", project: str = "", tag: str = 
         haystack = " ".join([asset.get("name", ""), asset.get("project", ""),
             asset.get("project_slug", ""), asset.get("role", ""), asset.get("asset_type") or "",
             " ".join(asset.get("tags", [])), asset.get("path", ""),
-            " ".join(asset.get("palette", [])), str(asset.get("width") or ""),\n            str(asset.get("height") or ""), str(asset.get("width") or "") + "x" + str(asset.get("height") or "")]).lower()
+            " ".join(asset.get("palette", [])), str(asset.get("width") or ""),
+            str(asset.get("height") or ""), str(asset.get("width") or "") + "x" + str(asset.get("height") or "")]).lower()
         if terms and not all(term in haystack for term in terms): continue
         if project and project.lower() not in (asset.get("project_slug", "") + " " + asset.get("project", "")).lower(): continue
         if tag and tag.lower() not in asset.get("tags", []): continue
