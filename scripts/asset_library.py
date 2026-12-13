@@ -68,6 +68,8 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
         project_meta = json.loads((project_dir / "project.json").read_text("utf-8")) if (project_dir / "project.json").is_file() else {}
     except (OSError, json.JSONDecodeError):
         project_meta = {}
+    if not isinstance(project_meta, dict):
+        project_meta = {}
     project_name = str(source.get("project") or project_meta.get("name") or project_slug.replace("-", " ").title())
     frame_name = frame_name_from_path(path)
     role = role_for(path)
