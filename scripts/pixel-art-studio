@@ -14,6 +14,13 @@ COMMAND=$(printf '%s' "$COMMAND" | tr '[:upper:]' '[:lower:]' | tr '_' '-')
 need_python() {
   command -v python >/dev/null 2>&1 || { echo "Python is missing. Install Python 3 in Termux."; exit 2; }
 }
+credential_path() {
+  if [ -f config.json ] && command -v python >/dev/null 2>&1; then
+    python -c 'import json; from pathlib import Path; c=json.load(open("config.json")); print(Path(c.get("token_file", "~/.config/pixel-art-studio/github.env")).expanduser())'
+  else
+    printf '%s\\n' "$HOME/.config/pixel-art-studio/github.env"
+  fi
+}
 case "$COMMAND" in
   help|-h|--help)
     cat <<EOF
@@ -81,8 +88,9 @@ EOF
     git status --short --branch
     printf 'Runner: '; [ -f pixel_art_v3.py ] && echo present || echo MISSING
     printf 'Config: '; [ -f config.json ] && echo present || echo MISSING
+    TOKEN_FILE=$(credential_path)
     printf 'Credential file: '
-    if [ -f "$HOME/.config/pixel-art-studio/github.env" ]; then echo present; else echo missing; fi
+    if [ -f "$TOKEN_FILE" ]; then echo present; else echo missing; fi
     ;;
   version)
     printf 'Pixel Art Studio workflow: V4\nPhone runtime: V3 (pixel_art_v3.py)\nJob schema: pixel-art-job/v2\nCommit: '
@@ -97,8 +105,9 @@ EOF
     printf 'Pillow: '; if python -c 'import PIL' >/dev/null 2>&1; then python -c 'import PIL; print(PIL.__version__)'; else echo MISSING; fi
     printf 'Runner: '; [ -f pixel_art_v3.py ] && echo present || echo MISSING
     printf 'Config: '; [ -f config.json ] && echo present || echo MISSING
-    printf 'Credential: '; if [ -f "$HOME/.config/pixel-art-studio/github.env" ]; then echo present; else echo MISSING; fi
-    if [ -f config.json ]; then
+    TOKEN_FILE=$(credential_path)
+    printf 'Credential file: '; if [ -f "$TOKEN_FILE" ]; then echo present; else echo MISSING; fi
+    if [ -f config.json ] && command -v python >/dev/null 2>&1; then
       python -c 'import json; c=json.load(open("config.json")); print("GitHub repository: %s/%s" % (c.get("owner","LordAzrath"),c.get("repo","Gallery")))'
     fi
     ;;
