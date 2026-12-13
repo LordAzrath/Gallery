@@ -5,11 +5,11 @@ Android/Termux pixel-art production with a GitHub inbox/outbox. V3 is backward-c
 
 ## Install / update
 
-V2 users should preserve their existing checkout and credentials. In Termux:
+The permanent Termux checkout is `~/pixel-art-engine`. To update:
 
-    cd ~/pixel-art-v2
+    cd ~/pixel-art-engine
     git fetch origin
-    git checkout v3-development
+    git switch v3-development
     git pull --ff-only origin v3-development
     python pixel_art_v3.py
 
@@ -37,7 +37,7 @@ ChatGPT writes JSON to `Inbox/jobs/`. Termux polls once per second, validates an
 - `--render FILE --output DIR`: render a local job without GitHub.
 - Ctrl+C: graceful stop.
 
-The V2 engine remains available as `pixel_art_v2.py`. V1 at `~/pixel-art-v1` is not touched.
+The V2-compatible renderer remains as `pixel_art_v2.py` because V3 reuses its job schema and drawing code. It is an internal compatibility module, not a separate engine installation.
 
 ## Security
 
