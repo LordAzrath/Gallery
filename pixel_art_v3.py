@@ -17,8 +17,10 @@ def verified_put_bytes(self, path, data, message):
     if hashlib.sha256(remote).digest() != hashlib.sha256(data).digest():
         raise RuntimeError('Remote checksum mismatch: ' + path)
 
+original_render_job = core.render_job
+
 def verified_render_job(job, output_dir):
-    result = core.render_job(job, output_dir)
+    result = original_render_job(job, output_dir)
     directory = Path(output_dir)
     for name in result['files']:
         path = directory / name
