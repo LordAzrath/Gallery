@@ -76,6 +76,8 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
     tags.update(part for part in slugify(asset_label).split("-") if part)
     asset_type = str(metadata.get("asset_type") or source.get("asset_type") or "")
     status = str(metadata.get("status") or source.get("status") or "unreviewed").strip().lower()
+    iteration = metadata.get("iteration") if type(metadata.get("iteration")) is int else None
+    mode = str(metadata.get("mode") or "").strip().lower()
     if asset_type: tags.add(slugify(asset_type))
     palette = source.get("palette") if isinstance(source.get("palette"), dict) else {}
     colors = sorted({str(value).upper() for value in palette.values()
@@ -88,7 +90,7 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
     record = {
         "asset_id": asset_id, "name": f"{project_name} — {asset_label}",
         "project": project_name, "project_slug": project_slug, "revision": revision,
-        "role": role, "asset_type": asset_type or None, "status": status, "tags": sorted(tags),
+        "role": role, "asset_type": asset_type or None, "status": status,\n        "iteration": iteration, "mode": mode or None, "tags": sorted(tags),
         "path": relative, "recommended_export_name": recommended_name,
         "bytes": path.stat().st_size, "sha256": digest, "palette": colors,
     }
