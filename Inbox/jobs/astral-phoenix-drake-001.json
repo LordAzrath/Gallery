@@ -1,0 +1,2076 @@
+{
+  "schema": "pixel-art-job/v2",
+  "job_id": "astral-phoenix-drake-001",
+  "project": "Astral Phoenix Drake",
+  "revision": 1,
+  "canvas": {
+    "width": 128,
+    "height": 160,
+    "background": "#090D20"
+  },
+  "palette": {
+    "void": "#090D20",
+    "night": "#111A38",
+    "deep": "#182750",
+    "blue": "#254B78",
+    "teal": "#36D6D0",
+    "ice": "#9AF8F0",
+    "cyan": "#4CBFE8",
+    "violet": "#7956C8",
+    "lilac": "#B69AF4",
+    "magenta": "#D36FEA",
+    "gold": "#F5C96A",
+    "pale": "#FFF1C6",
+    "white": "#FFFFFF",
+    "silver": "#B9D6E8",
+    "scale": "#263D62",
+    "scale2": "#3F628C",
+    "shadow": "#11172B",
+    "flame": "#FFB85C",
+    "ember": "#F07865",
+    "stone": "#52617D",
+    "stone2": "#8292A8",
+    "darkstone": "#283653",
+    "cloud": "#465D89"
+  },
+  "frames": [
+    {
+      "name": "astral-drake",
+      "layers": [
+        {
+          "name": "Starfield and aura",
+          "opacity": 255,
+          "operations": [
+            {
+              "op": "rect",
+              "x1": 0,
+              "y1": 0,
+              "x2": 127,
+              "y2": 159,
+              "color": "$void",
+              "fill": true
+            },
+            {
+              "op": "ellipse",
+              "x1": 13,
+              "y1": 12,
+              "x2": 116,
+              "y2": 143,
+              "color": "$night",
+              "fill": false,
+              "width": 2
+            },
+            {
+              "op": "pixel",
+              "x": 11,
+              "y": 7,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 48,
+              "y": 60,
+              "color": "$violet"
+            },
+            {
+              "op": "pixel",
+              "x": 85,
+              "y": 113,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 122,
+              "y": 12,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 35,
+              "y": 65,
+              "color": "$ice"
+            }
+          ]
+        },
+        {
+          "name": "Wings and tail",
+          "opacity": 255,
+          "operations": [
+            {
+              "op": "pixel",
+              "x": 72,
+              "y": 118,
+              "color": "$violet"
+            },
+            {
+              "op": "pixel",
+              "x": 109,
+              "y": 17,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 22,
+              "y": 70,
+              "color": "$violet"
+            },
+            {
+              "op": "pixel",
+              "x": 59,
+              "y": 123,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 96,
+              "y": 22,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 9,
+              "y": 75,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 46,
+              "y": 128,
+              "color": "$violet"
+            },
+            {
+              "op": "pixel",
+              "x": 83,
+              "y": 27,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 120,
+              "y": 80,
+              "color": "$violet"
+            },
+            {
+              "op": "pixel",
+              "x": 33,
+              "y": 133,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 70,
+              "y": 32,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 107,
+              "y": 85,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 20,
+              "y": 138,
+              "color": "$violet"
+            }
+          ]
+        },
+        {
+          "name": "Armoured body and head",
+          "opacity": 255,
+          "operations": [
+            {
+              "op": "pixel",
+              "x": 57,
+              "y": 37,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 94,
+              "y": 90,
+              "color": "$violet"
+            },
+            {
+              "op": "pixel",
+              "x": 7,
+              "y": 143,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 44,
+              "y": 42,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 81,
+              "y": 95,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 118,
+              "y": 148,
+              "color": "$violet"
+            },
+            {
+              "op": "pixel",
+              "x": 31,
+              "y": 47,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 68,
+              "y": 100,
+              "color": "$violet"
+            },
+            {
+              "op": "pixel",
+              "x": 105,
+              "y": 153,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 18,
+              "y": 52,
+              "color": "$gold"
+            },
+            {
+              "op": "ellipse",
+              "x1": 25,
+              "y1": 26,
+              "x2": 105,
+              "y2": 130,
+              "color": "$violet",
+              "fill": false,
+              "width": 2
+            },
+            {
+              "op": "ellipse",
+              "x1": 31,
+              "y1": 31,
+              "x2": 99,
+              "y2": 124,
+              "color": "$teal",
+              "fill": false,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  49,
+                  70
+                ],
+                [
+                  20,
+                  40
+                ],
+                [
+                  5,
+                  20
+                ],
+                [
+                  11,
+                  52
+                ],
+                [
+                  2,
+                  62
+                ],
+                [
+                  25,
+                  65
+                ],
+                [
+                  12,
+                  84
+                ],
+                [
+                  39,
+                  91
+                ],
+                [
+                  55,
+                  88
+                ]
+              ],
+              "color": "$violet",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  50,
+                  73
+                ],
+                [
+                  20,
+                  44
+                ],
+                [
+                  11,
+                  31
+                ],
+                [
+                  17,
+                  58
+                ],
+                [
+                  9,
+                  64
+                ],
+                [
+                  32,
+                  68
+                ],
+                [
+                  20,
+                  80
+                ],
+                [
+                  45,
+                  84
+                ]
+              ],
+              "color": "$blue",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  51,
+                  78
+                ],
+                [
+                  31,
+                  56
+                ],
+                [
+                  23,
+                  47
+                ],
+                [
+                  29,
+                  69
+                ],
+                [
+                  24,
+                  76
+                ],
+                [
+                  47,
+                  88
+                ]
+              ],
+              "color": "$teal",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  77,
+                  70
+                ],
+                [
+                  107,
+                  39
+                ],
+                [
+                  123,
+                  16
+                ],
+                [
+                  118,
+                  51
+                ],
+                [
+                  127,
+                  62
+                ],
+                [
+                  103,
+                  66
+                ],
+                [
+                  118,
+                  84
+                ],
+                [
+                  88,
+                  92
+                ],
+                [
+                  73,
+                  88
+                ]
+              ],
+              "color": "$violet",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  78,
+                  73
+                ],
+                [
+                  108,
+                  44
+                ],
+                [
+                  117,
+                  29
+                ],
+                [
+                  111,
+                  58
+                ],
+                [
+                  120,
+                  64
+                ],
+                [
+                  96,
+                  69
+                ],
+                [
+                  109,
+                  80
+                ],
+                [
+                  83,
+                  85
+                ]
+              ],
+              "color": "$blue",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  77,
+                  79
+                ],
+                [
+                  98,
+                  57
+                ],
+                [
+                  107,
+                  46
+                ],
+                [
+                  101,
+                  69
+                ],
+                [
+                  106,
+                  76
+                ],
+                [
+                  81,
+                  89
+                ]
+              ],
+              "color": "$teal",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  48,
+                  91
+                ],
+                [
+                  23,
+                  82
+                ],
+                [
+                  9,
+                  91
+                ],
+                [
+                  24,
+                  96
+                ],
+                [
+                  10,
+                  108
+                ],
+                [
+                  37,
+                  109
+                ],
+                [
+                  51,
+                  116
+                ]
+              ],
+              "color": "$blue",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  47,
+                  96
+                ],
+                [
+                  27,
+                  89
+                ],
+                [
+                  18,
+                  94
+                ],
+                [
+                  34,
+                  100
+                ],
+                [
+                  23,
+                  105
+                ],
+                [
+                  47,
+                  110
+                ]
+              ],
+              "color": "$ice",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  80,
+                  92
+                ],
+                [
+                  105,
+                  81
+                ],
+                [
+                  120,
+                  91
+                ],
+                [
+                  104,
+                  98
+                ],
+                [
+                  119,
+                  108
+                ],
+                [
+                  91,
+                  111
+                ],
+                [
+                  77,
+                  117
+                ]
+              ],
+              "color": "$blue",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  81,
+                  97
+                ],
+                [
+                  101,
+                  89
+                ],
+                [
+                  111,
+                  94
+                ],
+                [
+                  96,
+                  101
+                ],
+                [
+                  107,
+                  106
+                ],
+                [
+                  81,
+                  111
+                ]
+              ],
+              "color": "$ice",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 70,
+              "y1": 105,
+              "x2": 82,
+              "y2": 128,
+              "color": "$scale",
+              "width": 10
+            },
+            {
+              "op": "line",
+              "x1": 82,
+              "y1": 128,
+              "x2": 101,
+              "y2": 139,
+              "color": "$scale2",
+              "width": 8
+            },
+            {
+              "op": "line",
+              "x1": 101,
+              "y1": 139,
+              "x2": 116,
+              "y2": 130,
+              "color": "$violet",
+              "width": 6
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  110,
+                  128
+                ],
+                [
+                  121,
+                  117
+                ],
+                [
+                  124,
+                  132
+                ],
+                [
+                  120,
+                  145
+                ],
+                [
+                  108,
+                  139
+                ]
+              ],
+              "color": "$gold",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  112,
+                  130
+                ],
+                [
+                  120,
+                  123
+                ],
+                [
+                  121,
+                  133
+                ],
+                [
+                  116,
+                  139
+                ]
+              ],
+              "color": "$ice",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "ellipse",
+              "x1": 43,
+              "y1": 63,
+              "x2": 89,
+              "y2": 117,
+              "color": "$shadow",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "ellipse",
+              "x1": 46,
+              "y1": 65,
+              "x2": 86,
+              "y2": 112,
+              "color": "$scale",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "ellipse",
+              "x1": 50,
+              "y1": 68,
+              "x2": 82,
+              "y2": 108,
+              "color": "$scale2",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  51,
+                  81
+                ],
+                [
+                  67,
+                  73
+                ],
+                [
+                  83,
+                  81
+                ],
+                [
+                  79,
+                  102
+                ],
+                [
+                  65,
+                  111
+                ],
+                [
+                  49,
+                  100
+                ]
+              ],
+              "color": "$scale",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  55,
+                  84
+                ],
+                [
+                  68,
+                  78
+                ],
+                [
+                  78,
+                  84
+                ],
+                [
+                  74,
+                  99
+                ],
+                [
+                  64,
+                  104
+                ],
+                [
+                  54,
+                  96
+                ]
+              ],
+              "color": "$silver",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 54,
+              "y1": 91,
+              "x2": 74,
+              "y2": 95,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 58,
+              "y1": 100,
+              "x2": 73,
+              "y2": 103,
+              "color": "$teal",
+              "width": 2
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  65,
+                  76
+                ],
+                [
+                  75,
+                  61
+                ],
+                [
+                  84,
+                  48
+                ],
+                [
+                  95,
+                  43
+                ],
+                [
+                  103,
+                  49
+                ],
+                [
+                  98,
+                  63
+                ],
+                [
+                  88,
+                  72
+                ],
+                [
+                  82,
+                  87
+                ]
+              ],
+              "color": "$shadow",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  68,
+                  74
+                ],
+                [
+                  77,
+                  60
+                ],
+                [
+                  86,
+                  49
+                ],
+                [
+                  97,
+                  47
+                ],
+                [
+                  100,
+                  53
+                ],
+                [
+                  94,
+                  64
+                ],
+                [
+                  84,
+                  74
+                ],
+                [
+                  78,
+                  84
+                ]
+              ],
+              "color": "$scale2",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  78,
+                  67
+                ],
+                [
+                  88,
+                  56
+                ],
+                [
+                  97,
+                  53
+                ],
+                [
+                  94,
+                  61
+                ],
+                [
+                  85,
+                  72
+                ]
+              ],
+              "color": "$silver",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  89,
+                  54
+                ],
+                [
+                  99,
+                  47
+                ],
+                [
+                  111,
+                  49
+                ],
+                [
+                  119,
+                  58
+                ],
+                [
+                  111,
+                  66
+                ],
+                [
+                  98,
+                  66
+                ],
+                [
+                  91,
+                  61
+                ]
+              ],
+              "color": "$scale",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  98,
+                  57
+                ],
+                [
+                  111,
+                  55
+                ],
+                [
+                  119,
+                  59
+                ],
+                [
+                  112,
+                  65
+                ],
+                [
+                  100,
+                  64
+                ]
+              ],
+              "color": "$silver",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  110,
+                  61
+                ],
+                [
+                  124,
+                  65
+                ],
+                [
+                  114,
+                  71
+                ],
+                [
+                  102,
+                  67
+                ]
+              ],
+              "color": "$scale2",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  115,
+                  66
+                ],
+                [
+                  126,
+                  69
+                ],
+                [
+                  117,
+                  73
+                ],
+                [
+                  109,
+                  70
+                ]
+              ],
+              "color": "$gold",
+              "fill": true,
+              "width": 1
+            }
+          ]
+        },
+        {
+          "name": "Scale and feather detail",
+          "opacity": 255,
+          "operations": [
+            {
+              "op": "pixel",
+              "x": 111,
+              "y": 58,
+              "color": "$void"
+            },
+            {
+              "op": "pixel",
+              "x": 112,
+              "y": 57,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 120,
+              "y": 66,
+              "color": "$ember"
+            },
+            {
+              "op": "line",
+              "x1": 99,
+              "y1": 49,
+              "x2": 94,
+              "y2": 36,
+              "color": "$gold",
+              "width": 3
+            },
+            {
+              "op": "line",
+              "x1": 94,
+              "y1": 36,
+              "x2": 87,
+              "y2": 29,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 94,
+              "y1": 37,
+              "x2": 98,
+              "y2": 27,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 107,
+              "y1": 49,
+              "x2": 111,
+              "y2": 35,
+              "color": "$gold",
+              "width": 3
+            },
+            {
+              "op": "line",
+              "x1": 111,
+              "y1": 35,
+              "x2": 120,
+              "y2": 29,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 111,
+              "y1": 36,
+              "x2": 108,
+              "y2": 25,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  95,
+                  48
+                ],
+                [
+                  99,
+                  37
+                ],
+                [
+                  104,
+                  47
+                ],
+                [
+                  109,
+                  34
+                ],
+                [
+                  114,
+                  48
+                ],
+                [
+                  108,
+                  52
+                ]
+              ],
+              "color": "$lilac",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "pixel",
+              "x": 104,
+              "y": 43,
+              "color": "$white"
+            },
+            {
+              "op": "line",
+              "x1": 54,
+              "y1": 102,
+              "x2": 47,
+              "y2": 118,
+              "color": "$scale",
+              "width": 6
+            },
+            {
+              "op": "line",
+              "x1": 47,
+              "y1": 118,
+              "x2": 39,
+              "y2": 123,
+              "color": "$silver",
+              "width": 3
+            },
+            {
+              "op": "line",
+              "x1": 39,
+              "y1": 123,
+              "x2": 35,
+              "y2": 119,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 77,
+              "y1": 103,
+              "x2": 83,
+              "y2": 119,
+              "color": "$scale",
+              "width": 6
+            },
+            {
+              "op": "line",
+              "x1": 83,
+              "y1": 119,
+              "x2": 92,
+              "y2": 123,
+              "color": "$silver",
+              "width": 3
+            },
+            {
+              "op": "line",
+              "x1": 92,
+              "y1": 123,
+              "x2": 97,
+              "y2": 119,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 58,
+              "y1": 112,
+              "x2": 57,
+              "y2": 127,
+              "color": "$scale2",
+              "width": 4
+            },
+            {
+              "op": "line",
+              "x1": 57,
+              "y1": 127,
+              "x2": 51,
+              "y2": 131,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 78,
+              "y1": 111,
+              "x2": 76,
+              "y2": 126,
+              "color": "$scale2",
+              "width": 4
+            },
+            {
+              "op": "line",
+              "x1": 76,
+              "y1": 126,
+              "x2": 82,
+              "y2": 131,
+              "color": "$gold",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 53,
+              "y1": 84,
+              "x2": 76,
+              "y2": 86,
+              "color": "$pale",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 55,
+              "y1": 88,
+              "x2": 77,
+              "y2": 90,
+              "color": "$pale",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 57,
+              "y1": 92,
+              "x2": 78,
+              "y2": 94,
+              "color": "$pale",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 59,
+              "y1": 96,
+              "x2": 79,
+              "y2": 98,
+              "color": "$pale",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 61,
+              "y1": 100,
+              "x2": 80,
+              "y2": 102,
+              "color": "$pale",
+              "width": 1
+            },
+            {
+              "op": "pixel",
+              "x": 51,
+              "y": 72,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 79,
+              "y": 77,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 58,
+              "y": 72,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 82,
+              "y": 77,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 65,
+              "y": 72,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 85,
+              "y": 77,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 72,
+              "y": 72,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 88,
+              "y": 77,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 54,
+              "y": 78,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 79,
+              "y": 82,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 61,
+              "y": 78,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 82,
+              "y": 82,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 68,
+              "y": 78,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 85,
+              "y": 82,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 75,
+              "y": 78,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 88,
+              "y": 82,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 51,
+              "y": 84,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 79,
+              "y": 87,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 58,
+              "y": 84,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 82,
+              "y": 87,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 65,
+              "y": 84,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 85,
+              "y": 87,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 72,
+              "y": 84,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 88,
+              "y": 87,
+              "color": "$teal"
+            }
+          ]
+        },
+        {
+          "name": "Arcane magic and particles",
+          "opacity": 255,
+          "operations": [
+            {
+              "op": "pixel",
+              "x": 54,
+              "y": 90,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 79,
+              "y": 92,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 61,
+              "y": 90,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 82,
+              "y": 92,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 68,
+              "y": 90,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 85,
+              "y": 92,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 75,
+              "y": 90,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 88,
+              "y": 92,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 51,
+              "y": 96,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 79,
+              "y": 97,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 58,
+              "y": 96,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 82,
+              "y": 97,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 65,
+              "y": 96,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 85,
+              "y": 97,
+              "color": "$teal"
+            },
+            {
+              "op": "pixel",
+              "x": 72,
+              "y": 96,
+              "color": "$silver"
+            },
+            {
+              "op": "pixel",
+              "x": 88,
+              "y": 97,
+              "color": "$teal"
+            },
+            {
+              "op": "line",
+              "x1": 48,
+              "y1": 76,
+              "x2": 14,
+              "y2": 27,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 80,
+              "y1": 76,
+              "x2": 116,
+              "y2": 25,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 43,
+              "y1": 73,
+              "x2": 16,
+              "y2": 35,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 85,
+              "y1": 73,
+              "x2": 114,
+              "y2": 33,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 38,
+              "y1": 70,
+              "x2": 18,
+              "y2": 43,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 90,
+              "y1": 70,
+              "x2": 112,
+              "y2": 41,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 33,
+              "y1": 67,
+              "x2": 20,
+              "y2": 51,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 95,
+              "y1": 67,
+              "x2": 110,
+              "y2": 49,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 28,
+              "y1": 64,
+              "x2": 22,
+              "y2": 59,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 100,
+              "y1": 64,
+              "x2": 108,
+              "y2": 57,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 23,
+              "y1": 61,
+              "x2": 24,
+              "y2": 67,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 105,
+              "y1": 61,
+              "x2": 106,
+              "y2": 65,
+              "color": "$lilac",
+              "width": 1
+            },
+            {
+              "op": "ellipse",
+              "x1": 15,
+              "y1": 16,
+              "x2": 113,
+              "y2": 146,
+              "color": "$gold",
+              "fill": false,
+              "width": 1
+            },
+            {
+              "op": "ellipse",
+              "x1": 19,
+              "y1": 20,
+              "x2": 109,
+              "y2": 142,
+              "color": "$cyan",
+              "fill": false,
+              "width": 1
+            },
+            {
+              "op": "ellipse",
+              "x1": 4,
+              "y1": 57,
+              "x2": 34,
+              "y2": 87,
+              "color": "$ice",
+              "fill": false,
+              "width": 2
+            },
+            {
+              "op": "ellipse",
+              "x1": 94,
+              "y1": 12,
+              "x2": 122,
+              "y2": 40,
+              "color": "$magenta",
+              "fill": false,
+              "width": 2
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  17,
+                  45
+                ],
+                [
+                  22,
+                  37
+                ],
+                [
+                  27,
+                  45
+                ],
+                [
+                  22,
+                  53
+                ]
+              ],
+              "color": "$ice",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  106,
+                  89
+                ],
+                [
+                  112,
+                  79
+                ],
+                [
+                  118,
+                  89
+                ],
+                [
+                  112,
+                  99
+                ]
+              ],
+              "color": "$gold",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  29,
+                  119
+                ],
+                [
+                  35,
+                  110
+                ],
+                [
+                  41,
+                  119
+                ],
+                [
+                  35,
+                  128
+                ]
+              ],
+              "color": "$lilac",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  93,
+                  25
+                ],
+                [
+                  98,
+                  18
+                ],
+                [
+                  103,
+                  25
+                ],
+                [
+                  98,
+                  32
+                ]
+              ],
+              "color": "$teal",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "line",
+              "x1": 9,
+              "y1": 102,
+              "x2": 20,
+              "y2": 94,
+              "color": "$cyan",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 20,
+              "y1": 94,
+              "x2": 27,
+              "y2": 103,
+              "color": "$cyan",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 102,
+              "y1": 109,
+              "x2": 113,
+              "y2": 100,
+              "color": "$magenta",
+              "width": 2
+            },
+            {
+              "op": "line",
+              "x1": 113,
+              "y1": 100,
+              "x2": 119,
+              "y2": 109,
+              "color": "$magenta",
+              "width": 2
+            },
+            {
+              "op": "pixel",
+              "x": 3,
+              "y": 13,
+              "color": "$white"
+            },
+            {
+              "op": "pixel",
+              "x": 32,
+              "y": 54,
+              "color": "$magenta"
+            },
+            {
+              "op": "pixel",
+              "x": 61,
+              "y": 95,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 90,
+              "y": 136,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 119,
+              "y": 22,
+              "color": "$white"
+            },
+            {
+              "op": "pixel",
+              "x": 22,
+              "y": 63,
+              "color": "$magenta"
+            },
+            {
+              "op": "pixel",
+              "x": 51,
+              "y": 104,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 80,
+              "y": 145,
+              "color": "$magenta"
+            },
+            {
+              "op": "pixel",
+              "x": 109,
+              "y": 31,
+              "color": "$white"
+            },
+            {
+              "op": "pixel",
+              "x": 12,
+              "y": 72,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 41,
+              "y": 113,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 70,
+              "y": 154,
+              "color": "$magenta"
+            },
+            {
+              "op": "pixel",
+              "x": 99,
+              "y": 40,
+              "color": "$white"
+            },
+            {
+              "op": "pixel",
+              "x": 2,
+              "y": 81,
+              "color": "$magenta"
+            },
+            {
+              "op": "pixel",
+              "x": 31,
+              "y": 122,
+              "color": "$ice"
+            },
+            {
+              "op": "pixel",
+              "x": 60,
+              "y": 8,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 89,
+              "y": 49,
+              "color": "$white"
+            },
+            {
+              "op": "pixel",
+              "x": 118,
+              "y": 90,
+              "color": "$magenta"
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  62,
+                  37
+                ],
+                [
+                  68,
+                  22
+                ],
+                [
+                  73,
+                  36
+                ],
+                [
+                  68,
+                  44
+                ]
+              ],
+              "color": "$flame",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  66,
+                  31
+                ],
+                [
+                  69,
+                  17
+                ],
+                [
+                  72,
+                  30
+                ],
+                [
+                  69,
+                  37
+                ]
+              ],
+              "color": "$pale",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  40,
+                  48
+                ],
+                [
+                  45,
+                  35
+                ],
+                [
+                  48,
+                  49
+                ],
+                [
+                  44,
+                  57
+                ]
+              ],
+              "color": "$cyan",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  84,
+                  39
+                ],
+                [
+                  89,
+                  26
+                ],
+                [
+                  92,
+                  41
+                ],
+                [
+                  88,
+                  48
+                ]
+              ],
+              "color": "$magenta",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  29,
+                  91
+                ],
+                [
+                  35,
+                  80
+                ],
+                [
+                  39,
+                  94
+                ],
+                [
+                  34,
+                  101
+                ]
+              ],
+              "color": "$teal",
+              "fill": true,
+              "width": 1
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  94,
+                  119
+                ],
+                [
+                  100,
+                  107
+                ],
+                [
+                  104,
+                  120
+                ],
+                [
+                  99,
+                  127
+                ]
+              ],
+              "color": "$violet",
+              "fill": true,
+              "width": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
