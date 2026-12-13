@@ -150,6 +150,7 @@ def export_assets(asset_ids: list[str], project_slug: str = "", query: str = "",
     staging = output_root / f"pixel-art-export-{stamp}"
     staging.mkdir()
     used = set()
+    exported = []
     for asset in selected:
         source = (root / asset["path"]).resolve()
         if root.resolve() not in source.parents or not source.is_file():
@@ -158,9 +159,10 @@ def export_assets(asset_ids: list[str], project_slug: str = "", query: str = "",
         if name in used: name = f"{asset['asset_id']}_{name}"
         used.add(name)
         shutil.copy2(source, staging / name)
-    manifest = {"schema":"pixel-art-export/v1","created_at":stamp,"asset_count":len(selected),
-                "assets":[{"asset_id":a["asset_id"],"name":a["name"],"source_path":a["path"],
-                           "export_name":(f"{a['asset_id']}_" if Path(a.get('recommended_export_name') or Path(a['path']).name).name in used and sum(1 for x in selected if x.get('recommended_export_name') == a.get('recommended_export_name')) > 1 else "") + Path(a.get("recommended_export_name") or Path(a["path"]).name).name} for a in selected]}
+        exported.append({"asset_id": asset["asset_id"], "name": asset["name"],
+                         "source_path": asset["path"], "export_name": name})
+    manifest = {"schema":"pixel-art-export/v1","created_at":stamp,
+                "asset_count":len(exported), "assets":exported}
     atomic_json(staging / "export-manifest.json", manifest)
     archive = output_root / f"pixel-art-export-{stamp}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
