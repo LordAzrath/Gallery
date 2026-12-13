@@ -63,7 +63,15 @@ pixel_art_command() {
   [ -f "$root/scripts/pixel-art-studio" ] || { echo "Pixel Art Studio dispatcher is missing." >&2; return 2; }
   ( cd "$root" && sh "$root/scripts/pixel-art-studio" "$@" )
 }
-Pixel() { if [ "$#" -eq 0 ]; then cd "$HOME/pixel-art-engine"; else pixel_art_command "$@"; fi; }
+Pixel() {
+  local root
+  root="$(CDPATH= cd -- "$HOME/pixel-art-engine" 2>/dev/null && pwd -P)" || {
+    echo "Pixel Art Studio checkout not found at $HOME/pixel-art-engine" >&2; return 2;
+  }
+  [ -f "$root/scripts/pixel-art-studio" ] || { echo "Pixel Art Studio dispatcher is missing." >&2; return 2; }
+  cd "$root" || return 2
+  if [ "$#" -gt 0 ]; then sh "$root/scripts/pixel-art-studio" "$@"; fi
+}
 pixel() { Pixel "$@"; }
 PixelArt() { Pixel "$@"; }
 pixelart() { Pixel "$@"; }
@@ -98,6 +106,6 @@ bash -n "$TMP"
 mv "$TMP" "$BASHRC"
 
 echo "Installed Pixel Art Studio global prefixes: Pixel, PixelArt, pixel, pixelart, PA, and PA* helpers."
-echo "Prefixed commands and Pixel Art widgets enter $ROOT before dispatch."
+echo "Prefixed commands change into $ROOT before dispatch; Pixel Art widgets enter it before dispatch."
 echo "Apply shell changes with: source ~/.bashrc"
 echo "Refresh the Termux:Widget shortcut list."
