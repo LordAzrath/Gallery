@@ -63,6 +63,9 @@ def add_reference(slug: str, title: str, url: str, kind: str = "visual", notes: 
     folder = root / "Projects" / slugify(slug)
     ref_file = folder / "REFERENCES.md"
     if not folder.is_dir(): raise FileNotFoundError(f"Project does not exist: {folder}")
+    parsed = urlparse(url)
+    if parsed.scheme not in {"https", "http"} or not parsed.netloc:
+        raise ValueError("Reference URL must be an absolute HTTP(S) URL.")
     if not ref_file.is_file():
         project_meta = read_json(folder / "project.json", {})
         project_name = project_meta.get("name") or folder.name.replace("-", " ").title()
@@ -74,9 +77,6 @@ def add_reference(slug: str, title: str, url: str, kind: str = "visual", notes: 
             "## Reference log\n\n"
             "| Added (UTC) | Type | Title | URL | Notes / intended use |\n"
             "|---|---|---|---|---|\n", "utf-8")
-    parsed = urlparse(url)
-    if parsed.scheme not in {"https", "http"} or not parsed.netloc:
-        raise ValueError("Reference URL must be an absolute HTTP(S) URL.")
     clean = lambda s: str(s).replace("|", r"\|").replace("\n", " ").strip()
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     with ref_file.open("a", encoding="utf-8") as stream:
