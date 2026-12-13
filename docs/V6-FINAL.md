@@ -57,6 +57,12 @@ Export --query "phoenix"
 
 Packages matching catalogue assets into `Exports/pixel-art-export-<timestamp>.zip`, with an export manifest. Original project files and revisions remain untouched. Refresh the catalogue with `Index` before exporting newly created or changed assets. Avoid exporting private material: Gallery is public.
 
+## Immutable revision protection
+
+Revision outputs under `Projects/<slug>/revisions/<revision>/` and source jobs named `Projects/<slug>/source-<revision>.json` are immutable. A new render must use a new revision number. Re-submitting identical bytes to an already-written path is treated as an idempotent retry; different bytes are rejected. The runner preflights every target before the first upload so a collision is rejected before a partial revision can be written. Mutable status, inbox and manifest files remain updateable.
+
+Local render workspaces are fingerprinted by job content so changing a job while reusing its job ID cannot accidentally mix old local output files into a new render.
+
 ## Existing workflow retained
 
 - Assisted, Autonomous and Experimental modes.
