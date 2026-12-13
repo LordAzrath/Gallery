@@ -1,4 +1,4 @@
-# ChatGPT entry point — Pixel Art Studio V5
+# ChatGPT entry point — Pixel Art Studio V6 Final
 
 Use the user's own Android/Termux Gallery engine. Do not substitute external image generators, paid APIs or unrelated MCP services unless explicitly requested.
 
@@ -44,6 +44,15 @@ If the catalogue is absent or stale, ask the user to run Index in ~/pixel-art-en
 ## Commands
 From ~/pixel-art-engine: Help, Update, Run, Once, Validate, Render, Index, Search, Assets, Asset, Test, Check, Status, Version, Doctor, Shortcuts, Setup.
 Run is foreground-only; stop with Ctrl+C. Update fast-forwards clean main only. Commands are directory-scoped.
+
+## Project setup, references, review and export
+
+- Use `scripts/project_tools.py` for `New-Project`, `Reference`, `Review`, `Preflight` and `Export`.
+- Keep repository-wide resources in `References/README.md`; add project-specific sources to `Projects/<slug>/REFERENCES.md`.
+- Project scaffolds must not overwrite existing files or revisions.
+- Review metadata lives in `asset-review.json`; run `Index` after changes so Search reflects status.
+- Run Preflight before packaging. Export only copies selected catalogue assets into a ZIP; originals remain untouched.
+- Gallery is public: never upload private material or secrets.
 
 ## Image delivery when requested
 Follow docs/CHATGPT-IMAGE-DELIVERY.md only after an explicit display request. Use actual image content or exact GitHub Base64 bytes; verify an image item. Retry once if absent. If the user still cannot see it, accept failure and provide the exact repository link. Never invent sandbox paths or attachments.
