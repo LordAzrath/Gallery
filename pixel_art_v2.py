@@ -153,7 +153,7 @@ def validate_job(job):
 def flood_fill(image, x, y, color):
     pixels = image.load()
     target = pixels[x, y]
-    replacement = Image.new("RGB", (1,1), color).getpixel((0,0))
+    replacement = Image.new(image.mode, (1,1), color).getpixel((0,0))
     if target == replacement:
         return
     stack = [(x,y)]
@@ -248,6 +248,19 @@ def process_one(gh, job):
               "project":job["project"],"revision":revision,"output":base,"render":result,
               "completed_at":time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     gh.put_json("Inbox/status/" + jid + ".json", status, "Pixel Art V2: completed " + jid)
+    # Maintain a compact index for gallery browsing and project discovery.
+    index_path = "Manifest/project-index.json"
+    try:
+        index = json.loads(gh.get_text(index_path) or '{"schema":"pixel-art-project-index/v2","projects":[]}')
+    except json.JSONDecodeError:
+        index = {"schema":"pixel-art-project-index/v2","projects":[]}
+    projects = index.setdefault("projects", [])
+    entry = {"slug":project_slug,"name":job["project"],"last_job":jid,
+             "last_revision":revision,"output":base,
+             "updated_at":status["completed_at"]}
+    projects[:] = [p for p in projects if p.get("slug") != project_slug]
+    projects.append(entry)
+    gh.put_json(index_path, index, "Pixel Art V2: update project index")
     return status
 
 def process_queue(gh, once=False):
