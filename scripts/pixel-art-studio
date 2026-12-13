@@ -166,7 +166,8 @@ EOF
   shortcuts)
     cat <<'EOF'
 Global shell commands (work from any directory):
-PixelArt <command>, PA <command>, PAHelp, PAUpdate, PARun, PAOnce,
+Pixel <command>, PixelArt <command>, PA <command>, PAHelp, PAUpdate, PARun, PAOnce,
+Use bare Pixel (or PixelArt / PA) to cd into the project directory.
 PAValidate, PARender, PAIndex, PASearch, PAAssets, PAAsset,
 PANewProject, PAReference, PAReview, PAPreflight, PAExport,
 PATest, PACheck, PAStatus, PAVersion, PADoctor, PAShortcuts, PASetup.
@@ -186,16 +187,16 @@ EOF
       fi
     done
     BASHRC="$HOME/.bashrc"
-    if [ -f "$BASHRC" ] && grep -Fq 'PixelArt() { if [ "$#" -eq 0 ]; then cd "$HOME/pixel-art-engine"; else pixel_art_command "$@"; fi; }' "$BASHRC" && grep -Fq '# >>> PIXEL ART PREFIX >>>' "$BASHRC"; then
+    if [ -f "$BASHRC" ] && grep -Fq 'Pixel() { if [ "$#" -eq 0 ]; then cd "$HOME/pixel-art-engine"; else pixel_art_command "$@"; fi; }' "$BASHRC" && grep -Fq 'PixelArt() { Pixel "$@"; }' "$BASHRC" && grep -Fq '# >>> PIXEL ART PREFIX >>>' "$BASHRC" && grep -Fq '# <<< PIXEL ART PREFIX <<<' "$BASHRC"; then
       echo '[OK] Global PixelArt/PA shell entry points'
     else
       echo '[MISSING/BROKEN] Global PixelArt/PA shell entry points'
       failed=1
     fi
-    if [ -f "$BASHRC" ] && grep -Fq '# <<< PROJECT-SCOPED COMMANDS <<<' "$BASHRC"; then
+    if [ -f "$BASHRC" ] && grep -Fq '# >>> PIXEL ART PREFIX >>>' "$BASHRC" && grep -Fq '# <<< PIXEL ART PREFIX <<<' "$BASHRC"; then
       echo '[OK] Pixel Art managed .bashrc block boundaries'
     else
-      echo '[MISSING/BROKEN] Managed .bashrc block boundaries'
+      echo '[MISSING/BROKEN] Pixel Art managed .bashrc block boundaries'
       failed=1
     fi
     if [ "$failed" -eq 0 ]; then
