@@ -173,7 +173,7 @@ Shortcuts, Setup, Stop, Logs.
 EOF
     ;;
   setup|install-shortcuts)
-    exec sh "$ROOT/scripts/install-termux-shortcuts.sh"
+    exec bash "$ROOT/scripts/install-termux-shortcuts.sh"
     ;;
   stop)
     echo "Run is a foreground process. Press Ctrl+C in its Termux session to stop it."
