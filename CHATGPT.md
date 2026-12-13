@@ -45,6 +45,10 @@ If the catalogue is absent or stale, ask the user to run Index in ~/pixel-art-en
 From ~/pixel-art-engine: Help, Update, Run, Once, Validate, Render, Index, Search, Assets, Asset, New-Project, Reference, Review, Preflight, Export, Test, Check, Status, Version, Doctor, Shortcuts, Setup.
 Run is foreground-only; stop with Ctrl+C. Update fast-forwards clean main only. Commands are directory-scoped.
 
+## Visual reference library
+
+Before substantial art production, consult `References/README.md` and the relevant gallery in `References/Pixel-Art/`: Items, Characters/Entities/Enemies, Actual Terrain/Maps, or GUI/Misc/SFX. The board contains 100 curated CC0 examples (five themes of five per category) plus 25 reserved slots for anti-examples and special mentions. Study the underlying pixel-art principles; do not copy a distinctive design wholesale. Each image links to its original file and source pack.
+
 ## Project setup, references, review and export
 
 - Use `scripts/project_tools.py` for `New-Project`, `Reference`, `Review`, `Preflight` and `Export`.
