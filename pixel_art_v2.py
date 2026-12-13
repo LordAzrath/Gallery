@@ -84,7 +84,7 @@ class GitHub:
         return data if isinstance(data, list) else []
 
 IMMUTABLE_PROJECT_PATH = re.compile(
-    r"^Projects/[a-z0-9-]+/(?:revisions/[1-9][0-9]*/[^/]+|source-[1-9][0-9]*\.json)$"
+    r"^Projects/[a-z0-9_-]+/(?:revisions/[1-9][0-9]*/[^/]+|source-[1-9][0-9]*\.json)$"
 )
 
 def is_immutable_project_path(path):
