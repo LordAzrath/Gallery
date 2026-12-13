@@ -1,102 +1,60 @@
-# Pixel Art Engine V4
+# Pixel Art Studio V5
 
-Android/Termux pixel-art production using a GitHub inbox/outbox and a deterministic Pillow renderer. The phone-side runner remains `pixel_art_v3.py`; V4 standardises the ChatGPT-side image-delivery process and adds directory-scoped Termux commands.
+Android/Termux pixel-art production using the Gallery GitHub inbox/outbox and deterministic Pillow renderer. V5 adds three operating modes, autonomous refinement capped at five renders per asset, opt-in image display, and a searchable asset library. The phone runtime remains pixel_art_v3.py; the job schema remains pixel-art-job/v2.
 
 ## Canonical setup
 
 - Repository: https://github.com/LordAzrath/Gallery
-- Permanent Termux checkout: `~/pixel-art-engine`
-- Active branch: `main`
-- Runner: `pixel_art_v3.py`
-- Job format: `pixel-art-job/v2` (backward compatible)
-- Poll interval: one second by default
+- Permanent Termux checkout: ~/pixel-art-engine
+- Active branch: main
+- Runner: pixel_art_v3.py
+- Job format: pixel-art-job/v2
 
-Update and run:
-
-```bash
+~~~bash
 cd ~/pixel-art-engine
 git switch main
 git pull --ff-only origin main
 python pixel_art_v3.py
-```
+~~~
 
-## V4 Termux shortcuts
+## V5 workflow
 
-Install or refresh the prefix-free, directory-scoped commands:
+Modes: Assisted, Autonomous (recommended), Experimental. Maximum five successful render iterations per requested asset, including the first. Inspect and compare actual outputs and keep the best candidate, not automatically the newest. Never display images unless the user explicitly asks to see them.
 
-```bash
+See docs/V5-WORKFLOW.md for the production and asset-library specification.
+
+## Asset library
+
+~~~bash
+cd ~/pixel-art-engine
+Index
+Index --local-only
+Search dragon
+Search phoenix --project astral-phoenix-drake
+Assets
+Asset <asset-id>
+~~~
+
+The index is Manifest/asset-catalog.json. It records names, project/revision, tags, dimensions, palette, hashes, paths, recommended export names and duplicate groups. Indexing never renames, moves or deletes existing files. ChatGPT uses the published catalogue to find assets without repeatedly scanning the repository.
+
+## Termux shortcuts
+
+~~~bash
 cd ~/pixel-art-engine
 sh scripts/install-termux-shortcuts.sh
 source ~/.bashrc
-```
+~~~
 
-See [docs/TERMUX-COMMANDS.md](docs/TERMUX-COMMANDS.md) for the complete command and widget reference.
+See docs/TERMUX-COMMANDS.md for the command/widget reference.
 
-Common commands (run from `~/pixel-art-engine`):
+## Image delivery
 
-| Command | Purpose |
-|---|---|
-| `Help` | Show available commands |
-| `Update` / `Pull` | Fast-forward clean local `main` from origin |
-| `Run` / `Start` | Run the V3 inbox poller in the foreground |
-| `Once` | Process the inbox once |
-| `Validate <job.json>` | Validate a local job |
-| `Render <job.json>` | Render a local job |
-| `Test` / `Check` | Run unit tests / compile and test |
-| `Status` / `Version` / `Doctor` | Inspect project and environment |
-| `Shortcuts` / `Setup` | List or reinstall shortcuts |
+The V4 byte-delivery mechanism remains available only when the user explicitly requests a preview. Rendering, repository verification and visible conversation delivery are separate outcomes. See docs/CHATGPT-IMAGE-DELIVERY.md.
 
-Run is foreground-only and does not install dependencies or update source. Press Ctrl+C in its Termux session to stop it. Commands refuse to run outside the project root. The shared dispatcher recognises Aster, Eternal Pixel Dungeon, and Pixel Art Studio roots, so the same short command names route to the project selected by the current directory. Pixel Art Termux:Widget entries use a `Pixel Art ` label prefix to avoid name collisions.
+## Reliability and security
 
-## The V4 delivery model
+PNG/GIF outputs are decoded and checked before upload. The runner reads uploaded files back and verifies SHA-256 before publishing completed status. Failed verification prevents completion. The runner never executes code from job files. Keep the fine-grained GitHub token in ~/.config/pixel-art-studio/github.env with owner-only permissions. Gallery is public: never upload private material or secrets.
 
-There are three separate success states:
+## Compatibility
 
-1. **Local render:** Pillow renders and validates the PNG/GIF on the phone.
-2. **GitHub verification:** the runner fetches each uploaded file back and compares SHA-256 before publishing a completed status.
-3. **ChatGPT image delivery:** the assistant emits the actual preview bytes through the conversation's image-output channel, and the user can see the preview.
-
-The first two do not guarantee the third. A completed job, a GitHub URL, a filename, or a text description is not an image preview.
-
-## End-to-end workflow
-
-1. ChatGPT writes a validated job to `Inbox/jobs/`.
-2. Termux polls GitHub, validates and renders the job.
-3. The runner uploads outputs to `Projects/<project-slug>/revisions/<revision>/`.
-4. It reads each uploaded file back and verifies the bytes before publishing `Inbox/status/<job_id>.json`.
-5. ChatGPT waits for `state=completed`, confirms the expected revision files, and fetches the exact `preview.png`.
-6. ChatGPT emits the image itself using the preferred MCP preview route or the GitHub Base64 fallback below.
-7. ChatGPT verifies that the tool result contains an image item and includes the preview in the same reply as the batch summary.
-
-## Image delivery: reproducible instructions
-
-See [docs/CHATGPT-IMAGE-DELIVERY.md](docs/CHATGPT-IMAGE-DELIVERY.md) for the complete procedure, examples, troubleshooting and honesty requirements.
-
-Quick reference for the GitHub fallback:
-
-- Fetch the exact preview with GitHub `fetch_file` in Base64 mode.
-- Strip all whitespace from the returned Base64 string.
-- In `functions.exec`, call `image("data:image/png;base64," + cleanBase64)`.
-- For GIF, use `data:image/gif;base64,`.
-- Verify the tool output actually contains an image item. If not, retry once.
-- If the user still cannot see the image, do not claim success. Provide the exact GitHub file link as a fallback and explain the preview failed to appear.
-
-Never use an empty `AsyncImage` query or a GitHub HTML page as the image. Never print raw Base64 into the chat. Never invent a `sandbox:` path.
-
-## Reliability guarantees
-
-- Every local PNG is reopened and decoded with Pillow verification before upload.
-- Preview and spritesheet dimensions are checked against the job canvas and frame count.
-- GIF frame count and format are checked.
-- Every uploaded file is fetched back from GitHub and SHA-256 compared byte-for-byte before the job can be marked complete.
-- Failed verification prevents a completed status from being published.
-- Existing V2 job schema and folder layout remain compatible.
-- The runner never executes Python or shell from job files.
-
-## Renderer compatibility
-
-The V2-compatible renderer remains as `pixel_art_v2.py` because V3 reuses its job schema and drawing code. It is an internal compatibility module, not a separate engine installation.
-
-## Security
-
-Keep the fine-grained GitHub token in `~/.config/pixel-art-studio/github.env` with owner-only permissions. Never put it in jobs, commits, logs or prompts. Gallery is public: do not upload private material or secrets.
+V5 does not replace the phone renderer, job schema or inbox/outbox layout. pixel_art_v2.py remains an internal compatibility module.
