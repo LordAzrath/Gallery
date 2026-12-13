@@ -4,7 +4,7 @@
 2. Canonical checkout: ~/pixel-art-engine; repository: LordAzrath/Gallery; active branch: main.
 3. Phone runtime remains pixel_art_v3.py; pixel_art_v2.py is internal compatibility code. V6 adds project tools without changing the runner or job schema.
 4. Job schema remains pixel-art-job/v2.
-5. Read CHATGPT.md, README.md, docs/V5-WORKFLOW.md, docs/CHATGPT-IMAGE-DELIVERY.md and docs/TERMUX-COMMANDS.md before substantial work.
+5. Read CHATGPT.md, README.md, docs/V6-FINAL.md, docs/V5-WORKFLOW.md, docs/CHATGPT-IMAGE-DELIVERY.md and docs/TERMUX-COMMANDS.md before substantial work.
 6. Respect Assisted, Autonomous or Experimental mode. Autonomous is the recommended default. Do not change an explicit selection.
 7. Hard limit: five successful render iterations per requested asset, including the initial render. Track per asset. No sixth render without explicit authorisation.
 8. Inspect actual pixels and compare each candidate against acceptance criteria. Keep the strongest candidate, not automatically the newest.
