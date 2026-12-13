@@ -49,8 +49,8 @@ Run these from `~/pixel-art-engine`:
 | `Help` | `-h`, `--help` | Show usage and supported commands |
 | `Update` | `Pull`, `Refresh` | Fetch origin and fast-forward local `main`; refuses another branch or a dirty worktree |
 | `Run` | `Start`, `Launch` | Start `pixel_art_v3.py` in the foreground and poll the GitHub inbox |
-| `Once` | `Run Once` | Process the current inbox once, then exit |
-| `Validate <job.json>` | `Check Job` | Validate a local job against the V2 schema |
+| `Once` | — | Process the current inbox once, then exit |
+| `Validate <job.json>` | — | Validate a local job against the V2 schema |
 | `Render <job.json> [--output DIR]` | `Preview` | Render a local job without queueing it to GitHub |
 | `Test` | `Tests` | Run `python -m unittest -v test_v3.py` |
 | `Check` | `Verify` | Compile Python modules and run V3 unit tests |
@@ -58,7 +58,7 @@ Run these from `~/pixel-art-engine`:
 | `Version` | — | Show V4 workflow, V3 runtime, schema and commit |
 | `Doctor` | `Diagnose` | Check Python, Pillow, Git, config and credential-file presence |
 | `Shortcuts` | — | Print the shortcut list |
-| `Setup` | `Install Shortcuts` | Re-run the shortcut installer |
+| `Setup` | — | Re-run the shortcut installer |
 | `Stop` | — | Explain how to stop the foreground runner |
 | `Logs` | `Log` | Explain that live output is in the foreground Termux session |
 
