@@ -38,7 +38,7 @@ source ~/.bashrc
 
 The installer:
 - Replaces only its own marked `.bashrc` block (and removes the obsolete shared block from the previous shortcut system), preserving all other project blocks and unrelated content.
-- Installs global `PixelArt` / `PA` wrappers and explicit `PA...` shortcuts.
+- Installs global `Pixel`, `PixelArt`, `pixel`, `pixelart` and `PA` wrappers, plus explicit `PA...` shortcuts.
 - Installs Termux:Widget launchers that resolve and enter `~/pixel-art-engine` themselves.
 - Does not require Termux or Termux:Widget to start in the project directory.
 - Keeps Aster's generated aliases optional; missing Node.js or an Aster registry must not prevent Pixel Art shortcut installation.
