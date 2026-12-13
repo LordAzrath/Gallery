@@ -1,0 +1,83 @@
+{
+  "schema": "pixel-art-job/v2",
+  "job_id": "v2-smoke-test-001",
+  "project": "V2 Smoke Test",
+  "revision": 1,
+  "canvas": {
+    "width": 32,
+    "height": 32,
+    "background": "#171923"
+  },
+  "palette": {
+    "bone": "#E8D9B5",
+    "shadow": "#8A806F",
+    "dark": "#252936",
+    "glow": "#B9A8D2"
+  },
+  "frames": [
+    {
+      "name": "idle",
+      "layers": [
+        {
+          "name": "body",
+          "operations": [
+            {
+              "op": "rect",
+              "x1": 11,
+              "y1": 5,
+              "x2": 20,
+              "y2": 14,
+              "color": "$bone",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 9,
+              "y1": 14,
+              "x2": 22,
+              "y2": 24,
+              "color": "$shadow",
+              "fill": true
+            },
+            {
+              "op": "line",
+              "x1": 12,
+              "y1": 24,
+              "x2": 10,
+              "y2": 28,
+              "color": "$bone"
+            },
+            {
+              "op": "line",
+              "x1": 19,
+              "y1": 24,
+              "x2": 21,
+              "y2": 28,
+              "color": "$bone"
+            },
+            {
+              "op": "pixel",
+              "x": 13,
+              "y": 9,
+              "color": "$dark"
+            },
+            {
+              "op": "pixel",
+              "x": 18,
+              "y": 9,
+              "color": "$dark"
+            },
+            {
+              "op": "line",
+              "x1": 14,
+              "y1": 12,
+              "x2": 17,
+              "y2": 12,
+              "color": "$glow"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
