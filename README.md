@@ -35,7 +35,7 @@ Assets
 Asset <asset-id>
 ~~~
 
-The index is Manifest/asset-catalog.json. It records names, project/revision, tags, dimensions, palette, hashes, paths, recommended export names and duplicate groups. Indexing never renames, moves or deletes existing files. ChatGPT uses the published catalogue to find assets without repeatedly scanning the repository.
+The index is Manifest/asset-catalog.json. It records names, project/revision, tags, dimensions, palette, review status, hashes, paths, recommended export names and duplicate groups. Indexing never renames, moves or deletes existing files. ChatGPT uses the published catalogue to find assets without repeatedly scanning the repository.
 
 ## Termux shortcuts
 
