@@ -134,9 +134,9 @@ Twenty-five character references across five themes. Compare silhouette, pose re
 
 ### 021 — New platformer characters preview
 
-![New platformer characters preview](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/characters/new-platformer-pack/Preview%20(Characters).png)
+![New platformer characters preview](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/characters/new-platformer-pack/Preview%20%28Characters).png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/characters/new-platformer-pack/Preview%20(Characters).png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/characters/new-platformer-pack)
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/characters/new-platformer-pack/Preview%20%28Characters).png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/characters/new-platformer-pack)
 
 ### 022 — New platformer sample A
 
