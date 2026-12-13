@@ -102,33 +102,33 @@ Twenty-five interface and visual-effect references across five themes. Study sta
 
 ### 016 — Particle circle 01
 
-![Particle circle 01](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20(Transparent)/circle_01.png)
+![Particle circle 01](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20%28Transparent)/circle_01.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20(Transparent)/circle_01.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20(Transparent))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20%28Transparent)/circle_01.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20%28Transparent))
 
 ### 017 — Particle circle 02
 
-![Particle circle 02](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20(Transparent)/circle_02.png)
+![Particle circle 02](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20%28Transparent)/circle_02.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20(Transparent)/circle_02.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20(Transparent))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20%28Transparent)/circle_02.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20%28Transparent))
 
 ### 018 — Particle fire 01
 
-![Particle fire 01](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20(Transparent)/fire_01.png)
+![Particle fire 01](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20%28Transparent)/fire_01.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20(Transparent)/fire_01.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20(Transparent))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20%28Transparent)/fire_01.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20%28Transparent))
 
 ### 019 — Particle flame 01
 
-![Particle flame 01](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20(Transparent)/flame_01.png)
+![Particle flame 01](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20%28Transparent)/flame_01.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20(Transparent)/flame_01.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20(Transparent))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20%28Transparent)/flame_01.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20%28Transparent))
 
 ### 020 — Particle spark 01
 
-![Particle spark 01](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20(Transparent)/spark_01.png)
+![Particle spark 01](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/effects/particle-pack/PNG%20%28Transparent)/spark_01.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20(Transparent)/spark_01.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20(Transparent))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/effects/particle-pack/PNG%20%28Transparent)/spark_01.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/effects/particle-pack/PNG%20%28Transparent))
 
 ## Smoke and explosion frames
 
