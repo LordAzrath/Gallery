@@ -1,6 +1,6 @@
 # Pixel Art Studio V6 Final
 
-Android/Termux pixel-art production using the Gallery GitHub inbox/outbox and deterministic Pillow renderer. V6 Final adds project scaffolding, project/repository references, asset review, image preflight and safe ZIP export. V5 workflow modes and the five-render cap remain intact. V6 preserves the V3 phone runner and V2 job schema., autonomous refinement capped at five renders per asset, opt-in image display, and a searchable asset library. The phone runtime remains pixel_art_v3.py; the job schema remains pixel-art-job/v2.
+Android/Termux pixel-art production using the Gallery GitHub inbox/outbox and deterministic Pillow renderer. V6 Final adds project scaffolding, repository and project references, asset review, image preflight and safe ZIP export. It preserves V5 operating modes, the five-render cap, opt-in image display, searchable asset catalogue, V3 phone runner and V2 job schema.
 
 ## Canonical setup
 
@@ -17,7 +17,7 @@ git pull --ff-only origin main
 python pixel_art_v3.py
 ~~~
 
-## V5 workflow
+## Production workflow
 
 Modes: Assisted, Autonomous (recommended), Experimental. Maximum five successful render iterations per requested asset, including the first. Inspect and compare actual outputs and keep the best candidate, not automatically the newest. Never display images unless the user explicitly asks to see them.
 
@@ -41,7 +41,7 @@ The index is Manifest/asset-catalog.json. Reusable resources live in References/
 
 ~~~bash
 cd ~/pixel-art-engine
-sh scripts/install-termux-shortcuts.sh
+bash scripts/install-termux-shortcuts.sh
 source ~/.bashrc
 ~~~
 
