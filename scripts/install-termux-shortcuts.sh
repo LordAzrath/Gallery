@@ -109,7 +109,7 @@ cat >> "$TMP" <<'EOF'
 # <<< PROJECT-SCOPED COMMANDS <<<
 EOF
 mv "$TMP" "$BASHRC"
-echo "Installed Pixel Art Studio V5 shell shortcuts and Termux:Widget entries."
+echo "Installed Pixel Art Studio V6 Final shell shortcuts and Termux:Widget entries."
 echo "The shared shell dispatcher recognises ~/Aster, ~/Eternal-Pixel-Dungeon and ~/pixel-art-engine."
 echo "Commands refuse to run outside a recognised project directory."
 echo "Apply changes with: source ~/.bashrc"
