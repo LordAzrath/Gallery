@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pixel Art Studio V2: deterministic renderer and GitHub job runner."""
 from __future__ import annotations
-import argparse, base64, json, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, base64, hashlib, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw
 
