@@ -93,8 +93,9 @@ def review_asset(asset_id: str, status: str, note: str = "", root: Path = ROOT):
     project = (root / "Projects" / project_slug).resolve()
     projects_root = (root / "Projects").resolve()
     path = (root / asset["path"]).resolve()
-    if projects_root not in project.parents or root.resolve() not in path.parents or not path.is_file():
-        raise ValueError("Asset or project path is missing or escapes the repository.")
+    if (projects_root not in project.parents or project not in path.parents
+            or root.resolve() not in path.parents or not path.is_file()):
+        raise ValueError("Asset path must resolve to an existing file inside its own project folder.")
     review_path = project / "asset-review.json"
     data = read_json(review_path, {"schema": "pixel-art-review/v1", "assets": {}})
     if data.get("schema") != "pixel-art-review/v1" or not isinstance(data.get("assets"), dict):
@@ -166,29 +167,39 @@ def export_assets(asset_ids: list[str], project_slug: str = "", query: str = "",
     if not selected: raise ValueError("No assets matched the export selection.")
     output_root = output or (root / "Exports")
     output_root.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
     staging = output_root / f"pixel-art-export-{stamp}"
     staging.mkdir()
-    used = set()
-    exported = []
-    for asset in selected:
-        source = (root / asset["path"]).resolve()
-        if root.resolve() not in source.parents or not source.is_file():
-            raise FileNotFoundError(f"Missing or unsafe asset path: {asset['path']}")
-        name = Path(asset.get("recommended_export_name") or source.name).name
-        if name in used: name = f"{asset['asset_id']}_{name}"
-        used.add(name)
-        shutil.copy2(source, staging / name)
-        exported.append({"asset_id": asset["asset_id"], "name": asset["name"],
-                         "source_path": asset["path"], "export_name": name})
-    manifest = {"schema":"pixel-art-export/v1","created_at":stamp,
-                "asset_count":len(exported), "assets":exported}
-    atomic_json(staging / "export-manifest.json", manifest)
     archive = output_root / f"pixel-art-export-{stamp}.zip"
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
-        for path in sorted(staging.iterdir()): zf.write(path, path.name)
-    shutil.rmtree(staging)
-    return archive
+    try:
+        used = set()
+        exported = []
+        projects_root = (root / "Projects").resolve()
+        for asset in selected:
+            source = (root / asset["path"]).resolve()
+            if projects_root not in source.parents or not source.is_file():
+                raise FileNotFoundError(f"Missing or unsafe project asset path: {asset['path']}")
+            name = Path(asset.get("recommended_export_name") or source.name).name
+            if name in used:
+                name = f"{asset['asset_id']}_{name}"
+            if name in used:
+                raise ValueError(f"Export filename collision: {name}")
+            used.add(name)
+            shutil.copy2(source, staging / name)
+            exported.append({"asset_id": asset["asset_id"], "name": asset["name"],
+                             "source_path": asset["path"], "export_name": name})
+        manifest = {"schema":"pixel-art-export/v1","created_at":stamp,
+                    "asset_count":len(exported), "assets":exported}
+        atomic_json(staging / "export-manifest.json", manifest)
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
+            for path in sorted(staging.iterdir()):
+                zf.write(path, path.name)
+        return archive
+    except Exception:
+        archive.unlink(missing_ok=True)
+        raise
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Pixel Art Studio V6 project tools")
