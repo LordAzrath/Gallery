@@ -52,12 +52,19 @@ grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$shell_output"
 grep -Fq 'ARGS: <search> <blue dragon>' <<< "$shell_output"
 grep -Fq "CALLER=$TEST_HOME" <<< "$shell_output"
 
+pixel_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; Pixel search "blue dragon"; printf "CALLER=%s\\n" "$(pwd -P)"')"
+grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$pixel_output"
+grep -Fq 'ARGS: <search> <blue dragon>' <<< "$pixel_output"
+grep -Fq "CALLER=$TEST_HOME" <<< "$pixel_output"
+
 pa_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; PA status')"
+pixel_bare_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; Pixel; printf "CALLER=%s\\n" "$(pwd -P)"')"
+grep -Fq "CALLER=$TEST_HOME/pixel-art-engine" <<< "$pixel_bare_output"
 grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$pa_output"
 grep -Fq 'ARGS: <status>' <<< "$pa_output"
 
 open_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; PixelArt; printf "CALLER=%s\n" "$(pwd -P)"')"
 grep -Fq "CALLER=$TEST_HOME/pixel-art-engine" <<< "$open_output"
 
-HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; for fn in PAHelp PAUpdate PARun PAOnce PAValidate PARender PAIndex PASearch PAAssets PAAsset PANewProject PAReference PAReview PAPreflight PAExport PATest PACheck PAStatus PAVersion PADoctor PAShortcuts PASetup PAStop PALogs; do declare -F "$fn" >/dev/null || exit 1; done'
+HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; for fn in Pixel pixel PixelArt pixelart PA PAHelp PAUpdate PARun PAOnce PAValidate PARender PAIndex PASearch PAAssets PAAsset PANewProject PAReference PAReview PAPreflight PAExport PATest PACheck PAStatus PAVersion PADoctor PAShortcuts PASetup PAStop PALogs; do declare -F "$fn" >/dev/null || exit 1; done'
 echo "Pixel Art Termux shortcut integration tests passed."
