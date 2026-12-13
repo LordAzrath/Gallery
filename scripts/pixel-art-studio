@@ -24,7 +24,7 @@ credential_path() {
 case "$COMMAND" in
   help|-h|--help)
     cat <<EOF
-Pixel Art Studio V6 Final — directory-scoped commands
+Pixel Art Studio V6 Final — project-scoped engine commands
 
   Help                 Show this help
   Update / Pull        Fast-forward this checkout from origin/main
@@ -165,13 +165,45 @@ EOF
     ;;
   shortcuts)
     cat <<'EOF'
-Pixel Art Studio shell commands:
-Help, Update, Pull, Run, Start, Once, Validate, Render, Preview,
-Index, Catalog, Search, Find-Asset, Assets, Asset,
-New-Project, Reference, Review, Preflight, Export,
-Test, Tests, Check, Verify, Status, Version, Doctor, Diagnose,
-Shortcuts, Setup, Stop, Logs.
+Global shell commands (work from any directory):
+PixelArt <command>, PA <command>, PAHelp, PAUpdate, PARun, PAOnce,
+PAValidate, PARender, PAIndex, PASearch, PAAssets, PAAsset,
+PANewProject, PAReference, PAReview, PAPreflight, PAExport,
+PATest, PACheck, PAStatus, PAVersion, PADoctor, PAShortcuts, PASetup.
 EOF
+    ;;
+  shortcut-check|shortcuts-check)
+    echo "===== PIXEL ART SHORTCUT CHECK ====="
+    SHORTCUT_DIR="$HOME/.shortcuts"
+    failed=0
+    for label in Help Update Run Once Index Assets Preflight Test Check Status Doctor Shortcuts; do
+      file="$SHORTCUT_DIR/Pixel Art $label"
+      if [ -f "$file" ] && grep -Fq 'cd "$ROOT"' "$file" && grep -Fq 'scripts/pixel-art-studio' "$file"; then
+        printf '[OK] Widget: Pixel Art %s\\n' "$label"
+      else
+        printf '[MISSING/BROKEN] Widget: Pixel Art %s\\n' "$label"
+        failed=1
+      fi
+    done
+    BASHRC="$HOME/.bashrc"
+    if [ -f "$BASHRC" ] && grep -Fq 'PixelArt() { pixel_art_command "$@"; }' "$BASHRC" && grep -Fq '# >>> PROJECT-SCOPED COMMANDS >>>' "$BASHRC"; then
+      echo '[OK] Global PixelArt/PA shell entry points'
+    else
+      echo '[MISSING/BROKEN] Global PixelArt/PA shell entry points'
+      failed=1
+    fi
+    if [ -f "$BASHRC" ] && grep -Fq '# <<< PROJECT-SCOPED COMMANDS <<<' "$BASHRC"; then
+      echo '[OK] Managed .bashrc block boundaries'
+    else
+      echo '[MISSING/BROKEN] Managed .bashrc block boundaries'
+      failed=1
+    fi
+    if [ "$failed" -eq 0 ]; then
+      echo 'All checked shortcut entries are present.'
+    else
+      echo 'Run: PixelArt Setup'
+      exit 2
+    fi
     ;;
   setup|install-shortcuts)
     exec bash "$ROOT/scripts/install-termux-shortcuts.sh"
