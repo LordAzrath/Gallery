@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-ROOT="$HOME/pixel-art-engine"
+ROOT="$(CDPATH= cd -- "$HOME/pixel-art-engine" && pwd -P)"
 [ -d "$ROOT" ] || { echo "Pixel Art Studio checkout not found at $ROOT" >&2; exit 2; }
 [ -f "$ROOT/scripts/pixel-art-studio" ] || { echo "Command dispatcher is missing." >&2; exit 2; }
 [ -n "${PREFIX:-}" ] || { echo "Run this installer from Termux." >&2; exit 2; }
@@ -9,7 +9,8 @@ command -v node >/dev/null 2>&1 || { echo "Node.js is required for the shared As
 SHORTCUTS="$HOME/.shortcuts"
 mkdir -p "$SHORTCUTS"
 write_widget() {
-  local label="$1" command="$2" target="$SHORTCUTS/Pixel Art $label"
+  local label="$1" command="$2" target
+  target="$SHORTCUTS/Pixel Art $label"
   cat > "$target" <<EOF
 #!/data/data/com.termux/files/usr/bin/bash
 ROOT="$ROOT"
@@ -53,23 +54,29 @@ cat >> "$TMP" <<'EOF'
 
 # >>> PROJECT-SCOPED COMMANDS >>>
 project_command() {
-  local here
+  local here aster_root epd_root pixel_root
   here="$(pwd -P)"
-  if [ "$here" = "$HOME/Aster" ]; then
-    node "$HOME/Aster/scripts/aster-command.js" "$@"
-  elif [ "$here" = "$HOME/Eternal-Pixel-Dungeon" ]; then
-    sh "$HOME/Eternal-Pixel-Dungeon/scripts/epd" "$@"
-  elif [ "$here" = "$HOME/pixel-art-engine" ]; then
-    sh "$HOME/pixel-art-engine/scripts/pixel-art-studio" "$@"
+  aster_root="$(CDPATH= cd -- "$HOME/Aster" 2>/dev/null && pwd -P)" || aster_root=""
+  epd_root="$(CDPATH= cd -- "$HOME/Eternal-Pixel-Dungeon" 2>/dev/null && pwd -P)" || epd_root=""
+  pixel_root="$(CDPATH= cd -- "$HOME/pixel-art-engine" 2>/dev/null && pwd -P)" || pixel_root=""
+  if [ -n "$aster_root" ] && [ "$here" = "$aster_root" ]; then
+    node "$aster_root/scripts/aster-command.js" "$@"
+  elif [ -n "$epd_root" ] && [ "$here" = "$epd_root" ]; then
+    sh "$epd_root/scripts/epd" "$@"
+  elif [ -n "$pixel_root" ] && [ "$here" = "$pixel_root" ]; then
+    sh "$pixel_root/scripts/pixel-art-studio" "$@"
   else
     echo "Project command refused: enter ~/Aster, ~/Eternal-Pixel-Dungeon, or ~/pixel-art-engine first." >&2
     return 2
   fi
 }
 Aster() {
-  if [ "$#" -eq 0 ]; then cd "$HOME/Aster"; return; fi
-  [ "$(pwd -P)" = "$HOME/Aster" ] || { echo "Aster commands only run from $HOME/Aster" >&2; return 2; }
-  node "$HOME/Aster/scripts/aster-command.js" "$@"
+  local aster_root here
+  aster_root="$(CDPATH= cd -- "$HOME/Aster" 2>/dev/null && pwd -P)" || { echo "Aster checkout not found." >&2; return 2; }
+  if [ "$#" -eq 0 ]; then cd "$aster_root"; return; fi
+  here="$(pwd -P)"
+  [ "$here" = "$aster_root" ] || { echo "Aster commands only run from $aster_root" >&2; return 2; }
+  node "$aster_root/scripts/aster-command.js" "$@"
 }
 aster() { Aster "$@"; }
 EOF
