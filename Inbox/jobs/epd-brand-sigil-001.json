@@ -1,0 +1,513 @@
+{
+  "schema": "pixel-art-job/v2",
+  "job_id": "epd-brand-sigil-001",
+  "project": "Eternal Pixel Dungeon",
+  "revision": 1,
+  "mode": "autonomous",
+  "iteration": 1,
+  "max_iterations": 5,
+  "asset_type": "logo",
+  "status": "draft",
+  "tags": [
+    "branding",
+    "logo",
+    "launcher-icon",
+    "eternal-pixel-dungeon",
+    "obsidian",
+    "relic-gold",
+    "crypt",
+    "teal-light"
+  ],
+  "change_summary": "Original EPD brand sigil: a sealed ancient descent-gate with a narrow spectral stairwell and relic-gold masonry. Designed as a square, readable launcher emblem without text; establishes the new Obsidian Reliquary identity.",
+  "canvas": {
+    "width": 64,
+    "height": 64,
+    "background": "#0C1119"
+  },
+  "palette": {
+    "void": "#080B11",
+    "obsidian": "#111923",
+    "basalt": "#202C38",
+    "slate": "#354553",
+    "stone": "#566878",
+    "highlight": "#83919A",
+    "bone": "#D8C9A7",
+    "gold": "#B58A4C",
+    "goldLight": "#E7C98B",
+    "ember": "#C66B46",
+    "teal": "#4F9E8B",
+    "tealLight": "#9AD9C2",
+    "deepTeal": "#245D58"
+  },
+  "frames": [
+    {
+      "name": "brand-sigil",
+      "layers": [
+        {
+          "name": "outer-sigil",
+          "operations": [
+            {
+              "op": "rect",
+              "x1": 0,
+              "y1": 0,
+              "x2": 63,
+              "y2": 63,
+              "color": "$void",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 3,
+              "y1": 3,
+              "x2": 60,
+              "y2": 60,
+              "color": "$obsidian",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 5,
+              "y1": 5,
+              "x2": 58,
+              "y2": 58,
+              "color": "$basalt",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 7,
+              "y1": 7,
+              "x2": 56,
+              "y2": 56,
+              "color": "$obsidian",
+              "fill": true
+            },
+            {
+              "op": "line",
+              "x1": 8,
+              "y1": 8,
+              "x2": 55,
+              "y2": 8,
+              "color": "$gold"
+            },
+            {
+              "op": "line",
+              "x1": 8,
+              "y1": 9,
+              "x2": 8,
+              "y2": 54,
+              "color": "$gold"
+            },
+            {
+              "op": "line",
+              "x1": 55,
+              "y1": 9,
+              "x2": 55,
+              "y2": 54,
+              "color": "$void"
+            },
+            {
+              "op": "line",
+              "x1": 9,
+              "y1": 55,
+              "x2": 54,
+              "y2": 55,
+              "color": "$void"
+            },
+            {
+              "op": "pixel",
+              "x": 10,
+              "y": 10,
+              "color": "$goldLight"
+            },
+            {
+              "op": "pixel",
+              "x": 53,
+              "y": 10,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 10,
+              "y": 53,
+              "color": "$gold"
+            },
+            {
+              "op": "pixel",
+              "x": 53,
+              "y": 53,
+              "color": "$gold"
+            }
+          ]
+        },
+        {
+          "name": "ancient-gate",
+          "operations": [
+            {
+              "op": "rect",
+              "x1": 14,
+              "y1": 14,
+              "x2": 49,
+              "y2": 52,
+              "color": "$gold",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 17,
+              "y1": 14,
+              "x2": 46,
+              "y2": 51,
+              "color": "$stone",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 20,
+              "y1": 17,
+              "x2": 43,
+              "y2": 51,
+              "color": "$obsidian",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 23,
+              "y1": 20,
+              "x2": 40,
+              "y2": 51,
+              "color": "$void",
+              "fill": true
+            },
+            {
+              "op": "line",
+              "x1": 17,
+              "y1": 14,
+              "x2": 46,
+              "y2": 14,
+              "color": "$goldLight"
+            },
+            {
+              "op": "line",
+              "x1": 17,
+              "y1": 15,
+              "x2": 17,
+              "y2": 49,
+              "color": "$highlight"
+            },
+            {
+              "op": "line",
+              "x1": 46,
+              "y1": 15,
+              "x2": 46,
+              "y2": 49,
+              "color": "$gold"
+            },
+            {
+              "op": "rect",
+              "x1": 14,
+              "y1": 12,
+              "x2": 49,
+              "y2": 16,
+              "color": "$gold",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 18,
+              "y1": 10,
+              "x2": 45,
+              "y2": 13,
+              "color": "$bone",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 22,
+              "y1": 8,
+              "x2": 41,
+              "y2": 10,
+              "color": "$gold",
+              "fill": true
+            },
+            {
+              "op": "pixel",
+              "x": 31,
+              "y": 6,
+              "color": "$goldLight"
+            },
+            {
+              "op": "pixel",
+              "x": 32,
+              "y": 6,
+              "color": "$goldLight"
+            },
+            {
+              "op": "line",
+              "x1": 14,
+              "y1": 50,
+              "x2": 49,
+              "y2": 50,
+              "color": "$gold"
+            },
+            {
+              "op": "line",
+              "x1": 17,
+              "y1": 52,
+              "x2": 46,
+              "y2": 52,
+              "color": "$goldLight"
+            }
+          ]
+        },
+        {
+          "name": "descending-light",
+          "operations": [
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  30,
+                  21
+                ],
+                [
+                  33,
+                  21
+                ],
+                [
+                  37,
+                  27
+                ],
+                [
+                  35,
+                  31
+                ],
+                [
+                  37,
+                  35
+                ],
+                [
+                  34,
+                  39
+                ],
+                [
+                  36,
+                  43
+                ],
+                [
+                  32,
+                  49
+                ],
+                [
+                  29,
+                  49
+                ],
+                [
+                  27,
+                  43
+                ],
+                [
+                  29,
+                  39
+                ],
+                [
+                  26,
+                  35
+                ],
+                [
+                  28,
+                  31
+                ],
+                [
+                  26,
+                  27
+                ]
+              ],
+              "color": "$deepTeal",
+              "fill": true
+            },
+            {
+              "op": "polygon",
+              "points": [
+                [
+                  31,
+                  23
+                ],
+                [
+                  33,
+                  23
+                ],
+                [
+                  35,
+                  28
+                ],
+                [
+                  33,
+                  31
+                ],
+                [
+                  35,
+                  35
+                ],
+                [
+                  32,
+                  39
+                ],
+                [
+                  34,
+                  43
+                ],
+                [
+                  32,
+                  47
+                ],
+                [
+                  30,
+                  43
+                ],
+                [
+                  31,
+                  39
+                ],
+                [
+                  28,
+                  35
+                ],
+                [
+                  30,
+                  31
+                ],
+                [
+                  28,
+                  28
+                ]
+              ],
+              "color": "$teal",
+              "fill": true
+            },
+            {
+              "op": "line",
+              "x1": 31,
+              "y1": 25,
+              "x2": 32,
+              "y2": 29,
+              "color": "$tealLight"
+            },
+            {
+              "op": "line",
+              "x1": 30,
+              "y1": 33,
+              "x2": 33,
+              "y2": 36,
+              "color": "$tealLight"
+            },
+            {
+              "op": "pixel",
+              "x": 32,
+              "y": 41,
+              "color": "$tealLight"
+            },
+            {
+              "op": "pixel",
+              "x": 31,
+              "y": 45,
+              "color": "$tealLight"
+            },
+            {
+              "op": "rect",
+              "x1": 24,
+              "y1": 48,
+              "x2": 39,
+              "y2": 50,
+              "color": "$slate",
+              "fill": true
+            },
+            {
+              "op": "line",
+              "x1": 26,
+              "y1": 48,
+              "x2": 37,
+              "y2": 48,
+              "color": "$goldLight"
+            }
+          ]
+        },
+        {
+          "name": "relic-details",
+          "operations": [
+            {
+              "op": "rect",
+              "x1": 11,
+              "y1": 21,
+              "x2": 14,
+              "y2": 33,
+              "color": "$gold",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 49,
+              "y1": 21,
+              "x2": 52,
+              "y2": 33,
+              "color": "$gold",
+              "fill": true
+            },
+            {
+              "op": "pixel",
+              "x": 12,
+              "y": 23,
+              "color": "$goldLight"
+            },
+            {
+              "op": "pixel",
+              "x": 51,
+              "y": 23,
+              "color": "$goldLight"
+            },
+            {
+              "op": "pixel",
+              "x": 13,
+              "y": 31,
+              "color": "$ember"
+            },
+            {
+              "op": "pixel",
+              "x": 50,
+              "y": 31,
+              "color": "$ember"
+            },
+            {
+              "op": "rect",
+              "x1": 18,
+              "y1": 56,
+              "x2": 45,
+              "y2": 57,
+              "color": "$gold"
+            },
+            {
+              "op": "rect",
+              "x1": 22,
+              "y1": 58,
+              "x2": 41,
+              "y2": 59,
+              "color": "$stone"
+            },
+            {
+              "op": "pixel",
+              "x": 31,
+              "y": 57,
+              "color": "$goldLight"
+            },
+            {
+              "op": "pixel",
+              "x": 32,
+              "y": 57,
+              "color": "$goldLight"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
