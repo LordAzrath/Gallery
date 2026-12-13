@@ -4,6 +4,7 @@ ROOT="$HOME/pixel-art-engine"
 [ -d "$ROOT" ] || { echo "Pixel Art Studio checkout not found at $ROOT" >&2; exit 2; }
 [ -f "$ROOT/scripts/pixel-art-studio" ] || { echo "Command dispatcher is missing." >&2; exit 2; }
 [ -n "${PREFIX:-}" ] || { echo "Run this installer from Termux." >&2; exit 2; }
+command -v node >/dev/null 2>&1 || { echo "Node.js is required for the shared Aster command registry." >&2; exit 2; }
 
 SHORTCUTS="$HOME/.shortcuts"
 mkdir -p "$SHORTCUTS"
@@ -12,8 +13,8 @@ write_widget() {
   cat > "$target" <<EOF
 #!/data/data/com.termux/files/usr/bin/bash
 ROOT="$ROOT"
-HERE="$(pwd -P)"
-if [ "$HERE" != "$ROOT" ]; then
+HERE="\$(pwd -P)"
+if [ "\$HERE" != "\$ROOT" ]; then
   echo "Pixel Art Studio widget requires the current directory to be $ROOT"
   echo "Open Termux in that directory, then run this widget again."
   read -r -p "Press Enter to close... " _
@@ -37,7 +38,7 @@ write_widget "Status" status
 write_widget "Doctor" doctor
 write_widget "Shortcuts" shortcuts
 
-# Rebuild only our marked shell block; keep unrelated user shell config intact.
+# Rebuild only our marked shell block; preserve unrelated user shell config.
 BASHRC="$HOME/.bashrc"
 TMP="$(mktemp)"
 if [ -f "$BASHRC" ]; then
@@ -71,14 +72,33 @@ Aster() {
 }
 aster() { Aster "$@"; }
 EOF
-# Common, prefix-free command names. The active project directory selects the handler.
-for name in Help Update Pull Run Start Once Validate Render Preview Test Tests Check Verify Status Version Doctor Diagnose Shortcuts Setup Stop Logs Log; do
+
+# Preserve the established Aster aliases by deriving first-word commands
+# from its live registry instead of maintaining a fragile copied list.
+WORDS="$(node - "$HOME/Aster/scripts/aster-command-map.json" <<'NODE'
+const fs = require('node:fs');
+const map = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const words = new Set();
+for (const entry of map.commands) {
+  for (const phrase of [entry.command, ...(entry.synonyms || []), ...(entry.orientations || [])]) {
+    const first = phrase.trim().split(/\s+/)[0].toLowerCase();
+    if (/^[a-z][a-z0-9_]*$/.test(first)) words.add(first);
+  }
+}
+for (const word of [...words].sort()) console.log(word);
+NODE
+)"
+while IFS= read -r word; do
+  [ -n "$word" ] || continue
+  title="$(printf '%s' "$word" | awk '{print toupper(substr($0,1,1)) substr($0,2)}')"
+  printf '%s() { project_command %q "$@"; }\n' "$title" "$word" >> "$TMP"
+done <<EOF
+$WORDS
+EOF
+
+# EPD and Pixel Art Studio expose a stable common command vocabulary.
+for name in Help Update Pull Deps Run Start Once Validate Render Preview Test Tests Check Verify Lint Build Android Release Clean Status Version Doctor Diagnose Shortcuts Setup Stop Logs Log; do
   lower="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')"
-  printf '%s() { project_command %q "$@"; }\n' "$name" "$lower" >> "$TMP"
-done
-# Aster's existing single-word command entry points remain available in ~/Aster.
-for name in Backup UpdateApp Dashboard Health Maintenance Publicity AppSetup CompanionSetup BootSetup Notifications Memory Model; do
-  lower="$(printf '%s' "$name" | sed -E 's/([a-z])([A-Z])/\1-\L\2/g' | tr '[:upper:]' '[:lower:]')"
   printf '%s() { project_command %q "$@"; }\n' "$name" "$lower" >> "$TMP"
 done
 cat >> "$TMP" <<'EOF'
@@ -86,6 +106,7 @@ cat >> "$TMP" <<'EOF'
 EOF
 mv "$TMP" "$BASHRC"
 echo "Installed Pixel Art Studio shell shortcuts and Termux:Widget entries."
-echo "Shell commands dispatch only from ~/pixel-art-engine (or the existing Aster/EPD project roots)."
+echo "The shared shell dispatcher recognises ~/Aster, ~/Eternal-Pixel-Dungeon and ~/pixel-art-engine."
+echo "Commands refuse to run outside a recognised project directory."
 echo "Apply changes with: source ~/.bashrc"
 echo "Refresh the Termux:Widget shortcut list."
