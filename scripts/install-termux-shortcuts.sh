@@ -171,7 +171,6 @@ EOF
 
 bash -n "$TMP"
 mv "$TMP" "$BASHRC"
-chmod 600 "$BASHRC"
 
 echo "Installed Pixel Art Studio shell shortcuts and Termux:Widget entries."
 echo "Global entry points: PixelArt <command>, PA <command>, or PAUpdate/PARun/etc."
