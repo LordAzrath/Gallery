@@ -33,7 +33,7 @@ source ~/.bashrc
 ~~~
 
 The installer:
-- Replaces only its own marked `.bashrc` block and preserves content outside it.
+- Replaces only its own marked `.bashrc` block (and removes the obsolete shared block from the previous shortcut system), preserving all other project blocks and unrelated content.
 - Installs global `PixelArt` / `PA` wrappers and explicit `PA...` shortcuts.
 - Installs Termux:Widget launchers that resolve and enter `~/pixel-art-engine` themselves.
 - Does not require Termux or Termux:Widget to start in the project directory.
@@ -182,7 +182,7 @@ Index scans image files under Projects, reads source-job metadata where availabl
 
 - `scripts/pixel-art-studio` is the engine dispatcher and intentionally verifies its current directory.
 - `scripts/install-termux-shortcuts.sh` installs the global shell wrappers and self-locating widget launchers.
-- `Shortcut-Check` verifies expected widget scripts, their launch paths and shell syntax, plus managed shell entries.
+- `Shortcut-Check` verifies expected widget scripts, their launch paths and shell syntax, plus the Pixel Art-specific managed shell block.
 - `scripts/test-termux-shortcuts.sh` integration-tests repeat installation, preservation of unrelated `.bashrc` content, every widget's launch directory, and global shell argument forwarding. It runs in GitHub Actions.
 - `scripts/asset_library.py` builds/searches the derived catalogue.
 - Runtime remains `pixel_art_v3.py`; schema remains `pixel-art-job/v2`.
