@@ -20,7 +20,7 @@
 18. Run is foreground-only and must not install dependencies or update code. Update fast-forwards clean main only. Stop runner with Ctrl+C.
 19. Commands are directory-scoped; never silently change directory or run against the wrong project.
 20. Keep tokens in the existing owner-only local credential file. Never put secrets in jobs, commits, logs, prompts or public repository files.
-21. Keep reusable technical sources in References/README.md and project-specific inspiration in Projects/<slug>/REFERENCES.md.
+21. Keep reusable technical sources in References/README.md, visual study examples in References/Pixel-Art/ (read the relevant category before substantial art work), and project-specific inspiration in Projects/<slug>/REFERENCES.md. Treat the gallery as study material, not permission to copy a design.
 22. Create new projects with project_tools.py; never overwrite existing metadata, revisions or source jobs.
 23. Review state is an overlay in asset-review.json; refresh the catalogue with Index.
 24. Run Preflight before export/delivery. Export creates a ZIP and must never modify source assets.
