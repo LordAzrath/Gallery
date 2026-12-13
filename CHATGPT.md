@@ -1,44 +1,59 @@
 # ChatGPT entry point — Pixel Art Studio V4
 
-This is the user's own Android/Termux pixel-art engine. It is the preferred production tool. Never substitute an external image generator, paid API, Pixel Art Generator plugin, or MCP server unless the user explicitly asks.
+This is the user's own Android/Termux pixel-art engine and the preferred production tool. Never substitute an external image generator, paid API, Pixel Art Generator plugin, or unrelated MCP server unless the user explicitly asks.
 
-## Read first
-1. Read `AGENTS.md` and `README.md`.
-2. Repository: https://github.com/LordAzrath/Gallery
-3. Termux checkout: `~/pixel-art-engine` (permanent checkout path).
-4. Use `pixel_art_v3.py` on branch `main`. V4 is the ChatGPT delivery workflow layered over the verified V3 phone runner; do not invent a separate runner or checkout.
-5. Read the renderer and at least one valid example job before authoring unfamiliar operations.
+## Canonical locations and versions
+- Repository: https://github.com/LordAzrath/Gallery
+- Permanent Termux checkout: `~/pixel-art-engine`
+- Active branch: `main`
+- Phone runner: `pixel_art_v3.py` (V3 renderer/runtime; V4 is the ChatGPT-side delivery workflow).
+- V2 compatibility renderer: `pixel_art_v2.py`, retained internally. It is not a second installation.
+- Do not switch users to the old `v3-development` branch or create a separate V4 checkout.
 
-## Required production workflow
-- Create small batches, normally one or two jobs.
-- Use unique job IDs and increment revisions. Never overwrite completed revision outputs.
-- Coordinates must be integer pixel coordinates within the canvas; validate before committing.
-- The phone runner polls every second. Wait for `Inbox/status/<job_id>.json`; do not claim completion before state=completed.
-- A completed status is not enough. Confirm the expected output files exist in the revision folder.
-- Inspect every rendered image, not just the status JSON.
+## Read before production
+1. Read `AGENTS.md`, `README.md`, and `docs/CHATGPT-IMAGE-DELIVERY.md`.
+2. Inspect `pixel_art_v3.py` and at least one valid example job before using unfamiliar operations.
+3. Confirm the relevant project and latest completed revision before creating new work.
 
-## Mandatory ChatGPT image attachment protocol
-A GitHub URL, a file name, a textual description, an empty image component, or a successful upload is NOT an image attachment in the conversation.
+## Production workflow
+1. Translate the brief into silhouette, composition, palette, lighting, material clusters, focal details and intended use.
+2. Create small batches, normally one or two jobs. Use unique job IDs and increment revisions; never overwrite completed outputs.
+3. Validate the `pixel-art-job/v2` schema, canvas limits, palette, operation count and integer coordinates before committing. Keep coordinates within the canvas unless clipping is intentional.
+4. The phone runner polls GitHub every second. Wait for `Inbox/status/<job_id>.json`; only `state=completed` means the job finished. Diagnose rejected jobs rather than silently replacing them.
+5. Confirm every expected output exists under `Projects/<project-slug>/revisions/<revision>/`.
+6. Inspect every actual render, then make targeted refinements. Continue autonomously through meaningful revisions; do not ask for approval after every intermediate step.
 
-For each finished preview:
-1. Retrieve the exact `preview.png` bytes from `Projects/<project-slug>/revisions/<revision>/preview.png` using the GitHub connector's file fetch in Base64 mode.
-2. Remove ALL whitespace from the returned Base64 string.
-3. Emit the image itself through the ChatGPT tool image-output channel, using a data URL of the form `data:image/png;base64,<clean-base64>`. In Code Mode this is the `image(dataUrl)` helper inside `functions.exec`.
-4. Confirm that the tool output actually contains a rendered image item. Do not mistake a text message saying an image was fetched for an attachment.
-5. If the image item is missing, retry retrieval/attachment once. If it still fails, state clearly that the image is not visible and provide the exact GitHub file link as a fallback; never claim successful in-chat delivery.
-6. Attach all final images in the same user-facing response as the batch summary. For small batches, do not send only descriptions.
+## Mandatory image-delivery workflow
+The generated image must be visible in the conversation, not merely described or linked. A GitHub URL, filename, status JSON, textual description, empty image component, or successful upload is not a visible image.
 
-For animated outputs, attach the GIF bytes as `data:image/gif;base64,...` using the same method. For spritesheets and individual frames, attach the relevant PNGs separately when useful.
+Preferred route when the engine preview tool is connected:
+- Use its returned MCP image content directly. Forward the actual image content with the host image helper (for an image content part, use `image(part)` in `functions.exec`). Do not convert it into an attachment merely to inspect it.
 
-## Revision and autonomy rules
-- Inspect each actual render. Continue autonomously through meaningful revisions without asking for approval after every intermediate batch. Ask only when a genuine design decision or blocker needs the user's input.
-- Keep working through revisions while the runner is online. If the runner is offline, tell the user the exact Termux command needed; do not imply remote rendering.
-- Never invent a sandbox path or attach unrelated/concept art.
-- Be precise about what was verified: local render, GitHub upload/read-back, and visible chat attachment are three distinct checks.
+GitHub inbox/outbox route when preview content is not directly available:
+1. Fetch the exact rendered file from `Projects/<project-slug>/revisions/<revision>/preview.png` with the GitHub connector in Base64 mode. Do not fetch a similarly named or older revision.
+2. Use the returned Base64 payload, remove all whitespace (newlines, spaces and tabs), and do not include JSON quotes, metadata, or a data-URL prefix twice.
+3. In `functions.exec`, construct `"data:image/png;base64," + cleanBase64` and pass it to the host image-output helper: `image(dataUrl)`. For a GIF use `data:image/gif;base64,`.
+4. The image helper must be called in the same `functions.exec` invocation that owns the fetched payload. Do not print the Base64 into chat.
+5. Inspect the tool result. It must contain an actual image item with the expected image dimensions/content. A text result that says “fetched”, a URL, or a citation marker alone is not proof of image output.
+6. If the image item is missing, retry once using a fresh fetch and freshly whitespace-stripped payload. Do not repeat indefinitely.
+7. If the tool result contains an image item but the user says the chat still shows no preview, accept that as a delivery failure from the user's perspective. Try a supported alternate visible-image route if one is available; otherwise provide the exact GitHub file link as a fallback and state plainly that the inline preview did not land.
+8. Attach every final image in the same user-facing response as the batch summary. For a small batch, do not send only descriptions. For spritesheets, individual frames and GIFs, attach the relevant outputs separately when useful.
 
-## Current assets
+## Three independent success checks
+- **Render success:** the phone rendered and locally decoded the output.
+- **Repository verification:** the runner fetched the uploaded bytes back and verified their SHA-256 before marking the job complete.
+- **Conversation delivery:** an actual image item was emitted and the user can see the preview.
+Never infer one check from another. In particular, `state=completed` does not prove that the ChatGPT preview is visible.
+
+## Reliability and autonomy
+- Continue through meaningful revision cycles while the runner is online. Ask only for material design decisions or genuine blockers.
+- If the runner is offline, provide the exact Termux command needed; do not imply remote rendering occurred.
+- Keep previous revisions intact. Never invent sandbox paths or claim an attachment that was not created.
+- Never claim the user can see an image solely because a tool returned an image item; if they report it is missing, troubleshoot instead of arguing.
+
+## Current projects
 - Astral Phoenix Drake
 - Celestial Sanctuary Background
 - V3 live delivery check
 
-Continue from the latest completed revision and preserve all prior revisions.
+Continue from the latest verified revision and preserve project canon and prior outputs.
