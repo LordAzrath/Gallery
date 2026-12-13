@@ -1,0 +1,7 @@
+{
+  "schema": "pixel-art-status/v2",
+  "job_id": "celestial-sanctuary-background-001",
+  "state": "rejected",
+  "error": "coordinates must be bounded integers",
+  "completed_at": "2026-12-13T14:19:04Z"
+}
