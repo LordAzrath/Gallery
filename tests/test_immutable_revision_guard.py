@@ -53,21 +53,21 @@ class ImmutableRevisionGuardTests(unittest.TestCase):
 
     def test_identical_retry_is_a_noop(self):
         gh = FakeGitHub()
-        core.GitHub.put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"png-data", "first")
-        core.GitHub.put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"png-data", "retry")
+        core_put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"png-data", "first")
+        core_put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"png-data", "retry")
         self.assertEqual(gh.put_count, 1)
 
     def test_different_content_cannot_replace_an_existing_revision(self):
         gh = FakeGitHub()
-        core.GitHub.put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"first", "first")
+        core_put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"first", "first")
         with self.assertRaisesRegex(core.JobError, "Refusing to overwrite"):
-            core.GitHub.put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"second", "second")
+            core_put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"second", "second")
         self.assertEqual(gh.put_count, 1)
 
     def test_mutable_status_files_remain_updatable(self):
         gh = FakeGitHub()
-        core.GitHub.put_bytes(gh, "Inbox/status/epd-test.json", b"pending", "first")
-        core.GitHub.put_bytes(gh, "Inbox/status/epd-test.json", b"completed", "second")
+        core_put_bytes(gh, "Inbox/status/epd-test.json", b"pending", "first")
+        core_put_bytes(gh, "Inbox/status/epd-test.json", b"completed", "second")
         self.assertEqual(gh.put_count, 2)
 
 
@@ -80,7 +80,7 @@ class ImmutableRevisionGuardTests(unittest.TestCase):
 
     def test_preflight_detects_conflict_before_any_upload(self):
         gh = FakeGitHub()
-        core.GitHub.put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"old", "seed")
+        core_put_bytes(gh, "Projects/epd/revisions/1/preview.png", b"old", "seed")
         before = gh.put_count
         with self.assertRaisesRegex(core.JobError, "Refusing to overwrite"):
             core.preflight_immutable_targets(gh, [
