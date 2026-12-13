@@ -13,7 +13,7 @@ def verified_put_bytes(self, path, data, message):
     self.request('PUT', '/repos/' + self.repo + '/contents/' + q, body)
     check = self.request('GET', '/repos/' + self.repo + '/contents/' + q)
     if not check or not check.get('content'): raise RuntimeError('Remote verification failed: ' + path)
-    remote = base64.b64decode(re.sub(r'\\s+', '', check['content']))
+    remote = base64.b64decode(re.sub(r'\s+', '', check['content']))
     if hashlib.sha256(remote).digest() != hashlib.sha256(data).digest():
         raise RuntimeError('Remote checksum mismatch: ' + path)
 
