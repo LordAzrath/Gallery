@@ -1,5 +1,14 @@
 {
   "schema": "pixel-art-project-index/v2",
-  "projects": [],
+  "projects": [
+    {
+      "slug": "v2-smoke-test",
+      "name": "V2 Smoke Test",
+      "last_job": "v2-smoke-test-001",
+      "last_revision": 1,
+      "output": "Projects/v2-smoke-test/revisions/1",
+      "updated_at": "2026-12-13T14:13:45Z"
+    }
+  ],
   "note": "Updated by the Android runner as projects are rendered."
 }
