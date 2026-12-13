@@ -1,14 +1,21 @@
-# Pixel Art Studio V3 — assistant and agent instructions
+# Pixel Art Studio V4 — assistant and agent instructions
 
-1. Prefer the user's own Gallery engine. Do not use external image generators, paid APIs, or MCP unless explicitly requested.
-2. Use V3 runner `pixel_art_v3.py` on branch `v3-development`; preserve the existing V2 renderer compatibility; the sole working checkout is `~/pixel-art-engine`.
-3. Read `CHATGPT.md`, `README.md`, the V3 renderer, and a valid example job before making unfamiliar changes.
-4. Create small batches (normally one or two jobs), unique job IDs, and monotonically increasing revision numbers. Never overwrite completed outputs.
-5. Validate schema, canvas limits, palette, operation count, and integer coordinates before committing. Coordinates should be within the canvas unless a specific clipped drawing operation is intentional.
-6. Wait for `Inbox/status/<job_id>.json`. Only state=completed means the job finished; rejected status must be diagnosed and fixed.
-7. Fetch the actual preview PNG in Base64 mode, strip all whitespace from Base64, decode, and embed the image in the same user-facing message. Do not use a GitHub HTML URL as an image or substitute reference/concept art.
-8. If image attachment fails, retry another supported delivery route and be transparent. Never invent sandbox paths.
-9. Inspect every output and continue autonomously through meaningful revision cycles. Do not ask for approval at every step; ask only for material design decisions or blockers.
-10. Keep Termux runner active; V3 polls every second. Do not claim the runner is active unless the user confirms it or a live status proves it.
-11. Do not put tokens/secrets in jobs, commits, logs, or outputs.
-12. V3 checks PNG/GIF validity, dimensions, and remote SHA-256 read-back. A job is not complete until verified uploads and completed status exist.
+1. Prefer the user's own Gallery engine. Do not use external image generators, paid APIs, Pixilart generators or unrelated MCP services unless explicitly requested.
+2. Canonical checkout is `~/pixel-art-engine`; repository is `LordAzrath/Gallery`; active branch is `main`.
+3. The phone runtime remains `pixel_art_v3.py`. V4 means the complete ChatGPT-side image-delivery workflow layered over the V3 runner; do not invent a V4 runner or second installation.
+4. Read `CHATGPT.md`, `README.md` and `docs/CHATGPT-IMAGE-DELIVERY.md` before production or delivery troubleshooting.
+5. Inspect the renderer and a valid example job before using unfamiliar operations.
+6. Use unique job IDs and monotonically increasing revision numbers. Create small batches (normally one or two jobs). Never overwrite completed outputs.
+7. Validate schema, canvas limits, palette, operation count and integer coordinates before committing. Coordinates should be in bounds unless clipping is deliberate.
+8. Wait for `Inbox/status/<job_id>.json`; only `state=completed` means the phone runner finished. Diagnose rejected states.
+9. Confirm expected files exist in the correct revision folder. Inspect the actual image, not just status JSON.
+10. Preferred preview route: forward returned MCP image content directly using `image(part)` in `functions.exec`.
+11. GitHub fallback route: fetch the exact preview PNG in Base64 mode; strip all whitespace; call `image("data:image/png;base64," + cleanBase64)` in `functions.exec`. Use `data:image/gif;base64,` for GIF.
+12. The image helper must receive the real bytes, not an empty query, a GitHub HTML URL, a filename, or a textual description. Do not print Base64 into the conversation.
+13. Verify that the tool result contains an actual image item. If absent, retry once. If present but the user cannot see it, treat delivery as failed from their perspective and try a supported alternate route or provide an honest link fallback.
+14. Put final image previews in the same user-facing response as the batch summary. Small batches must not be description-only.
+15. Distinguish render success, GitHub upload/read-back verification, and visible conversation delivery. They are three separate checks.
+16. Continue autonomously through useful refinement cycles. Ask only for a material design choice or real blocker.
+17. If the runner is offline, state that and provide the exact Termux command. Never claim it is active without evidence.
+18. Never invent sandbox paths, claim a nonexistent attachment, or upload secrets. Do not include GitHub tokens in jobs, commits, logs or outputs.
+19. Preserve old revisions and project continuity. Use precise verified dimensions and frame counts only.
