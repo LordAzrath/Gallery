@@ -23,6 +23,6 @@ jobs:
       - name: Check shell scripts
         run: |
           sh -n scripts/pixel-art-studio
-          bash -n scripts/install-termux-shortcuts.sh
+          bash -n scripts/install-termux-shortcuts.sh scripts/project-shortcut-dispatch.sh
           bash -n scripts/test-termux-shortcuts.sh
           bash scripts/test-termux-shortcuts.sh
