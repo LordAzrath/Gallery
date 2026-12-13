@@ -1,0 +1,139 @@
+#!/usr/bin/env sh
+set -eu
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+CURRENT=$(pwd -P)
+if [ "$CURRENT" != "$ROOT" ]; then
+  echo "Pixel Art Studio commands only run from $ROOT" >&2
+  exit 2
+fi
+cd "$ROOT"
+COMMAND=${1:-help}
+if [ "$#" -gt 0 ]; then shift; fi
+COMMAND=$(printf '%s' "$COMMAND" | tr '[:upper:]' '[:lower:]' | tr '_' '-')
+need_python() {
+  command -v python >/dev/null 2>&1 || { echo "Python is missing. Install Python 3 in Termux."; exit 2; }
+}
+credential_path() {
+  if [ -f config.json ] && command -v python >/dev/null 2>&1; then
+    python -c 'import json; from pathlib import Path; c=json.load(open("config.json")); print(Path(c.get("token_file", "~/.config/pixel-art-studio/github.env")).expanduser())'
+  else
+    printf '%s\\n' "$HOME/.config/pixel-art-studio/github.env"
+  fi
+}
+case "$COMMAND" in
+  help|-h|--help)
+    cat <<EOF
+Pixel Art Studio V4 — directory-scoped commands
+
+  Help                 Show this help
+  Update / Pull        Fast-forward this checkout from origin/main
+  Run / Start          Start the V3 GitHub inbox runner (foreground)
+  Once                 Process the GitHub inbox once, then exit
+  Validate <job.json>  Validate a local pixel-art-job/v2 job
+  Render <job.json>    Render a local job; accepts --output <directory>
+  Test / Tests         Run the V3 unit tests
+  Check                Run tests and Python syntax validation
+  Status               Show branch, working tree and key files
+  Version              Show workflow/runtime versions and commit
+  Doctor               Check Python, Pillow, Git, config and credentials
+  Shortcuts            List shell and Termux:Widget shortcuts
+  Setup                Install or refresh project-scoped shortcuts
+
+Commands only run while the current directory is exactly:
+  $ROOT
+
+The V4 workflow uses pixel_art_v3.py; no separate V4 runner is installed.
+Stop Run with Ctrl+C. Run Update before Run when source changes are needed.
+EOF
+    ;;
+  update|pull|refresh)
+    [ "$(git branch --show-current)" = "main" ] || { echo "Switch to main before updating."; exit 2; }
+    [ -z "$(git status --porcelain)" ] || { echo "Working tree has local changes. Commit or stash them before Update."; exit 2; }
+    git fetch origin
+    git merge --ff-only origin/main
+    ;;
+  run|start|launch)
+    need_python
+    exec python pixel_art_v3.py "$@"
+    ;;
+  once|run-once)
+    need_python
+    exec python pixel_art_v3.py --once "$@"
+    ;;
+  validate|check-job)
+    [ "$#" -ge 1 ] || { echo "Usage: Validate <job.json>"; exit 2; }
+    need_python
+    exec python pixel_art_v3.py --validate "$1"
+    ;;
+  render|preview)
+    [ "$#" -ge 1 ] || { echo "Usage: Render <job.json> [--output directory]"; exit 2; }
+    need_python
+    job=$1; shift
+    exec python pixel_art_v3.py --render "$job" "$@"
+    ;;
+  test|tests)
+    need_python
+    exec python -m unittest -v test_v3.py
+    ;;
+  check|verify)
+    need_python
+    python -m py_compile pixel_art_v2.py pixel_art_v3.py test_v3.py
+    python -m unittest -v test_v3.py
+    ;;
+  status)
+    printf 'Pixel Art Studio V4 workflow / V3 runner\n'
+    printf 'Directory: %s\nBranch: ' "$ROOT"
+    git branch --show-current
+    git status --short --branch
+    printf 'Runner: '; [ -f pixel_art_v3.py ] && echo present || echo MISSING
+    printf 'Config: '; [ -f config.json ] && echo present || echo MISSING
+    TOKEN_FILE=$(credential_path)
+    printf 'Credential file: '
+    if [ -f "$TOKEN_FILE" ]; then echo present; else echo missing; fi
+    ;;
+  version)
+    printf 'Pixel Art Studio workflow: V4\nPhone runtime: V3 (pixel_art_v3.py)\nJob schema: pixel-art-job/v2\nCommit: '
+    git rev-parse --short HEAD
+    ;;
+  doctor|diagnose)
+    echo "===== PIXEL ART STUDIO DOCTOR ====="
+    printf 'Project: %s\n' "$ROOT"
+    printf 'Git: '; git --version
+    printf 'Branch: '; git branch --show-current
+    printf 'Python: '; if command -v python >/dev/null 2>&1; then python --version; else echo MISSING; fi
+    printf 'Pillow: '; if python -c 'import PIL' >/dev/null 2>&1; then python -c 'import PIL; print(PIL.__version__)'; else echo MISSING; fi
+    printf 'Runner: '; [ -f pixel_art_v3.py ] && echo present || echo MISSING
+    printf 'Config: '; [ -f config.json ] && echo present || echo MISSING
+    TOKEN_FILE=$(credential_path)
+    printf 'Credential file: '; if [ -f "$TOKEN_FILE" ]; then echo present; else echo MISSING; fi
+    if [ -f config.json ] && command -v python >/dev/null 2>&1; then
+      python -c 'import json; c=json.load(open("config.json")); print("GitHub repository: %s/%s" % (c.get("owner","LordAzrath"),c.get("repo","Gallery")))'
+    fi
+    ;;
+  shortcuts)
+    cat <<'EOF'
+Pixel Art Studio shell commands:
+Help, Update, Pull, Run, Start, Once, Validate, Render, Preview,
+Test, Tests, Check, Verify, Status, Version, Doctor, Diagnose,
+Shortcuts, Setup.
+
+Termux:Widget entries use the "Pixel Art ..." prefix to avoid collisions
+with Aster and Eternal Pixel Dungeon widget names.
+EOF
+    ;;
+  setup|install-shortcuts)
+    exec sh "$ROOT/scripts/install-termux-shortcuts.sh"
+    ;;
+  stop)
+    echo "Run is a foreground process. Press Ctrl+C in its Termux session to stop it."
+    ;;
+  logs|log)
+    echo "The runner writes live output to its foreground Termux session; no log-file command is configured."
+    ;;
+  *)
+    echo "Unknown Pixel Art Studio command: $COMMAND" >&2
+    echo "Run Help for supported commands." >&2
+    exit 2
+    ;;
+esac

@@ -6,14 +6,38 @@ This is the user's own Android/Termux pixel-art engine and the preferred product
 - Repository: https://github.com/LordAzrath/Gallery
 - Permanent Termux checkout: `~/pixel-art-engine`
 - Active branch: `main`
-- Phone runner: `pixel_art_v3.py` (V3 renderer/runtime; V4 is the ChatGPT-side delivery workflow).
+- Phone runner: `pixel_art_v3.py` (V3 renderer/runtime; V4 is the ChatGPT-side delivery and command workflow).
 - V2 compatibility renderer: `pixel_art_v2.py`, retained internally. It is not a second installation.
 - Do not switch users to the old `v3-development` branch or create a separate V4 checkout.
 
 ## Read before production
-1. Read `AGENTS.md`, `README.md`, and `docs/CHATGPT-IMAGE-DELIVERY.md`.
+1. Read `AGENTS.md`, `README.md`, `docs/CHATGPT-IMAGE-DELIVERY.md`, and `docs/TERMUX-COMMANDS.md`.
 2. Inspect `pixel_art_v3.py` and at least one valid example job before using unfamiliar operations.
 3. Confirm the relevant project and latest completed revision before creating new work.
+
+## Directory-scoped command interface
+The user has matching Termux command conventions in Aster and Eternal Pixel Dungeon. Preserve these:
+- Prefix-free title-case commands (for example `Update`, `Run`, `Status`, `Doctor`).
+- Commands dispatch according to the exact current project directory.
+- Commands refuse to run outside recognised roots and never silently change directory.
+- Aster's multiword command registry remains authoritative for Aster actions.
+- Pixel Art widget labels use the `Pixel Art ` prefix to avoid collisions.
+
+Canonical Pixel Art commands from `~/pixel-art-engine`:
+- `Help`, `Update`/`Pull`, `Run`/`Start`, `Once`
+- `Validate <job.json>`, `Render <job.json> [--output DIR]`
+- `Test`/`Tests`, `Check`/`Verify`
+- `Status`, `Version`, `Doctor`/`Diagnose`
+- `Shortcuts`, `Setup`, `Stop`, `Logs`
+
+Important semantics:
+- `Run` starts the existing `pixel_art_v3.py` runner in the foreground. It does not install dependencies, update code, or create a background service. Stop with Ctrl+C.
+- `Update` fast-forwards local `main` only and refuses a dirty working tree or another branch.
+- `Once` processes the inbox once.
+- `Validate` only validates; `Render` locally renders and does not submit a GitHub job.
+- Do not invent daemon, stop-process, logs-file, build, release, or app-update functionality.
+- Before changing shortcuts, inspect the current EPD and Aster command installers to preserve shared shell behaviour.
+- To install: `cd ~/pixel-art-engine && sh scripts/install-termux-shortcuts.sh && source ~/.bashrc`.
 
 ## Production workflow
 1. Translate the brief into silhouette, composition, palette, lighting, material clusters, focal details and intended use.
