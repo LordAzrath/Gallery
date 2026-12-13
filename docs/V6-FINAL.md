@@ -15,6 +15,7 @@ Creates `Projects/<slug>/project.json`, `Projects/<slug>/REFERENCES.md` and `Pro
 ## References
 
 - Repository-wide reusable resources: `References/README.md`.
+- Curated visual study board: `References/Pixel-Art/` (100 positive examples across four categories, plus 25 reserved slots). Read the relevant category before substantial art production; study principles rather than copying distinctive designs.
 - Project-specific inspirations and source notes: `Projects/<slug>/REFERENCES.md`.
 - Add a project reference:
 
