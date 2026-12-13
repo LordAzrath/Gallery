@@ -1,6 +1,6 @@
 # Pixel Art Engine V4
 
-Android/Termux pixel-art production using a GitHub inbox/outbox and a deterministic Pillow renderer. The phone-side runner remains `pixel_art_v3.py`; V4 standardises the ChatGPT-side image-delivery process so the actual rendered exports appear as previews in the conversation.
+Android/Termux pixel-art production using a GitHub inbox/outbox and a deterministic Pillow renderer. The phone-side runner remains `pixel_art_v3.py`; V4 standardises the ChatGPT-side image-delivery process and adds directory-scoped Termux commands.
 
 ## Canonical setup
 
@@ -20,14 +20,33 @@ git pull --ff-only origin main
 python pixel_art_v3.py
 ```
 
-Keep Termux running and exempt it from Android battery optimisation. Stop with Ctrl+C. Useful commands:
+## V4 Termux shortcuts
+
+Install or refresh the prefix-free, directory-scoped commands:
 
 ```bash
-python pixel_art_v3.py --once
-python pixel_art_v3.py --validate job.json
-python pixel_art_v3.py --render job.json --output preview-output
-python pixel_art_v3.py --poll-seconds 1
+cd ~/pixel-art-engine
+sh scripts/install-termux-shortcuts.sh
+source ~/.bashrc
 ```
+
+See [docs/TERMUX-COMMANDS.md](docs/TERMUX-COMMANDS.md) for the complete command and widget reference.
+
+Common commands (run from `~/pixel-art-engine`):
+
+| Command | Purpose |
+|---|---|
+| `Help` | Show available commands |
+| `Update` / `Pull` | Fast-forward clean local `main` from origin |
+| `Run` / `Start` | Run the V3 inbox poller in the foreground |
+| `Once` | Process the inbox once |
+| `Validate <job.json>` | Validate a local job |
+| `Render <job.json>` | Render a local job |
+| `Test` / `Check` | Run unit tests / compile and test |
+| `Status` / `Version` / `Doctor` | Inspect project and environment |
+| `Shortcuts` / `Setup` | List or reinstall shortcuts |
+
+Run is foreground-only and does not install dependencies or update source. Press Ctrl+C in its Termux session to stop it. Commands refuse to run outside the project root. The shared dispatcher recognises Aster, Eternal Pixel Dungeon, and Pixel Art Studio roots, so the same short command names route to the project selected by the current directory. Pixel Art Termux:Widget entries use a `Pixel Art ` label prefix to avoid name collisions.
 
 ## The V4 delivery model
 
