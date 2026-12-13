@@ -35,7 +35,9 @@ def init_project(name: str, slug: str = "", description: str = "", root: Path = 
     metadata_path = folder / "project.json"
     if metadata_path.exists():
         existing = read_json(metadata_path, {})
-        if existing.get("name") != name:
+        if not isinstance(existing, dict):
+            raise ValueError(f"Invalid project metadata: {metadata_path}")
+        if existing.get("name") != name.strip():
             raise FileExistsError(f"{metadata_path} already belongs to {existing.get('name')!r}; refusing to replace it.")
     else:
         atomic_json(metadata_path, {
@@ -87,9 +89,12 @@ def review_asset(asset_id: str, status: str, note: str = "", root: Path = ROOT):
     matches = [a for a in catalog.get("assets", []) if a.get("asset_id") == asset_id]
     if len(matches) != 1: raise KeyError(f"Expected one asset with ID {asset_id}; found {len(matches)}.")
     asset = matches[0]
-    project = root / "Projects" / asset["project_slug"]
+    project_slug = slugify(str(asset.get("project_slug", "")))
+    project = (root / "Projects" / project_slug).resolve()
+    projects_root = (root / "Projects").resolve()
     path = (root / asset["path"]).resolve()
-    if root.resolve() not in path.parents or not path.is_file(): raise ValueError("Asset path is missing or escapes the repository.")
+    if projects_root not in project.parents or root.resolve() not in path.parents or not path.is_file():
+        raise ValueError("Asset or project path is missing or escapes the repository.")
     review_path = project / "asset-review.json"
     data = read_json(review_path, {"schema": "pixel-art-review/v1", "assets": {}})
     if data.get("schema") != "pixel-art-review/v1" or not isinstance(data.get("assets"), dict):
