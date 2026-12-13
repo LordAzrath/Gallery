@@ -1,7 +1,7 @@
 # Pixel Art Studio V3 — assistant and agent instructions
 
 1. Prefer the user's own Gallery engine. Do not use external image generators, paid APIs, or MCP unless explicitly requested.
-2. Use V3 runner `pixel_art_v3.py` on branch `v3-development`; preserve V1 and V2 source files.
+2. Use V3 runner `pixel_art_v3.py` on branch `v3-development`; preserve the existing V2 renderer compatibility; the sole working checkout is `~/pixel-art-engine`.
 3. Read `CHATGPT.md`, `README.md`, the V3 renderer, and a valid example job before making unfamiliar changes.
 4. Create small batches (normally one or two jobs), unique job IDs, and monotonically increasing revision numbers. Never overwrite completed outputs.
 5. Validate schema, canvas limits, palette, operation count, and integer coordinates before committing. Coordinates should be within the canvas unless a specific clipped drawing operation is intentional.
