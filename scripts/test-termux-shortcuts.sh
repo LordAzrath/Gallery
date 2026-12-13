@@ -36,6 +36,7 @@ bash -n "$TEST_HOME/.bashrc"
 
 for widget in "$TEST_HOME"/.shortcuts/Pixel\ Art\ *; do
   [ -f "$widget" ]
+  [ -x "$widget" ]
   bash -n "$widget"
 done
 
@@ -56,6 +57,10 @@ pixel_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 
 grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$pixel_output"
 grep -Fq 'ARGS: <search> <blue dragon>' <<< "$pixel_output"
 grep -Fq "CALLER=$TEST_HOME" <<< "$pixel_output"
+
+lower_pixel_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; pixel status')"
+grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$lower_pixel_output"
+grep -Fq 'ARGS: <status>' <<< "$lower_pixel_output"
 
 pa_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; PA status')"
 pixel_bare_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; Pixel; printf "CALLER=%s\\n" "$(pwd -P)"')"
