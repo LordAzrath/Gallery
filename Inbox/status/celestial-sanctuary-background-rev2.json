@@ -1,0 +1,19 @@
+{
+  "schema": "pixel-art-status/v2",
+  "job_id": "celestial-sanctuary-background-rev2",
+  "state": "completed",
+  "project": "Celestial Sanctuary Background",
+  "revision": 2,
+  "output": "Projects/celestial-sanctuary-background/revisions/2",
+  "render": {
+    "width": 320,
+    "height": 180,
+    "frames": 1,
+    "files": [
+      "frame-001-celestial-sanctuary.png",
+      "preview.png",
+      "spritesheet.png"
+    ]
+  },
+  "completed_at": "2026-12-13T14:30:15Z"
+}
