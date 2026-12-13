@@ -75,6 +75,7 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
     tags.update(part for part in project_slug.split("-") if part)
     tags.update(part for part in slugify(asset_label).split("-") if part)
     asset_type = str(metadata.get("asset_type") or source.get("asset_type") or "")
+    status = str(metadata.get("status") or source.get("status") or "unreviewed").strip().lower()
     if asset_type: tags.add(slugify(asset_type))
     palette = source.get("palette") if isinstance(source.get("palette"), dict) else {}
     colors = sorted({str(value).upper() for value in palette.values()
@@ -87,7 +88,7 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
     record = {
         "asset_id": asset_id, "name": f"{project_name} — {asset_label}",
         "project": project_name, "project_slug": project_slug, "revision": revision,
-        "role": role, "asset_type": asset_type or None, "tags": sorted(tags),
+        "role": role, "asset_type": asset_type or None, "status": status, "tags": sorted(tags),
         "path": relative, "recommended_export_name": recommended_name,
         "bytes": path.stat().st_size, "sha256": digest, "palette": colors,
     }
@@ -131,19 +132,20 @@ def load_catalog(path: Path = CATALOG_PATH) -> dict:
     return data
 
 def search_assets(catalog: dict, query: str = "", project: str = "", tag: str = "",
-                  role: str = "", asset_type: str = "") -> list:
+                  role: str = "", asset_type: str = "", status: str = "") -> list:
     terms = [term.lower() for term in re.findall(r"[\w-]+", query) if term]
     matches = []
     for asset in catalog.get("assets", []):
         haystack = " ".join([asset.get("name", ""), asset.get("project", ""),
             asset.get("project_slug", ""), asset.get("role", ""), asset.get("asset_type") or "",
             " ".join(asset.get("tags", [])), asset.get("path", ""),
-            " ".join(asset.get("palette", []))]).lower()
+            " ".join(asset.get("palette", [])), str(asset.get("width") or ""),\n            str(asset.get("height") or ""), str(asset.get("width") or "") + "x" + str(asset.get("height") or "")]).lower()
         if terms and not all(term in haystack for term in terms): continue
         if project and project.lower() not in (asset.get("project_slug", "") + " " + asset.get("project", "")).lower(): continue
         if tag and tag.lower() not in asset.get("tags", []): continue
         if role and role.lower() != asset.get("role", "").lower(): continue
         if asset_type and asset_type.lower() not in (asset.get("asset_type") or "").lower(): continue
+        if status and status.lower() != asset.get("status", "unreviewed").lower(): continue
         matches.append(asset)
     return matches
 
@@ -179,6 +181,7 @@ def main(argv=None) -> int:
     search.add_argument("--tag", default="")
     search.add_argument("--role", default="")
     search.add_argument("--type", dest="asset_type", default="")
+    search.add_argument("--status", default="", help="filter by draft, approved, archived or unreviewed")
     search.add_argument("--json", action="store_true")
     show = sub.add_parser("show", help="show one asset by its ID")
     show.add_argument("asset_id")
@@ -196,7 +199,7 @@ def main(argv=None) -> int:
             if not args.local_only: publish_catalog(catalog)
         elif args.command == "search":
             catalog = load_catalog()
-            items = search_assets(catalog, " ".join(args.query), args.project, args.tag, args.role, args.asset_type)
+            items = search_assets(catalog, " ".join(args.query), args.project, args.tag, args.role, args.asset_type, args.status)
             print_results(items, args.json)
             print(f"Matches: {len(items)}", file=sys.stderr)
         elif args.command == "show":
