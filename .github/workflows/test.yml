@@ -1,4 +1,4 @@
-name: Pixel Art Studio V5 checks
+name: Pixel Art Studio V6 Final checks
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip pillow
       - name: Compile Python modules
-        run: python -m py_compile pixel_art_v2.py pixel_art_v3.py scripts/asset_library.py test_v2.py test_v3.py test_asset_library.py
+        run: python -m py_compile pixel_art_v2.py pixel_art_v3.py scripts/asset_library.py scripts/project_tools.py test_v2.py test_v3.py test_asset_library.py test_project_tools.py
       - name: Run all unit tests
         run: python -m unittest discover -v
       - name: Check shell scripts
