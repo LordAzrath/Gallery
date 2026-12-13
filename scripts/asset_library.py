@@ -95,6 +95,16 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
         "path": relative, "recommended_export_name": recommended_name,
         "bytes": path.stat().st_size, "sha256": digest, "palette": colors,
     }
+    review_path = project_dir / "asset-review.json"
+    try:
+        review_data = json.loads(review_path.read_text("utf-8")) if review_path.is_file() else {}
+        review = review_data.get("assets", {}).get(relative, {})
+        if isinstance(review, dict):
+            record["status"] = str(review.get("status") or record["status"]).lower()
+            record["review_note"] = str(review.get("note") or "")
+            record["reviewed_at"] = review.get("reviewed_at")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        record["review_warning"] = "Could not read asset-review.json"
     record.update(image_info(path))
     return record
 
