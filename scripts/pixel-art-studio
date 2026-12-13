@@ -188,7 +188,7 @@ EOF
     done
     BASHRC="$HOME/.bashrc"
     if [ -f "$BASHRC" ] && grep -Fq 'Pixel() { if [ "$#" -eq 0 ]; then cd "$HOME/pixel-art-engine"; else pixel_art_command "$@"; fi; }' "$BASHRC" && grep -Fq 'PixelArt() { Pixel "$@"; }' "$BASHRC" && grep -Fq '# >>> PIXEL ART PREFIX >>>' "$BASHRC" && grep -Fq '# <<< PIXEL ART PREFIX <<<' "$BASHRC"; then
-      echo '[OK] Global PixelArt/PA shell entry points'
+      echo '[OK] Global Pixel/PixelArt/PA shell entry points'
     else
       echo '[MISSING/BROKEN] Global PixelArt/PA shell entry points'
       failed=1
