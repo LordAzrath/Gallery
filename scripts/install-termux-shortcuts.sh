@@ -101,7 +101,7 @@ while IFS= read -r word; do
 done <<EOF
 $WORDS
 EOF
-for name in Help Update Pull Deps Run Start Once Validate Render Preview Index Catalog Search Find-Asset Assets Asset Test Tests Check Verify Lint Build Android Release Clean Status Version Doctor Diagnose Shortcuts Setup Stop Logs Log; do
+for name in Help Update Pull Deps Run Start Once Validate Render Preview Index Catalog Search Find-Asset Assets Asset New-Project Project-New Reference References Review Asset-Review Preflight Audit Export Package Test Tests Check Verify Lint Build Android Release Clean Status Version Doctor Diagnose Shortcuts Setup Stop Logs Log; do
   lower="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')"
   printf '%s() { project_command %q "$@"; }\n' "$name" "$lower" >> "$TMP"
 done
