@@ -9,6 +9,8 @@ The only supported Pixel Art checkout is `~/pixel-art-engine`.
 After installing shortcuts, these entry points work from any current directory:
 
 ~~~bash
+Pixel Help
+Pixel Status
 PixelArt Help
 PA Status
 PAUpdate
@@ -18,8 +20,10 @@ PASearch dragon
 PANewProject --name "My Game" --slug my-game
 ~~~
 
-- `PixelArt <command>` is the full entry point.
+- `Pixel <command>` is the short, spaced prefix (the word Pixel followed by the command).
+- `PixelArt <command>` is the original full prefix.
 - `PA <command>` is its short alias.
+- Bare `Pixel`, `PixelArt` or `PA` changes the current shell directory to `~/pixel-art-engine`.
 - `PAHelp`, `PAUpdate`, `PARun`, etc. are explicit command shortcuts.
 - These wrappers resolve the canonical checkout, enter it in a subshell, and invoke the engine dispatcher. They do not change the user's interactive working directory.
 - Older unprefixed commands remain project-directory-scoped to avoid collisions with Aster and other Termux projects.
@@ -167,7 +171,7 @@ Index scans image files under Projects, reads source-job metadata where availabl
 ## Troubleshooting
 
 - Command not found after installation: run `source ~/.bashrc` or open a new Termux session.
-- Global `PixelArt` command missing: run `bash ~/pixel-art-engine/scripts/install-termux-shortcuts.sh`, then source `~/.bashrc`.
+- Global `Pixel` / `PixelArt` command missing: run `bash ~/pixel-art-engine/scripts/install-termux-shortcuts.sh`, then source `~/.bashrc`.
 - Widget missing from list: refresh Termux:Widget's shortcut list after installation.
 - Widget reports missing checkout: confirm the canonical folder is `~/pixel-art-engine`.
 - Shortcut check fails: run `PixelArt Setup`, source `~/.bashrc`, refresh widgets, then run `PixelArt Shortcut-Check` again.
