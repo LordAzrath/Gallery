@@ -63,9 +63,11 @@ pixel_art_command() {
   [ -f "$root/scripts/pixel-art-studio" ] || { echo "Pixel Art Studio dispatcher is missing." >&2; return 2; }
   ( cd "$root" && sh "$root/scripts/pixel-art-studio" "$@" )
 }
-PixelArt() { if [ "$#" -eq 0 ]; then cd "$HOME/pixel-art-engine"; else pixel_art_command "$@"; fi; }
-pixelart() { PixelArt "$@"; }
-PA() { PixelArt "$@"; }
+Pixel() { if [ "$#" -eq 0 ]; then cd "$HOME/pixel-art-engine"; else pixel_art_command "$@"; fi; }
+pixel() { Pixel "$@"; }
+PixelArt() { Pixel "$@"; }
+pixelart() { Pixel "$@"; }
+PA() { Pixel "$@"; }
 PAHelp() { pixel_art_command help "$@"; }
 PAUpdate() { pixel_art_command update "$@"; }
 PARun() { pixel_art_command run "$@"; }
@@ -95,7 +97,7 @@ BLOCK
 bash -n "$TMP"
 mv "$TMP" "$BASHRC"
 
-echo "Installed Pixel Art Studio global prefixes: PixelArt, pixelart, PA, and PA* helpers."
+echo "Installed Pixel Art Studio global prefixes: Pixel, PixelArt, pixel, pixelart, PA, and PA* helpers."
 echo "Prefixed commands and Pixel Art widgets enter $ROOT before dispatch."
 echo "Apply shell changes with: source ~/.bashrc"
 echo "Refresh the Termux:Widget shortcut list."
