@@ -51,12 +51,12 @@ done
 shell_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; PixelArt search "blue dragon"; printf "CALLER=%s\n" "$(pwd -P)"')"
 grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$shell_output"
 grep -Fq 'ARGS: <search> <blue dragon>' <<< "$shell_output"
-grep -Fq "CALLER=$TEST_HOME" <<< "$shell_output"
+grep -Fq "CALLER=$TEST_HOME/pixel-art-engine" <<< "$shell_output"
 
 pixel_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; Pixel search "blue dragon"; printf "CALLER=%s\\n" "$(pwd -P)"')"
 grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$pixel_output"
 grep -Fq 'ARGS: <search> <blue dragon>' <<< "$pixel_output"
-grep -Fq "CALLER=$TEST_HOME" <<< "$pixel_output"
+grep -Fq "CALLER=$TEST_HOME/pixel-art-engine" <<< "$pixel_output"
 
 lower_pixel_output="$(cd "$TEST_HOME" && HOME="$TEST_HOME" bash --noprofile --norc -c 'source "$HOME/.bashrc"; pixel status')"
 grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$lower_pixel_output"
