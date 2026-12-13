@@ -45,7 +45,7 @@ bash scripts/install-termux-shortcuts.sh
 source ~/.bashrc
 ~~~
 
-See docs/TERMUX-COMMANDS.md for the command/widget reference.
+Global shell entry points are `PixelArt <command>` and `PA <command>` from any directory; explicit shortcuts include `PAUpdate`, `PARun`, `PAIndex` and `PASearch`. Termux:Widget launchers enter `~/pixel-art-engine` themselves instead of inheriting the widget host's working directory. Run `PixelArt Shortcut-Check` to verify installation. See docs/TERMUX-COMMANDS.md for the full command/widget reference.
 
 ## Image delivery
 
