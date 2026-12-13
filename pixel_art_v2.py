@@ -34,7 +34,7 @@ def read_config():
     cfg["token"] = token
     cfg.setdefault("owner", "LordAzrath")
     cfg.setdefault("repo", "Gallery")
-    cfg.setdefault("poll_seconds", 30)
+    cfg["poll_seconds"] = min(2, max(1, int(cfg.get("poll_seconds", 2))))
     return cfg
 
 class GitHub:
@@ -296,7 +296,7 @@ def process_queue(gh, once=False):
                 print("Rejected", name, ":", exc, file=sys.stderr, flush=True)
         if once:
             return
-        time.sleep(max(10, int(gh.cfg.get("poll_seconds",30))))
+        time.sleep(max(1, int(gh.cfg.get("poll_seconds",2))))
 
 def main():
     parser = argparse.ArgumentParser(description="Pixel Art Studio V2")
