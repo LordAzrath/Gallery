@@ -8,6 +8,8 @@ import pixel_art_v2 as core
 def verified_put_bytes(self, path, data, message):
     q = core.urllib.parse.quote(path, safe='/')
     current = self.request('GET', '/repos/' + self.repo + '/contents/' + q)
+    if core.immutable_write_is_noop(current, path, data):
+        return
     body = {'message': message, 'content': base64.b64encode(data).decode('ascii')}
     if current and current.get('sha'): body['sha'] = current['sha']
     self.request('PUT', '/repos/' + self.repo + '/contents/' + q, body)
