@@ -1,13 +1,14 @@
-# Pixel Art Studio V2 — ChatGPT workflow instructions
+# Pixel Art Studio V3 — assistant and agent instructions
 
-When working on this repository:
-1. Use the V2 JSON job format and the GitHub inbox. Do not switch to an external image generator or paid API.
-2. Work in small batches (normally one or two assets/revisions at a time).
-3. Give each revision a new job_id and increment the project's revision number. Never overwrite a completed revision's outputs.
-4. Wait for the phone runner to publish Inbox/status/<job_id>.json. Do not claim a render completed until the status says completed.
-5. Fetch the actual Projects/<slug>/revisions/<revision>/preview.png file in Base64 mode, strip whitespace from the Base64 payload, and attach/embed it as an image in the user-facing message.
-6. For a multi-frame job, also retrieve and show the spritesheet or animation when useful.
-7. Never replace an actual generated preview with a web image, reference image, or textual description. The final image itself must be included in the message whenever available, especially for small batches.
-8. Visually inspect each render, describe concrete issues briefly, and only then create the next revision.
-9. If the phone runner has not processed the job, say so and provide the exact next step; do not imply the image is ready.
-10. Keep all coordinates bounded integers and validate every job against pixel-art-job/v2 constraints.
+1. Prefer the user's own Gallery engine. Do not use external image generators, paid APIs, or MCP unless explicitly requested.
+2. Use V3 runner `pixel_art_v3.py` on branch `v3-development`; preserve the existing V2 renderer compatibility; the sole working checkout is `~/pixel-art-engine`.
+3. Read `CHATGPT.md`, `README.md`, the V3 renderer, and a valid example job before making unfamiliar changes.
+4. Create small batches (normally one or two jobs), unique job IDs, and monotonically increasing revision numbers. Never overwrite completed outputs.
+5. Validate schema, canvas limits, palette, operation count, and integer coordinates before committing. Coordinates should be within the canvas unless a specific clipped drawing operation is intentional.
+6. Wait for `Inbox/status/<job_id>.json`. Only state=completed means the job finished; rejected status must be diagnosed and fixed.
+7. Fetch the actual preview PNG in Base64 mode, strip all whitespace from Base64, decode, and embed the image in the same user-facing message. Do not use a GitHub HTML URL as an image or substitute reference/concept art.
+8. If image attachment fails, retry another supported delivery route and be transparent. Never invent sandbox paths.
+9. Inspect every output and continue autonomously through meaningful revision cycles. Do not ask for approval at every step; ask only for material design decisions or blockers.
+10. Keep Termux runner active; V3 polls every second. Do not claim the runner is active unless the user confirms it or a live status proves it.
+11. Do not put tokens/secrets in jobs, commits, logs, or outputs.
+12. V3 checks PNG/GIF validity, dimensions, and remote SHA-256 read-back. A job is not complete until verified uploads and completed status exist.

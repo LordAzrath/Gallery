@@ -1,32 +1,44 @@
-Pixel Art Studio V2
+Pixel Art Studio V3
 ====================
 
-Android-first deterministic pixel-art production with a GitHub cloud handoff. No MCP server, model API, or paid image-generation service is required.
+Android/Termux pixel-art production with a GitHub inbox/outbox. V3 is backward-compatible with existing `pixel-art-job/v2` JSON jobs and uses the same Pillow renderer, but adds strict image validation and read-after-write verification.
 
-V2 polls Inbox/jobs from Termux, validates declarative jobs, renders pixel art with Pillow, exports PNGs/spritesheets/GIFs, uploads results and status, and uses the published status files as an idempotency ledger. Job files are data only; the runner never executes supplied Python or shell.
+## Install / update
 
-Install in Termux:
+The permanent Termux checkout is `~/pixel-art-engine`. To update:
 
-    pkg update -y
-    pkg install git python python-pillow -y
-    git clone https://github.com/LordAzrath/Gallery.git ~/pixel-art-v2
-    cd ~/pixel-art-v2
-    bash setup.sh
+    cd ~/pixel-art-engine
+    git fetch origin
+    git switch v3-development
+    git pull --ff-only origin v3-development
+    python pixel_art_v3.py
 
-Setup asks for a fine-grained GitHub token scoped only to LordAzrath/Gallery with Contents read/write. It is stored in ~/.config/pixel-art-studio/github.env with owner-only permissions. Never commit or share it.
+V3 polls every 1 second. Keep Termux running and exempt it from Android battery optimisation. Stop with Ctrl+C. Use `python pixel_art_v3.py --once` to process the current inbox once, `--validate job.json` to validate locally, or `--render job.json --output preview-output` to render locally.
 
-Start continuous polling with bash run.sh (polls every 2 seconds by default; config.json can set poll_seconds to 1 or 2). Process the current queue once with python pixel_art_v2.py --once. Run offline tests with python -m unittest -v test_v2.
+## Reliability guarantees
 
-Repository layout: Inbox/jobs contains ChatGPT-created JSON jobs; Inbox/status contains phone runner reports; Projects contains source jobs and exported images; Manifest contains the project index.
+- Every local PNG is reopened and decoded with Pillow verification before upload.
+- Preview and spritesheet dimensions are checked against the job canvas and frame count.
+- GIF frame count and format are checked.
+- Every uploaded file is fetched back from GitHub and SHA-256 compared byte-for-byte before the job can be marked complete.
+- A failed verification prevents a completed status from being published.
+- Existing V2 job schema and folder layout remain compatible.
+- The runner never executes Python or shell from job files.
 
-Job schema: pixel-art-job/v2. Each job has job_id, project, canvas (width, height, background), optional palette, and frames. Each frame contains layers; each layer contains operations. Supported ops: pixel, line, rect, ellipse, polygon, flood_fill. Colours are #RRGGBB or palette references such as $bone. Coordinates are integer pixel coordinates from top-left.
+## Workflow
 
-Limits: 512x512 canvas, 60 frames, 10,000 operations per frame, 128 palette entries. No arbitrary code, imports, shell commands, or path parameters are accepted.
+ChatGPT writes JSON to `Inbox/jobs/`. Termux polls once per second, validates and renders it, uploads to `Projects/<project-slug>/revisions/<revision>/`, and publishes `Inbox/status/<job_id>.json` only after all uploads verify. ChatGPT must retrieve the actual preview PNG as Base64, strip whitespace, decode/attach it as an image, inspect it, and continue revisions autonomously in meaningful cycles. Never substitute a description, HTML page, or concept image for the generated export.
 
-Small-batch delivery rule: after each completed batch, ChatGPT must retrieve the actual preview PNG(s) from Projects using Base64 mode and embed the image(s) directly in its user-facing reply. Do not merely describe the result or substitute concept/reference images. If an image cannot be retrieved or embedded, state that limitation explicitly. Always inspect the rendered output before proposing the next revision.
+## Controls
 
-Workflow: ChatGPT writes a job JSON into Inbox/jobs. The phone runner fetches it, validates and renders, uploads preview.png, spritesheet.png, per-frame PNGs and optional animation.gif to Projects/<project>/revisions/<revision>, then publishes status in Inbox/status. ChatGPT reads the status and retrieves preview PNG using the GitHub connector's Base64 file mode for visual inspection, then creates a revision job.
+- `--once`: process inbox once and exit.
+- `--poll-seconds 1`: explicit one-second polling (default).
+- `--validate FILE`: validate a local job.
+- `--render FILE --output DIR`: render a local job without GitHub.
+- Ctrl+C: graceful stop.
 
-Security: no public tunnel or local server is required. The GitHub token stays on the phone. Gallery is currently public; do not put private artwork or secrets in it. The phone must be awake/networked and Termux running for automatic polling. Android battery optimisation may stop long-running processes; exempt Termux if needed.
+The V2-compatible renderer remains as `pixel_art_v2.py` because V3 reuses its job schema and drawing code. It is an internal compatibility module, not a separate engine installation.
 
-V1 is left untouched. V2 is a separate companion. Native Pixelorama .pxo writing is not implemented; PNG, spritesheet and GIF exports can be imported into Pixelorama.
+## Security
+
+Keep the fine-grained GitHub token in `~/.config/pixel-art-studio/github.env` with owner-only permissions. Never put it in GitHub jobs, commits, logs, or prompts. Gallery is public: do not upload private material or secrets.
