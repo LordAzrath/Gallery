@@ -96,7 +96,7 @@ Twenty-five terrain and map references across five themes. Prioritise tile adjac
 
 ![1-bit tilemap](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/1-bit-pack/Tilesheet/colored-transparent_packed.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/1-bit-pack/Tilemap/tileset_legacy.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/1-bit-pack/Tilemap)
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/1-bit-pack/Tilesheet/colored-transparent_packed.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/1-bit-pack/Tilesheet)
 
 ## Dungeon and cave layouts
 
