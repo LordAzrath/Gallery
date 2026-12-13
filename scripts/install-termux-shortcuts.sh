@@ -27,9 +27,9 @@ WIDGET
   cat >> "$target" <<'WIDGET'
 RESULT=$?
 echo
-echo "Pixel Art Studio command finished with exit code $RESULT."
-read -r -p "Press Enter to close... " _
-exit "$RESULT"
+echo "Pixel Art command finished with exit code $RESULT."
+echo "Leaving an interactive Termux shell in $ROOT."
+exec bash -l
 WIDGET
   chmod 700 "$target"
 }
