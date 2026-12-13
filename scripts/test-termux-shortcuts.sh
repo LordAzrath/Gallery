@@ -37,6 +37,7 @@ bash -n "$TEST_HOME/.bashrc"
 for widget in "$TEST_HOME"/.shortcuts/Pixel\ Art\ *; do
   [ -f "$widget" ]
   [ -x "$widget" ]
+  grep -Fq 'exec bash -l' "$widget"
   bash -n "$widget"
 done
 
