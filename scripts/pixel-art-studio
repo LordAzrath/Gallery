@@ -18,13 +18,13 @@ credential_path() {
   if [ -f config.json ] && command -v python >/dev/null 2>&1; then
     python -c 'import json; from pathlib import Path; c=json.load(open("config.json")); print(Path(c.get("token_file", "~/.config/pixel-art-studio/github.env")).expanduser())'
   else
-    printf '%s\\n' "$HOME/.config/pixel-art-studio/github.env"
+    printf '%s\n' "$HOME/.config/pixel-art-studio/github.env"
   fi
 }
 case "$COMMAND" in
   help|-h|--help)
     cat <<EOF
-Pixel Art Studio V4 — directory-scoped commands
+Pixel Art Studio V5 — directory-scoped commands
 
   Help                 Show this help
   Update / Pull        Fast-forward this checkout from origin/main
@@ -32,18 +32,22 @@ Pixel Art Studio V4 — directory-scoped commands
   Once                 Process the GitHub inbox once, then exit
   Validate <job.json>  Validate a local pixel-art-job/v2 job
   Render <job.json>    Render a local job; accepts --output <directory>
-  Test / Tests         Run the V3 unit tests
+  Index [--local-only] Build and publish the searchable image catalogue
+  Search <terms>       Search asset names, tags, projects, paths and palettes
+  Assets               Show asset-library totals and duplicate groups
+  Asset <asset-id>     Show one catalogue record
+  Test / Tests         Run all unit tests
   Check                Run tests and Python syntax validation
-  Status               Show branch, working tree and key files
+  Status               Show branch, worktree and key files
   Version              Show workflow/runtime versions and commit
   Doctor               Check Python, Pillow, Git, config and credentials
   Shortcuts            List shell and Termux:Widget shortcuts
   Setup                Install or refresh project-scoped shortcuts
 
+Modes: Assisted, Autonomous, Experimental. Maximum five renders per asset.
+Images are displayed only when the user explicitly asks to see them.
 Commands only run while the current directory is exactly:
   $ROOT
-
-The V4 workflow uses pixel_art_v3.py; no separate V4 runner is installed.
 Stop Run with Ctrl+C. Run Update before Run when source changes are needed.
 EOF
     ;;
@@ -62,38 +66,57 @@ EOF
     exec python pixel_art_v3.py --once "$@"
     ;;
   validate|check-job)
-    [ "$#" -ge 1 ] || { echo "Usage: Validate <job.json>"; exit 2; }
+    [ "$#" -ge 1 ] || { echo "Usage: Validate <job.json>" >&2; exit 2; }
     need_python
     exec python pixel_art_v3.py --validate "$1"
     ;;
   render|preview)
-    [ "$#" -ge 1 ] || { echo "Usage: Render <job.json> [--output directory]"; exit 2; }
+    [ "$#" -ge 1 ] || { echo "Usage: Render <job.json> [--output directory]" >&2; exit 2; }
     need_python
     job=$1; shift
     exec python pixel_art_v3.py --render "$job" "$@"
     ;;
+  index|catalog|catalogue)
+    need_python
+    exec python scripts/asset_library.py index "$@"
+    ;;
+  search|find-asset)
+    need_python
+    exec python scripts/asset_library.py search "$@"
+    ;;
+  assets|asset-library)
+    need_python
+    exec python scripts/asset_library.py stats "$@"
+    ;;
+  asset|show-asset)
+    [ "$#" -ge 1 ] || { echo "Usage: Asset <asset-id>" >&2; exit 2; }
+    need_python
+    exec python scripts/asset_library.py show "$1"
+    ;;
   test|tests)
     need_python
-    exec python -m unittest -v test_v3.py
+    exec python -m unittest discover -v
     ;;
   check|verify)
     need_python
-    python -m py_compile pixel_art_v2.py pixel_art_v3.py test_v3.py
-    python -m unittest -v test_v3.py
+    python -m py_compile pixel_art_v2.py pixel_art_v3.py scripts/asset_library.py test_v3.py test_asset_library.py
+    python -m unittest discover -v
     ;;
   status)
-    printf 'Pixel Art Studio V4 workflow / V3 runner\n'
+    printf 'Pixel Art Studio V5 workflow / V3 runner\n'
     printf 'Directory: %s\nBranch: ' "$ROOT"
     git branch --show-current
     git status --short --branch
     printf 'Runner: '; [ -f pixel_art_v3.py ] && echo present || echo MISSING
+    printf 'Asset library: '; [ -f scripts/asset_library.py ] && echo present || echo MISSING
+    printf 'Catalogue: '; [ -f Manifest/asset-catalog.json ] && echo present || echo not-built
     printf 'Config: '; [ -f config.json ] && echo present || echo MISSING
     TOKEN_FILE=$(credential_path)
     printf 'Credential file: '
     if [ -f "$TOKEN_FILE" ]; then echo present; else echo missing; fi
     ;;
   version)
-    printf 'Pixel Art Studio workflow: V4\nPhone runtime: V3 (pixel_art_v3.py)\nJob schema: pixel-art-job/v2\nCommit: '
+    printf 'Pixel Art Studio workflow: V5\nPhone runtime: V3 (pixel_art_v3.py)\nJob schema: pixel-art-job/v2\nIteration cap: 5 renders per asset\nImage display: explicit request only\nCommit: '
     git rev-parse --short HEAD
     ;;
   doctor|diagnose)
@@ -104,6 +127,7 @@ EOF
     printf 'Python: '; if command -v python >/dev/null 2>&1; then python --version; else echo MISSING; fi
     printf 'Pillow: '; if command -v python >/dev/null 2>&1 && python -c 'import PIL' >/dev/null 2>&1; then python -c 'import PIL; print(PIL.__version__)'; else echo MISSING; fi
     printf 'Runner: '; [ -f pixel_art_v3.py ] && echo present || echo MISSING
+    printf 'Asset library: '; [ -f scripts/asset_library.py ] && echo present || echo MISSING
     printf 'Config: '; [ -f config.json ] && echo present || echo MISSING
     TOKEN_FILE=$(credential_path)
     printf 'Credential file: '; if [ -f "$TOKEN_FILE" ]; then echo present; else echo MISSING; fi
@@ -115,11 +139,9 @@ EOF
     cat <<'EOF'
 Pixel Art Studio shell commands:
 Help, Update, Pull, Run, Start, Once, Validate, Render, Preview,
+Index, Catalog, Search, Find-Asset, Assets, Asset,
 Test, Tests, Check, Verify, Status, Version, Doctor, Diagnose,
-Shortcuts, Setup.
-
-Termux:Widget entries use the "Pixel Art ..." prefix to avoid collisions
-with Aster and Eternal Pixel Dungeon widget names.
+Shortcuts, Setup, Stop, Logs.
 EOF
     ;;
   setup|install-shortcuts)
