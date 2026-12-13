@@ -24,6 +24,14 @@
       "last_revision": 2,
       "output": "Projects/celestial-sanctuary-background/revisions/2",
       "updated_at": "2026-12-13T14:30:15Z"
+    },
+    {
+      "slug": "v3-live-delivery-check",
+      "name": "V3 Live Delivery Check",
+      "last_job": "v3-live-delivery-check-001",
+      "last_revision": 1,
+      "output": "Projects/v3-live-delivery-check/revisions/1",
+      "updated_at": "2026-12-13T15:01:58Z"
     }
   ],
   "note": "Updated by the Android runner as projects are rendered."
