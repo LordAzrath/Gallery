@@ -1,17 +1,52 @@
-# Pixel Art Studio V6 Final — Termux command and shortcut guide
+# Pixel Art Studio V6 Final — Termux commands, shell shortcuts and widgets
 
-V6 Final keeps the directory-scoped command interface and adds project setup, references, asset review, preflight and export. Commands are prefix-free and selected by the current project directory.
+This guide describes the V6 maintenance shortcut system. The engine lives at `~/pixel-art-engine`. Pixel Art commands must always target that checkout, regardless of the directory from which the user invokes them.
 
-## Canonical directory
-The only supported Pixel Art checkout is ~/pixel-art-engine. Commands verify pwd -P and refuse to run elsewhere. The shared dispatcher also recognises ~/Aster and ~/Eternal-Pixel-Dungeon.
+## Canonical directory and global entry points
+
+The only supported Pixel Art checkout is `~/pixel-art-engine`.
+
+After installing shortcuts, these entry points work from any current directory:
+
+~~~bash
+PixelArt Help
+PA Status
+PAUpdate
+PARun
+PAIndex
+PASearch dragon
+PANewProject --name "My Game" --slug my-game
+~~~
+
+- `PixelArt <command>` is the full entry point.
+- `PA <command>` is its short alias.
+- `PAHelp`, `PAUpdate`, `PARun`, etc. are explicit command shortcuts.
+- These wrappers resolve the canonical checkout, enter it in a subshell, and invoke the engine dispatcher. They do not change the user's interactive working directory.
+- Older unprefixed commands remain project-directory-scoped to avoid collisions with Aster and other Termux projects.
 
 ## Install or refresh
+
 ~~~bash
 cd ~/pixel-art-engine
 bash scripts/install-termux-shortcuts.sh
 source ~/.bashrc
 ~~~
-Refresh Termux:Widget after installation. The installer preserves shell content outside its marked block, derives Aster aliases from its live registry, and adds Pixel Art widgets with the Pixel Art prefix.
+
+The installer:
+- Replaces only its own marked `.bashrc` block and preserves content outside it.
+- Installs global `PixelArt` / `PA` wrappers and explicit `PA...` shortcuts.
+- Installs Termux:Widget launchers that resolve and enter `~/pixel-art-engine` themselves.
+- Does not require Termux or Termux:Widget to start in the project directory.
+- Keeps Aster's generated aliases optional; missing Node.js or an Aster registry must not prevent Pixel Art shortcut installation.
+- Never deletes arbitrary files from `~/.shortcuts`; it updates only the named `Pixel Art ...` entries.
+
+After installation, refresh the Termux:Widget shortcut list in the app. Then verify:
+
+~~~bash
+PixelArt Shortcut-Check
+~~~
+
+Or tap the **Pixel Art Shortcuts** widget. It checks the installed widget scripts and global shell entry points.
 
 ## Command reference
 
@@ -35,48 +70,90 @@ Refresh Termux:Widget after installation. The installer preserves shell content 
 | Export [--project slug] [--asset id] [--query text] | Package | Create a ZIP from catalogue assets |
 | Test | Tests | Run all discovered unit tests |
 | Check | Verify | Compile Python modules and run all tests |
-| Status | — | Show branch, worktree, runner, catalogue and config |
+| Status | — | Show branch, worktree and key files |
 | Version | — | Show V6 Final workflow, V3 runtime, schema and commit |
 | Doctor | Diagnose | Check Python, Pillow, Git, config and credentials presence |
-| Shortcuts | — | List commands/widgets |
+| Shortcuts | — | List global shell entry points |
+| Shortcut-Check | Shortcuts-Check | Verify installed shell and widget entries |
 | Setup | — | Re-run shortcut installer |
 | Stop | — | Explain Ctrl+C |
 | Logs | Log | Explain foreground logging |
 
+Use `PixelArt <command>` for every command above when outside the engine folder. Example:
+
+~~~bash
+cd ~
+PixelArt Status
+PixelArt Search dragon
+~~~
+
+## Global shell shortcuts
+
+The installer provides:
+
+- `PixelArt <command>` and `PA <command>`
+- `PAHelp`, `PAUpdate`, `PARun`, `PAOnce`
+- `PAValidate`, `PARender`, `PAIndex`, `PASearch`
+- `PAAssets`, `PAAsset`
+- `PANewProject`, `PAReference`, `PAReview`, `PAPreflight`, `PAExport`
+- `PATest`, `PACheck`, `PAStatus`, `PAVersion`, `PADoctor`
+- `PAShortcuts`, `PASetup`, `PAStop`, `PALogs`
+
+Arguments are forwarded unchanged. For example, `PASearch "blue dragon" --project my-game` is passed to the Search command as its original arguments.
+
+## Termux:Widget shortcuts
+
+The installer creates these widgets:
+
+- Pixel Art Help
+- Pixel Art Update
+- Pixel Art Run
+- Pixel Art Once
+- Pixel Art Index
+- Pixel Art Assets
+- Pixel Art Preflight
+- Pixel Art Test
+- Pixel Art Check
+- Pixel Art Status
+- Pixel Art Doctor
+- Pixel Art Shortcuts
+
+Every widget resolves `$HOME/pixel-art-engine` at launch, checks that the dispatcher exists, changes into that directory, verifies the resulting working directory, and only then invokes the command. It does not trust the working directory supplied by Termux:Widget. The widget displays the command's exit code and waits before closing so errors remain visible.
+
+Widgets are optional convenience launchers. The global shell entry points are the primary interface.
+
 ## Project and reference examples
 
 ~~~bash
-New-Project --name "My New Game" --slug my-new-game
-Reference --project my-new-game --title "Palette study" --url https://example.com/palette --type visual --notes "Warm/cool separation"
-Preflight --project my-new-game
-Review <asset-id> approved --note "Accepted for build"
-Index
-Search my-new-game --status approved
-Export --project my-new-game
+PixelArt New-Project --name "My New Game" --slug my-new-game
+PixelArt Reference --project my-new-game --title "Palette study" --url https://example.com/palette --type visual --notes "Warm/cool separation"
+PixelArt Preflight --project my-new-game
+PixelArt Review <asset-id> approved --note "Accepted for build"
+PixelArt Index
+PixelArt Search my-new-game --status approved
+PixelArt Export --project my-new-game
 ~~~
 
 Repository references live in `References/README.md`; project-specific references live in `Projects/<slug>/REFERENCES.md`. New project scaffolds include `project.json`, `REFERENCES.md` and `revisions/`.
 
 ## Asset library examples
+
 ~~~bash
-cd ~/pixel-art-engine
-Index
-Search dragon
-Search blue --role preview
-Search phoenix --project astral-phoenix-drake
-Search creature --tag creature
-Search 32x32 --status approved
-Assets
-Asset 012345abcdef
+PixelArt Index
+PixelArt Index --local-only
+PixelArt Search dragon
+PixelArt Search blue --role preview
+PixelArt Search phoenix --project astral-phoenix-drake
+PixelArt Search creature --tag creature
+PixelArt Search 32x32 --status approved
+PixelArt Assets
+PixelArt Asset 012345abcdef
 ~~~
 
 Index scans image files under Projects, reads source-job metadata where available, calculates dimensions/frame count/size/SHA-256, suggests descriptive export names, and groups exact duplicates. It publishes Manifest/asset-catalog.json using the existing configured credentials and verifies it by reading it back. Index --local-only skips publication.
 
-Search supports --project, --tag, --role, --type and --status filters, and matches dimensions such as 32x32. Review status combines source-job metadata with the per-project asset-review.json overlay; missing review data defaults to unreviewed. Run Index after Review to publish the latest status. ChatGPT uses the published catalogue to find assets without repeatedly enumerating the full repository. Re-run Index after syncing new assets or changing metadata.
-
-Recommended export names combine project, frame/asset label, output role and revision. They are suggestions only: indexing never renames, moves, overwrites or deletes files. Historical revision paths remain stable.
-
 ## Operational semantics
+
 - Run is foreground-only; it does not install dependencies, update source or create a service. Stop with Ctrl+C.
 - Update fast-forwards clean local main only and never discards changes.
 - Once processes the inbox once.
@@ -84,20 +161,28 @@ Recommended export names combine project, frame/asset label, output role and rev
 - Index requires the existing config/token file to publish; use --local-only without publishing credentials.
 - Search requires a built catalogue.
 - No command deletes or renames existing assets. Review status is stored separately from source jobs. Export copies selected files and never changes originals. Preflight is read-only.
-
-## Termux:Widget shortcuts
-Pixel Art Help, Pixel Art Update, Pixel Art Run, Pixel Art Once, Pixel Art Index, Pixel Art Assets, Pixel Art Preflight, Pixel Art Test, Pixel Art Check, Pixel Art Status, Pixel Art Doctor, Pixel Art Shortcuts.
-
-Widgets are directory-guarded. If the widget host launches from another directory, use the shell command after entering ~/pixel-art-engine.
+- Global shell wrappers use a subshell, so your current directory is unchanged after a command finishes.
+- Legacy unprefixed aliases still depend on being inside their owning project directory; use `PixelArt` / `PA` to avoid ambiguity.
 
 ## Troubleshooting
-- Command not found: source ~/.bashrc or open a new session.
-- Wrong-directory refusal: enter ~/pixel-art-engine.
+
+- Command not found after installation: run `source ~/.bashrc` or open a new Termux session.
+- Global `PixelArt` command missing: run `bash ~/pixel-art-engine/scripts/install-termux-shortcuts.sh`, then source `~/.bashrc`.
+- Widget missing from list: refresh Termux:Widget's shortcut list after installation.
+- Widget reports missing checkout: confirm the canonical folder is `~/pixel-art-engine`.
+- Shortcut check fails: run `PixelArt Setup`, source `~/.bashrc`, refresh widgets, then run `PixelArt Shortcut-Check` again.
 - config.json missing: use the existing bash setup.sh flow.
 - Pillow missing: install project dependencies using the documented setup.
-- Search says catalogue missing: run Index or Index --local-only.
-- Index publication fails: check config/token file and network; do not paste credentials into chat. Local index remains available after Index --local-only.
+- Search says catalogue missing: run `PixelArt Index` or `PixelArt Index --local-only`.
+- Index publication fails: check config/token file and network; do not paste credentials into chat. Local index remains available after `Index --local-only`.
 - Update refuses: inspect branch and git status; commit or stash wanted work, never force-reset.
+- If an old widget still runs from the wrong directory, remove/reinstall only that named Pixel Art widget using the installer; do not delete the entire `~/.shortcuts` folder.
 
 ## Architecture and safety
-scripts/pixel-art-studio is the shell dispatcher. scripts/asset_library.py builds/searches the derived catalogue. scripts/install-termux-shortcuts.sh installs aliases and widgets. Runtime remains pixel_art_v3.py; schema remains pixel-art-job/v2. Catalogue operations never modify existing assets.
+
+- `scripts/pixel-art-studio` is the engine dispatcher and intentionally verifies its current directory.
+- `scripts/install-termux-shortcuts.sh` installs the global shell wrappers and self-locating widget launchers.
+- `Shortcut-Check` verifies expected widget scripts and managed shell entries.
+- `scripts/asset_library.py` builds/searches the derived catalogue.
+- Runtime remains `pixel_art_v3.py`; schema remains `pixel-art-job/v2`.
+- Catalogue operations never modify existing assets.
