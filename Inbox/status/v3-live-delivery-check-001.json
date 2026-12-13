@@ -1,0 +1,19 @@
+{
+  "schema": "pixel-art-status/v2",
+  "job_id": "v3-live-delivery-check-001",
+  "state": "completed",
+  "project": "V3 Live Delivery Check",
+  "revision": 1,
+  "output": "Projects/v3-live-delivery-check/revisions/1",
+  "render": {
+    "width": 32,
+    "height": 32,
+    "frames": 1,
+    "files": [
+      "frame-001-verification.png",
+      "preview.png",
+      "spritesheet.png"
+    ]
+  },
+  "completed_at": "2026-12-13T15:01:58Z"
+}
