@@ -52,6 +52,26 @@ class ProjectToolsTests(unittest.TestCase):
             self.assertEqual(manifest["assets"][0]["export_name"], "test_sprite_frame_r01.png")
         self.assertTrue(image_path.is_file())
 
+    def test_review_rejects_catalogue_path_outside_project(self):
+        folder = init_project("Test World", root=self.root)
+        outside = self.root / "Projects" / "other-project"
+        outside.mkdir()
+        image_path = outside / "sprite.png"
+        Image.new("RGBA", (4, 4)).save(image_path)
+        relative = image_path.relative_to(self.root).as_posix()
+        catalog = {"assets":[{"asset_id":"escape1","project_slug":"test-world","path":relative}]}
+        (self.root / "Manifest" / "asset-catalog.json").write_text(json.dumps(catalog), "utf-8")
+        with self.assertRaises(ValueError):
+            review_asset("escape1", "approved", root=self.root)
+
+    def test_export_rejects_catalogue_path_outside_projects(self):
+        outside = self.root / "private.png"
+        Image.new("RGBA", (4, 4)).save(outside)
+        catalog = {"assets":[{"asset_id":"escape2","project_slug":"test-world","path":"private.png","name":"Private"}]}
+        (self.root / "Manifest" / "asset-catalog.json").write_text(json.dumps(catalog), "utf-8")
+        with self.assertRaises(FileNotFoundError):
+            export_assets(["escape2"], root=self.root)
+
     def test_preflight_detects_corrupt_image(self):
         folder = init_project("Test World", root=self.root)
         (folder / "revisions" / "broken.png").write_bytes(b"not a png")
