@@ -55,7 +55,7 @@ Quality review should consider readability at native scale, silhouette, shape la
 
 ## Asset library and catalogue
 
-The local asset library indexes image files under Projects/ and writes Manifest/asset-catalog.json. Each record includes a stable asset ID, display name, project, revision, output role, tags, asset type and review status when supplied, exact path, recommended export name, file size, SHA-256, format, dimensions, frame count and source palette colours. The catalogue also groups exact duplicate files by SHA-256.
+The local asset library indexes image files under Projects/ and writes Manifest/asset-catalog.json. Each record includes a stable asset ID, display name, project, revision, output role, tags, asset type, review status, iteration number and operating mode when supplied, exact path, recommended export name, file size, SHA-256, format, dimensions, frame count and source palette colours. The catalogue also groups exact duplicate files by SHA-256.
 
 From ~/pixel-art-engine:
 
@@ -71,7 +71,7 @@ Assets
 Asset <asset-id>
 ~~~
 
-Index uses the existing local GitHub config/token and verifies the published catalogue by reading it back. Index --local-only works without publishing credentials. Optional review status can be draft, approved, archived or unreviewed; missing metadata defaults to unreviewed. Search also matches dimensions such as 32x32. Search uses the local catalogue; ChatGPT can query the published manifest. Re-run Index after syncing new assets or changing metadata.
+Source jobs may include optional metadata fields for mode, iteration (1–5), max_iterations (5), change_summary, tags, asset_type and status (draft/approved/archived). The catalogue reads these fields; missing status defaults to unreviewed. Index uses the existing local GitHub config/token and verifies the published catalogue by reading it back. Index --local-only works without publishing credentials. Optional review status can be draft, approved, archived or unreviewed; missing metadata defaults to unreviewed. Search also matches dimensions such as 32x32. Search uses the local catalogue; ChatGPT can query the published manifest. Re-run Index after syncing new assets or changing metadata.
 
 ### Naming and preservation
 
