@@ -46,13 +46,14 @@ Search dragon
 Search blue --role preview
 Search phoenix --project astral-phoenix-drake
 Search creature --tag creature
+Search 32x32 --status approved
 Assets
 Asset 012345abcdef
 ~~~
 
 Index scans image files under Projects, reads source-job metadata where available, calculates dimensions/frame count/size/SHA-256, suggests descriptive export names, and groups exact duplicates. It publishes Manifest/asset-catalog.json using the existing configured credentials and verifies it by reading it back. Index --local-only skips publication.
 
-Search uses the local catalogue. ChatGPT uses the published catalogue to find assets without repeatedly enumerating the full repository. Re-run Index after syncing new assets or changing metadata.
+Search supports --project, --tag, --role, --type and --status filters, and matches dimensions such as 32x32. Review status comes from source-job metadata and defaults to unreviewed. ChatGPT uses the published catalogue to find assets without repeatedly enumerating the full repository. Re-run Index after syncing new assets or changing metadata.
 
 Recommended export names combine project, frame/asset label, output role and revision. They are suggestions only: indexing never renames, moves, overwrites or deletes files. Historical revision paths remain stable.
 
