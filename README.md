@@ -23,6 +23,8 @@ Job schema: pixel-art-job/v2. Each job has job_id, project, canvas (width, heigh
 
 Limits: 512x512 canvas, 60 frames, 10,000 operations per frame, 128 palette entries. No arbitrary code, imports, shell commands, or path parameters are accepted.
 
+Small-batch delivery rule: after each completed batch, ChatGPT must retrieve the actual preview PNG(s) from Projects using Base64 mode and embed the image(s) directly in its user-facing reply. Do not merely describe the result or substitute concept/reference images. If an image cannot be retrieved or embedded, state that limitation explicitly. Always inspect the rendered output before proposing the next revision.
+
 Workflow: ChatGPT writes a job JSON into Inbox/jobs. The phone runner fetches it, validates and renders, uploads preview.png, spritesheet.png, per-frame PNGs and optional animation.gif to Projects/<project>/revisions/<revision>, then publishes status in Inbox/status. ChatGPT reads the status and retrieves preview PNG using the GitHub connector's Base64 file mode for visual inspection, then creates a revision job.
 
 Security: no public tunnel or local server is required. The GitHub token stays on the phone. Gallery is currently public; do not put private artwork or secrets in it. The phone must be awake/networked and Termux running for automatic polling. Android battery optimisation may stop long-running processes; exempt Termux if needed.
