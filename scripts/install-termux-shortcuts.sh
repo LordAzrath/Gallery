@@ -32,13 +32,14 @@ write_widget "Help" help
 write_widget "Update" update
 write_widget "Run" run
 write_widget "Once" once
+write_widget "Index" index
+write_widget "Assets" assets
 write_widget "Test" test
 write_widget "Check" check
 write_widget "Status" status
 write_widget "Doctor" doctor
 write_widget "Shortcuts" shortcuts
 
-# Rebuild only our marked shell block; preserve unrelated user shell config.
 BASHRC="$HOME/.bashrc"
 TMP="$(mktemp)"
 if [ -f "$BASHRC" ]; then
@@ -72,9 +73,6 @@ Aster() {
 }
 aster() { Aster "$@"; }
 EOF
-
-# Preserve the established Aster aliases by deriving first-word commands
-# from its live registry instead of maintaining a fragile copied list.
 WORDS="$(node - "$HOME/Aster/scripts/aster-command-map.json" <<'NODE'
 const fs = require('node:fs');
 const map = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
@@ -95,9 +93,7 @@ while IFS= read -r word; do
 done <<EOF
 $WORDS
 EOF
-
-# EPD and Pixel Art Studio expose a stable common command vocabulary.
-for name in Help Update Pull Deps Run Start Once Validate Render Preview Test Tests Check Verify Lint Build Android Release Clean Status Version Doctor Diagnose Shortcuts Setup Stop Logs Log; do
+for name in Help Update Pull Deps Run Start Once Validate Render Preview Index Catalog Search Find-Asset Assets Asset Test Tests Check Verify Lint Build Android Release Clean Status Version Doctor Diagnose Shortcuts Setup Stop Logs Log; do
   lower="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')"
   printf '%s() { project_command %q "$@"; }\n' "$name" "$lower" >> "$TMP"
 done
@@ -105,7 +101,7 @@ cat >> "$TMP" <<'EOF'
 # <<< PROJECT-SCOPED COMMANDS <<<
 EOF
 mv "$TMP" "$BASHRC"
-echo "Installed Pixel Art Studio shell shortcuts and Termux:Widget entries."
+echo "Installed Pixel Art Studio V5 shell shortcuts and Termux:Widget entries."
 echo "The shared shell dispatcher recognises ~/Aster, ~/Eternal-Pixel-Dungeon and ~/pixel-art-engine."
 echo "Commands refuse to run outside a recognised project directory."
 echo "Apply changes with: source ~/.bashrc"
