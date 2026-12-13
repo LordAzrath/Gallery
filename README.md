@@ -1,37 +1,68 @@
-Pixel Art Engine V4
-===================
+# Pixel Art Engine V4
 
-Android/Termux pixel-art production with a GitHub inbox/outbox. The phone runner remains `pixel_art_v3.py` on `main`, backward-compatible with `pixel-art-job/v2` JSON jobs. V4 formalises and enforces the ChatGPT-side image attachment workflow so rendered exports are actually visible in the conversation.
+Android/Termux pixel-art production using a GitHub inbox/outbox and a deterministic Pillow renderer. The phone-side runner remains `pixel_art_v3.py`; V4 standardises the ChatGPT-side image-delivery process so the actual rendered exports appear as previews in the conversation.
 
-## Install / update
+## Canonical setup
 
-The permanent Termux checkout is `~/pixel-art-engine`. To update:
+- Repository: https://github.com/LordAzrath/Gallery
+- Permanent Termux checkout: `~/pixel-art-engine`
+- Active branch: `main`
+- Runner: `pixel_art_v3.py`
+- Job format: `pixel-art-job/v2` (backward compatible)
+- Poll interval: one second by default
 
-    cd ~/pixel-art-engine
-    git switch main
-    git pull --ff-only origin main
-    python pixel_art_v3.py
+Update and run:
 
-The runner polls every 1 second. Keep Termux running and exempt it from Android battery optimisation. Stop with Ctrl+C. Use `python pixel_art_v3.py --once` to process the current inbox once, `--validate job.json` to validate locally, or `--render job.json --output preview-output` to render locally.
+```bash
+cd ~/pixel-art-engine
+git switch main
+git pull --ff-only origin main
+python pixel_art_v3.py
+```
 
-## Three separate delivery checks
+Keep Termux running and exempt it from Android battery optimisation. Stop with Ctrl+C. Useful commands:
 
-1. **Local render:** Pillow creates and validates the PNG/GIF outputs.
-2. **GitHub verification:** each uploaded file is fetched back and SHA-256 compared before the job can be marked completed.
-3. **ChatGPT attachment:** the assistant fetches the exact preview bytes in Base64 mode, strips whitespace, and emits a data URL through the image-output channel. The tool result must contain an actual image item. A GitHub URL, text description, or successful upload alone is not an attachment.
+```bash
+python pixel_art_v3.py --once
+python pixel_art_v3.py --validate job.json
+python pixel_art_v3.py --render job.json --output preview-output
+python pixel_art_v3.py --poll-seconds 1
+```
 
-## Workflow
+## The V4 delivery model
 
-ChatGPT writes JSON to `Inbox/jobs/`. Termux polls once per second, validates and renders it, uploads to `Projects/<project-slug>/revisions/<revision>/`, and publishes `Inbox/status/<job_id>.json` only after all uploads verify.
+There are three separate success states:
 
-After completion, ChatGPT must:
-- fetch the exact `preview.png` as Base64 from GitHub;
-- remove all whitespace from Base64;
-- emit `image("data:image/png;base64," + cleanBase64)` through `functions.exec`;
-- verify the tool output includes a rendered image item;
-- include that image in the same user-facing response as the batch update.
+1. **Local render:** Pillow renders and validates the PNG/GIF on the phone.
+2. **GitHub verification:** the runner fetches each uploaded file back and compares SHA-256 before publishing a completed status.
+3. **ChatGPT image delivery:** the assistant emits the actual preview bytes through the conversation's image-output channel, and the user can see the preview.
 
-For GIFs use `data:image/gif;base64,`. If the image item does not appear, retry once and then be transparent; offer the exact GitHub file URL as a fallback. Never invent sandbox paths.
+The first two do not guarantee the third. A completed job, a GitHub URL, a filename, or a text description is not an image preview.
+
+## End-to-end workflow
+
+1. ChatGPT writes a validated job to `Inbox/jobs/`.
+2. Termux polls GitHub, validates and renders the job.
+3. The runner uploads outputs to `Projects/<project-slug>/revisions/<revision>/`.
+4. It reads each uploaded file back and verifies the bytes before publishing `Inbox/status/<job_id>.json`.
+5. ChatGPT waits for `state=completed`, confirms the expected revision files, and fetches the exact `preview.png`.
+6. ChatGPT emits the image itself using the preferred MCP preview route or the GitHub Base64 fallback below.
+7. ChatGPT verifies that the tool result contains an image item and includes the preview in the same reply as the batch summary.
+
+## Image delivery: reproducible instructions
+
+See [docs/CHATGPT-IMAGE-DELIVERY.md](docs/CHATGPT-IMAGE-DELIVERY.md) for the complete procedure, examples, troubleshooting and honesty requirements.
+
+Quick reference for the GitHub fallback:
+
+- Fetch the exact preview with GitHub `fetch_file` in Base64 mode.
+- Strip all whitespace from the returned Base64 string.
+- In `functions.exec`, call `image("data:image/png;base64," + cleanBase64)`.
+- For GIF, use `data:image/gif;base64,`.
+- Verify the tool output actually contains an image item. If not, retry once.
+- If the user still cannot see the image, do not claim success. Provide the exact GitHub file link as a fallback and explain the preview failed to appear.
+
+Never use an empty `AsyncImage` query or a GitHub HTML page as the image. Never print raw Base64 into the chat. Never invent a `sandbox:` path.
 
 ## Reliability guarantees
 
@@ -39,20 +70,14 @@ For GIFs use `data:image/gif;base64,`. If the image item does not appear, retry 
 - Preview and spritesheet dimensions are checked against the job canvas and frame count.
 - GIF frame count and format are checked.
 - Every uploaded file is fetched back from GitHub and SHA-256 compared byte-for-byte before the job can be marked complete.
-- A failed verification prevents a completed status from being published.
+- Failed verification prevents a completed status from being published.
 - Existing V2 job schema and folder layout remain compatible.
 - The runner never executes Python or shell from job files.
 
-## Controls
-
-- `--once`: process inbox once and exit.
-- `--poll-seconds 1`: explicit one-second polling (default).
-- `--validate FILE`: validate a local job.
-- `--render FILE --output DIR`: render a local job without GitHub.
-- Ctrl+C: graceful stop.
+## Renderer compatibility
 
 The V2-compatible renderer remains as `pixel_art_v2.py` because V3 reuses its job schema and drawing code. It is an internal compatibility module, not a separate engine installation.
 
 ## Security
 
-Keep the fine-grained GitHub token in `~/.config/pixel-art-studio/github.env` with owner-only permissions. Never put it in GitHub jobs, commits, logs, or prompts. Gallery is public: do not upload private material or secrets.
+Keep the fine-grained GitHub token in `~/.config/pixel-art-studio/github.env` with owner-only permissions. Never put it in jobs, commits, logs or prompts. Gallery is public: do not upload private material or secrets.
