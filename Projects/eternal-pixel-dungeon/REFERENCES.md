@@ -2,6 +2,10 @@
 
 This file records inspiration and technical sources for EPD's original visual identity. It is not a permission list. Study principles and implementation conventions; do not copy distinctive art, sprites, maps, UI or other protected expression.
 
+## Canonical brand identity
+
+The product name remains **Eternal Pixel Dungeon**. The current visual identity is the **Obsidian Reliquary**, with the core line **The depths remember.** Follow the game's canonical [brand guide](https://github.com/LordAzrath/Eternal-Pixel-Dungeon/blob/main/BRAND_GUIDE.md) and this project's [art direction](ART_DIRECTION.md). The Reliquary Sigil is an original descent-gate mark in dark stone, relic-gold and spectral teal. Its source render job is `Inbox/jobs/epd-brand-sigil-001.json`; verify its completed status and revision output before treating it as a finished master asset.
+
 ## Visual direction
 
 The canonical project art direction is [ART_DIRECTION.md](ART_DIRECTION.md). The intended progression is grounded dark fantasy at the beginning, growing more corrupted and supernatural with descent, boss victories and higher difficulty chapters.
