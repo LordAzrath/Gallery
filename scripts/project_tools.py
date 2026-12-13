@@ -131,12 +131,16 @@ def preflight(project_slug: str = "", root: Path = ROOT) -> list[str]:
                 with Image.open(path) as image:
                     image.verify()
                 with Image.open(path) as image:
-                    if image.width < 1 or image.height < 1:
-                        errors.append(f"ERROR: {path.relative_to(root)}: invalid dimensions")
+                    width, height = image.size
                     frames = int(getattr(image, "n_frames", 1))
+                    if width < 1 or height < 1:
+                        errors.append(f"ERROR: {path.relative_to(root)}: invalid dimensions")
                     if frames < 1: errors.append(f"ERROR: {path.relative_to(root)}: no frames")
-                    if image.format == "PNG" and image.mode not in {"RGBA", "LA", "P"}:
-                        warnings.append(f"WARN: {path.relative_to(root)}: no alpha-capable PNG mode")
+                    for frame_index in range(frames):
+                        image.seek(frame_index)
+                        image.load()
+                        if image.size != (width, height):
+                            errors.append(f"ERROR: {path.relative_to(root)}: frame {frame_index} dimensions differ")
             except Exception as exc:
                 errors.append(f"ERROR: {path.relative_to(root)}: unreadable image ({exc})")
     return errors + warnings + ([f"PASS: inspected {len(folders)} project(s)."] if not errors else [])
