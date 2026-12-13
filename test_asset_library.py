@@ -14,7 +14,8 @@ class AssetLibraryTests(unittest.TestCase):
         revision.mkdir(parents=True)
         (project / "source-2.json").write_text(json.dumps({
             "project": "Astral Phoenix Drake", "tags": ["creature", "fantasy"],
-            "palette": {"fire": "#FF4400", "gold": "#FFCC00"},\n            "metadata": {"status": "approved", "asset_type": "character"},
+            "palette": {"fire": "#FF4400", "gold": "#FFCC00"},
+            "metadata": {"status": "approved", "asset_type": "character"},
             "frames": [{"name": "idle", "layers": []}]
         }), "utf-8")
         Image.new("RGBA", (32, 32), (255, 0, 0, 255)).save(revision / "preview.png")
@@ -34,7 +35,9 @@ class AssetLibraryTests(unittest.TestCase):
         catalog = asset_library.build_catalog(self.root)
         found = asset_library.search_assets(catalog, "astral idle", role="frame")
         self.assertEqual(len(found), 1)
-        self.assertEqual(found[0]["role"], "frame")\n        dimension_match = asset_library.search_assets(catalog, "32x32", status="approved")\n        self.assertEqual(len(dimension_match), 2)
+        self.assertEqual(found[0]["role"], "frame")
+        dimension_match = asset_library.search_assets(catalog, "32x32", status="approved")
+        self.assertEqual(len(dimension_match), 2)
 
     def test_recommended_filename_is_safe_and_revision_aware(self):
         catalog = asset_library.build_catalog(self.root)
