@@ -8,6 +8,14 @@
       "last_revision": 1,
       "output": "Projects/v2-smoke-test/revisions/1",
       "updated_at": "2026-12-13T14:13:45Z"
+    },
+    {
+      "slug": "astral-phoenix-drake",
+      "name": "Astral Phoenix Drake",
+      "last_job": "astral-phoenix-drake-001",
+      "last_revision": 1,
+      "output": "Projects/astral-phoenix-drake/revisions/1",
+      "updated_at": "2026-12-13T14:19:01Z"
     }
   ],
   "note": "Updated by the Android runner as projects are rendered."
