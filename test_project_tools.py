@@ -21,7 +21,7 @@ class ProjectToolsTests(unittest.TestCase):
         self.assertTrue((folder / "revisions").is_dir())
         self.assertEqual(init_project("Test World", root=self.root), folder)
         with self.assertRaises(FileExistsError):
-            init_project("Different World", root=self.root)
+            init_project("Different World", slug="test-world", root=self.root)
 
     def test_reference_requires_http_url_and_appends(self):
         folder = init_project("Test World", root=self.root)
