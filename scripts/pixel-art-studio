@@ -102,7 +102,7 @@ EOF
     printf 'Git: '; git --version
     printf 'Branch: '; git branch --show-current
     printf 'Python: '; if command -v python >/dev/null 2>&1; then python --version; else echo MISSING; fi
-    printf 'Pillow: '; if python -c 'import PIL' >/dev/null 2>&1; then python -c 'import PIL; print(PIL.__version__)'; else echo MISSING; fi
+    printf 'Pillow: '; if command -v python >/dev/null 2>&1 && python -c 'import PIL' >/dev/null 2>&1; then python -c 'import PIL; print(PIL.__version__)'; else echo MISSING; fi
     printf 'Runner: '; [ -f pixel_art_v3.py ] && echo present || echo MISSING
     printf 'Config: '; [ -f config.json ] && echo present || echo MISSING
     TOKEN_FILE=$(credential_path)
