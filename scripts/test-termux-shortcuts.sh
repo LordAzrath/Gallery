@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-set -x
 REPO_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)"
 TEST_HOME="$(mktemp -d)"
 trap 'rm -rf "$TEST_HOME"' EXIT
@@ -32,7 +31,7 @@ done
 
 # Launch from the home directory, not the engine directory. The widget must
 # enter the canonical project checkout before invoking the dispatcher.
-widget_output="$(cd "$TEST_HOME" && printf '\n' | bash "$TEST_HOME/.shortcuts/Pixel Art Status")"
+widget_output="$(cd "$TEST_HOME" && printf '\n' | HOME="$TEST_HOME" bash "$TEST_HOME/.shortcuts/Pixel Art Status")"
 grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$widget_output"
 grep -Fq 'ARGS: <status>' <<< "$widget_output"
 
