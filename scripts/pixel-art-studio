@@ -178,7 +178,7 @@ EOF
     failed=0
     for label in Help Update Run Once Index Assets Preflight Test Check Status Doctor Shortcuts; do
       file="$SHORTCUT_DIR/Pixel Art $label"
-      if [ -f "$file" ] && grep -Fq 'cd "$ROOT"' "$file" && grep -Fq 'scripts/pixel-art-studio' "$file"; then
+      if [ -f "$file" ] && grep -Fq 'ROOT="$HOME/pixel-art-engine"' "$file" && grep -Fq 'cd "$ROOT"' "$file" && grep -Fq 'scripts/pixel-art-studio' "$file" && bash -n "$file"; then
         printf '[OK] Widget: Pixel Art %s\n' "$label"
       else
         printf '[MISSING/BROKEN] Widget: Pixel Art %s\n' "$label"
