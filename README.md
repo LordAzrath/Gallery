@@ -66,4 +66,4 @@ PNG/GIF outputs are decoded and checked before upload. The runner reads uploaded
 
 ## Compatibility
 
-V5 does not replace the phone renderer, job schema or inbox/outbox layout. pixel_art_v2.py remains an internal compatibility module.
+V6 does not replace the phone renderer, job schema or inbox/outbox layout. pixel_art_v2.py remains an internal compatibility module.
