@@ -60,7 +60,18 @@ def init_project(name: str, slug: str = "", description: str = "", root: Path = 
 def add_reference(slug: str, title: str, url: str, kind: str = "visual", notes: str = "", root: Path = ROOT):
     folder = root / "Projects" / slugify(slug)
     ref_file = folder / "REFERENCES.md"
-    if not ref_file.is_file(): raise FileNotFoundError(f"No project reference file: {ref_file}")
+    if not folder.is_dir(): raise FileNotFoundError(f"Project does not exist: {folder}")
+    if not ref_file.is_file():
+        project_meta = read_json(folder / "project.json", {})
+        project_name = project_meta.get("name") or folder.name.replace("-", " ").title()
+        ref_file.write_text(
+            f"# {project_name} — project references\n\n"
+            "Project-specific visual inspiration, technical sources and design decisions. "
+            "References are not permission to copy protected artwork.\n\n"
+            "## Visual direction\n\n_Add the project's goals and original interpretation._\n\n"
+            "## Reference log\n\n"
+            "| Added (UTC) | Type | Title | URL | Notes / intended use |\n"
+            "|---|---|---|---|---|\n", "utf-8")
     parsed = urlparse(url)
     if parsed.scheme not in {"https", "http"} or not parsed.netloc:
         raise ValueError("Reference URL must be an absolute HTTP(S) URL.")
