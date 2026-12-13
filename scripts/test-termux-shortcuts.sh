@@ -79,5 +79,7 @@ grep -Fq "PWD=$TEST_HOME/pixel-art-engine" <<< "$wrapper_out"
 grep -Fq "ARGS: <render> <sample.json>" <<< "$wrapper_out"
 wrapper_out="$(cd "$TEST_HOME/pixel-art-engine" && HOME="$TEST_HOME" "$TEST_HOME/prefix/bin/Update")"
 grep -Fq "ARGS: <update>" <<< "$wrapper_out"
+wrapper_out="$(cd "$TEST_HOME/pixel-art-engine" && HOME="$TEST_HOME" "$TEST_HOME/prefix/bin/Help")"
+grep -Fq "ARGS: <help>" <<< "$wrapper_out"
 
 echo "Pixel Art Termux shortcut integration tests passed."
