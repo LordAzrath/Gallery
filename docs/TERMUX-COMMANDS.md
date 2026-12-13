@@ -28,6 +28,11 @@ Refresh Termux:Widget after installation. The installer preserves shell content 
 | Search <terms> | Find-Asset | Search names, projects, tags, paths and palette values |
 | Assets | Asset-Library | Show catalogue totals and duplicate groups |
 | Asset <asset-id> | Show-Asset | Print one record as JSON |
+| New-Project --name ... | Project-New | Create project scaffold and REFERENCES.md |
+| Reference --project ... --title ... --url ... | References | Append a project reference |
+| Review <asset-id> <status> | Asset-Review | Set review status without changing source jobs |
+| Preflight [--project slug] | Audit | Validate project metadata and every image frame |
+| Export [--project slug] [--asset id] [--query text] | Package | Create a ZIP from catalogue assets |
 | Test | Tests | Run all discovered unit tests |
 | Check | Verify | Compile Python modules and run all tests |
 | Status | — | Show branch, worktree, runner, catalogue and config |
