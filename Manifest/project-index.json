@@ -16,6 +16,14 @@
       "last_revision": 1,
       "output": "Projects/astral-phoenix-drake/revisions/1",
       "updated_at": "2026-12-13T14:19:01Z"
+    },
+    {
+      "slug": "celestial-sanctuary-background",
+      "name": "Celestial Sanctuary Background",
+      "last_job": "celestial-sanctuary-background-001",
+      "last_revision": 1,
+      "output": "Projects/celestial-sanctuary-background/revisions/1",
+      "updated_at": "2026-12-13T14:23:26Z"
     }
   ],
   "note": "Updated by the Android runner as projects are rendered."
