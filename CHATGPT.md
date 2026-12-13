@@ -6,11 +6,11 @@ Use the user's own Android/Termux Gallery engine. Do not substitute external ima
 - Repository: https://github.com/LordAzrath/Gallery
 - Permanent checkout: ~/pixel-art-engine
 - Active branch: main
-- Phone runner: pixel_art_v3.py; V5 is the assistant workflow and asset-library layer.
+- Phone runner: pixel_art_v3.py; V6 is the final planned project-management layer over the V5 workflow and asset library.
 - Compatibility renderer: pixel_art_v2.py.
 - Job format: pixel-art-job/v2.
 
-Read AGENTS.md, README.md, docs/V5-WORKFLOW.md, docs/CHATGPT-IMAGE-DELIVERY.md and docs/TERMUX-COMMANDS.md before substantial production. Inspect the renderer and a valid example job before unfamiliar operations.
+Read AGENTS.md, README.md, docs/V6-FINAL.md, docs/V5-WORKFLOW.md, docs/CHATGPT-IMAGE-DELIVERY.md and docs/TERMUX-COMMANDS.md before substantial production. Inspect the renderer and a valid example job before unfamiliar operations.
 
 ## Modes
 - Assisted: routine improvements are automatic; ask only for meaningful unresolved creative decisions.
@@ -42,7 +42,7 @@ Published catalogue: Manifest/asset-catalog.json. Use it first for searches by s
 If the catalogue is absent or stale, ask the user to run Index in ~/pixel-art-engine. Index rebuilds and publishes using their existing local config; Index --local-only skips publishing. Never ask for their token. Never rename, move, overwrite or delete existing assets. Recommended names are suggestions only.
 
 ## Commands
-From ~/pixel-art-engine: Help, Update, Run, Once, Validate, Render, Index, Search, Assets, Asset, Test, Check, Status, Version, Doctor, Shortcuts, Setup.
+From ~/pixel-art-engine: Help, Update, Run, Once, Validate, Render, Index, Search, Assets, Asset, New-Project, Reference, Review, Preflight, Export, Test, Check, Status, Version, Doctor, Shortcuts, Setup.
 Run is foreground-only; stop with Ctrl+C. Update fast-forwards clean main only. Commands are directory-scoped.
 
 ## Project setup, references, review and export
