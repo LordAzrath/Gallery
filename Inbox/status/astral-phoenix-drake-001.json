@@ -1,0 +1,19 @@
+{
+  "schema": "pixel-art-status/v2",
+  "job_id": "astral-phoenix-drake-001",
+  "state": "completed",
+  "project": "Astral Phoenix Drake",
+  "revision": 1,
+  "output": "Projects/astral-phoenix-drake/revisions/1",
+  "render": {
+    "width": 128,
+    "height": 160,
+    "frames": 1,
+    "files": [
+      "frame-001-astral-drake.png",
+      "preview.png",
+      "spritesheet.png"
+    ]
+  },
+  "completed_at": "2026-12-13T14:19:01Z"
+}
