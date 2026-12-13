@@ -1,4 +1,4 @@
-# Pixel Art Studio V5 — Termux command and shortcut guide
+# Pixel Art Studio V6 Final — Termux command and shortcut guide
 
 V5 keeps the V4 directory-scoped command interface and adds a local asset library. Commands are prefix-free and selected by the current project directory.
 
@@ -38,6 +38,20 @@ Refresh Termux:Widget after installation. The installer preserves shell content 
 | Stop | — | Explain Ctrl+C |
 | Logs | Log | Explain foreground logging |
 
+## Project and reference examples
+
+~~~bash
+New-Project --name "My New Game" --slug my-new-game
+Reference --project my-new-game --title "Palette study" --url https://example.com/palette --type visual --notes "Warm/cool separation"
+Preflight --project my-new-game
+Review <asset-id> approved --note "Accepted for build"
+Index
+Search my-new-game --status approved
+Export --project my-new-game
+~~~
+
+Repository references live in `References/README.md`; project-specific references live in `Projects/<slug>/REFERENCES.md`. New project scaffolds include `project.json`, `REFERENCES.md` and `revisions/`.
+
 ## Asset library examples
 ~~~bash
 cd ~/pixel-art-engine
@@ -64,7 +78,7 @@ Recommended export names combine project, frame/asset label, output role and rev
 - Validate validates only; Render renders locally only.
 - Index requires the existing config/token file to publish; use --local-only without publishing credentials.
 - Search requires a built catalogue.
-- No command deletes or renames existing assets.
+- No command deletes or renames existing assets. Review status is stored separately from source jobs. Export copies selected files and never changes originals. Preflight is read-only.
 
 ## Termux:Widget shortcuts
 Pixel Art Help, Pixel Art Update, Pixel Art Run, Pixel Art Once, Pixel Art Index, Pixel Art Assets, Pixel Art Test, Pixel Art Check, Pixel Art Status, Pixel Art Doctor, Pixel Art Shortcuts.
