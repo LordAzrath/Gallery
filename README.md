@@ -1,6 +1,6 @@
-# Pixel Art Studio V5
+# Pixel Art Studio V6 Final
 
-Android/Termux pixel-art production using the Gallery GitHub inbox/outbox and deterministic Pillow renderer. V5 adds three operating modes, autonomous refinement capped at five renders per asset, opt-in image display, and a searchable asset library. The phone runtime remains pixel_art_v3.py; the job schema remains pixel-art-job/v2.
+Android/Termux pixel-art production using the Gallery GitHub inbox/outbox and deterministic Pillow renderer. V6 Final adds project scaffolding, project/repository references, asset review, image preflight and safe ZIP export. V5 workflow modes and the five-render cap remain intact. V6 preserves the V3 phone runner and V2 job schema., autonomous refinement capped at five renders per asset, opt-in image display, and a searchable asset library. The phone runtime remains pixel_art_v3.py; the job schema remains pixel-art-job/v2.
 
 ## Canonical setup
 
@@ -21,7 +21,7 @@ python pixel_art_v3.py
 
 Modes: Assisted, Autonomous (recommended), Experimental. Maximum five successful render iterations per requested asset, including the first. Inspect and compare actual outputs and keep the best candidate, not automatically the newest. Never display images unless the user explicitly asks to see them.
 
-See docs/V5-WORKFLOW.md for the production and asset-library specification.
+See docs/V6-FINAL.md for project setup, references, review, preflight and export. The production workflow remains documented in docs/V5-WORKFLOW.md.
 
 ## Asset library
 
@@ -35,7 +35,7 @@ Assets
 Asset <asset-id>
 ~~~
 
-The index is Manifest/asset-catalog.json. It records names, project/revision, tags, dimensions, palette, review status, iteration/mode, hashes, paths, recommended export names and duplicate groups. Indexing never renames, moves or deletes existing files. ChatGPT uses the published catalogue to find assets without repeatedly scanning the repository.
+The index is Manifest/asset-catalog.json. Reusable resources live in References/README.md; each project has its own REFERENCES.md. It records names, project/revision, tags, dimensions, palette, review status, iteration/mode, hashes, paths, recommended export names and duplicate groups. Indexing never renames, moves or deletes existing files. ChatGPT uses the published catalogue to find assets without repeatedly scanning the repository.
 
 ## Termux shortcuts
 
@@ -50,6 +50,15 @@ See docs/TERMUX-COMMANDS.md for the command/widget reference.
 ## Image delivery
 
 The V4 byte-delivery mechanism remains available only when the user explicitly requests a preview. Rendering, repository verification and visible conversation delivery are separate outcomes. See docs/CHATGPT-IMAGE-DELIVERY.md.
+
+## V6 project workflow
+
+- Create a project with `New-Project --name "My Game"`.
+- Add project-specific references with `Reference --project <slug> --title <title> --url <https-url>`.
+- Use `Review <asset-id> approved|draft|archived|unreviewed`, then `Index` to refresh catalogue status.
+- Run `Preflight` or `Preflight --project <slug>` before packaging.
+- Use `Export --project <slug>` or select asset IDs to create a ZIP under `Exports/`.
+- Repository-wide reference index: `References/README.md`; project-specific reference log: `Projects/<slug>/REFERENCES.md`.
 
 ## Reliability and security
 
