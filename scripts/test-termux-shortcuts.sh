@@ -4,7 +4,7 @@ REPO_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)"
 TEST_HOME="$(mktemp -d)"
 trap 'rm -rf "$TEST_HOME"' EXIT
 
-mkdir -p "$TEST_HOME/pixel-art-engine/scripts"
+mkdir -p "$TEST_HOME/pixel-art-engine/scripts" "$TEST_HOME/prefix/bin"
 cat > "$TEST_HOME/pixel-art-engine/scripts/pixel-art-studio" <<'EOF'
 #!/usr/bin/env sh
 printf 'PWD=%s\n' "$(pwd -P)"
