@@ -55,7 +55,7 @@ Quality review should consider readability at native scale, silhouette, shape la
 
 ## Asset library and catalogue
 
-The local asset library indexes image files under Projects/ and writes Manifest/asset-catalog.json. Each record includes a stable asset ID, display name, project, revision, output role, tags, asset type when supplied, exact path, recommended export name, file size, SHA-256, format, dimensions, frame count and source palette colours. The catalogue also groups exact duplicate files by SHA-256.
+The local asset library indexes image files under Projects/ and writes Manifest/asset-catalog.json. Each record includes a stable asset ID, display name, project, revision, output role, tags, asset type and review status when supplied, exact path, recommended export name, file size, SHA-256, format, dimensions, frame count and source palette colours. The catalogue also groups exact duplicate files by SHA-256.
 
 From ~/pixel-art-engine:
 
@@ -66,11 +66,12 @@ Search dragon
 Search blue --role preview
 Search phoenix --project astral-phoenix-drake
 Search creature --tag creature
+Search 32x32 --status approved
 Assets
 Asset <asset-id>
 ~~~
 
-Index uses the existing local GitHub config/token and verifies the published catalogue by reading it back. Index --local-only works without publishing credentials. Search uses the local catalogue; ChatGPT can query the published manifest. Re-run Index after syncing new assets or changing metadata.
+Index uses the existing local GitHub config/token and verifies the published catalogue by reading it back. Index --local-only works without publishing credentials. Optional review status can be draft, approved, archived or unreviewed; missing metadata defaults to unreviewed. Search also matches dimensions such as 32x32. Search uses the local catalogue; ChatGPT can query the published manifest. Re-run Index after syncing new assets or changing metadata.
 
 ### Naming and preservation
 
