@@ -35,3 +35,18 @@ Add vetted reusable references below. Project-specific sources belong in the ind
 ## Curated references
 
 _Add sources with a short note explaining their relevance._
+
+
+## Pixel-art reference board
+
+A curated visual study library with **100 positive examples** across four categories, arranged as five themes of five images each. **25 additional slots are deliberately reserved** for anti-examples, special mentions and future additions.
+
+- [Items](Pixel-Art/01-Items.md)
+- [Characters / Entities / Enemies](Pixel-Art/02-Characters-Entities-Enemies.md)
+- [Actual Terrain / Maps](Pixel-Art/03-Terrain-Maps.md)
+- [GUI / Misc / SFX](Pixel-Art/04-GUI-Misc-SFX.md)
+- [25 reserved slots](Pixel-Art/05-Reserved-Slots.md)
+
+### Image source and licensing
+
+The embedded PNGs are hosted by [Tiddybub/2d-assets](https://github.com/Tiddybub/2d-assets), a curated mirror of CC0 asset packs. The selected packs are by **Kenney** and are identified in that repository's catalogue and per-pack source notes. The gallery hotlinks the source images rather than duplicating binary files in this repository, keeping the reference section lightweight. Verify the original pack's source and licence before importing any art into a project.
