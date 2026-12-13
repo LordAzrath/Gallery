@@ -2,6 +2,7 @@ import json, tempfile, unittest, zipfile
 from pathlib import Path
 from PIL import Image
 from scripts.project_tools import init_project, add_reference, review_asset, preflight, export_assets
+from scripts.asset_library import build_catalog
 
 class ProjectToolsTests(unittest.TestCase):
     def setUp(self):
@@ -41,6 +42,8 @@ class ProjectToolsTests(unittest.TestCase):
         review_asset("abc123", "approved", "Looks good", root=self.root)
         review = json.loads((folder / "asset-review.json").read_text("utf-8"))
         self.assertEqual(review["assets"][relative]["status"], "approved")
+        indexed = build_catalog(self.root)
+        self.assertEqual(indexed["assets"][0]["status"], "approved")
         archive = export_assets(["abc123"], root=self.root)
         self.assertTrue(archive.is_file())
         with zipfile.ZipFile(archive) as zf:
