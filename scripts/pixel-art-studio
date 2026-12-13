@@ -125,7 +125,7 @@ EOF
     ;;
   check|verify)
     need_python
-    python -m py_compile pixel_art_v2.py pixel_art_v3.py scripts/asset_library.py scripts/project_tools.py test_v3.py test_asset_library.py test_project_tools.py
+    python -m py_compile pixel_art_v2.py pixel_art_v3.py scripts/asset_library.py scripts/project_tools.py test_v2.py test_v3.py test_asset_library.py test_project_tools.py
     python -m unittest discover -v
     ;;
   status)
@@ -168,6 +168,7 @@ EOF
 Pixel Art Studio shell commands:
 Help, Update, Pull, Run, Start, Once, Validate, Render, Preview,
 Index, Catalog, Search, Find-Asset, Assets, Asset,
+New-Project, Reference, Review, Preflight, Export,
 Test, Tests, Check, Verify, Status, Version, Doctor, Diagnose,
 Shortcuts, Setup, Stop, Logs.
 EOF
