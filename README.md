@@ -3,7 +3,7 @@ Pixel Art Studio V2
 
 Android-first deterministic pixel-art production with a GitHub cloud handoff. No MCP server, model API, or paid image-generation service is required.
 
-V2 polls Inbox/jobs from Termux, validates declarative jobs, renders pixel art with Pillow, exports PNGs/spritesheets/GIFs, uploads results and status, and keeps a local processed-job ledger. Job files are data only; the runner never executes supplied Python or shell.
+V2 polls Inbox/jobs from Termux, validates declarative jobs, renders pixel art with Pillow, exports PNGs/spritesheets/GIFs, uploads results and status, and uses the published status files as an idempotency ledger. Job files are data only; the runner never executes supplied Python or shell.
 
 Install in Termux:
 
