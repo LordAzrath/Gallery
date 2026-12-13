@@ -10,20 +10,20 @@
       "updated_at": "2026-12-13T14:13:45Z"
     },
     {
-      "slug": "astral-phoenix-drake",
-      "name": "Astral Phoenix Drake",
-      "last_job": "astral-phoenix-drake-001",
-      "last_revision": 1,
-      "output": "Projects/astral-phoenix-drake/revisions/1",
-      "updated_at": "2026-12-13T14:19:01Z"
-    },
-    {
       "slug": "celestial-sanctuary-background",
       "name": "Celestial Sanctuary Background",
       "last_job": "celestial-sanctuary-background-001",
       "last_revision": 1,
       "output": "Projects/celestial-sanctuary-background/revisions/1",
       "updated_at": "2026-12-13T14:23:26Z"
+    },
+    {
+      "slug": "astral-phoenix-drake",
+      "name": "Astral Phoenix Drake",
+      "last_job": "astral-phoenix-drake-rev2",
+      "last_revision": 2,
+      "output": "Projects/astral-phoenix-drake/revisions/2",
+      "updated_at": "2026-12-13T14:30:05Z"
     }
   ],
   "note": "Updated by the Android runner as projects are rendered."
