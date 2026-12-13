@@ -40,6 +40,51 @@ def verified_render_job(job, output_dir):
 core.GitHub.put_bytes = verified_put_bytes
 core.render_job = verified_render_job
 
+def process_queue_v3(gh, once=False):
+    # Retry transport failures without writing a terminal rejection status.
+    while True:
+        for item in gh.list_dir("Inbox/jobs"):
+            if item.get("type") != "file" or not item.get("name", "").endswith(".json"):
+                continue
+            name = item["name"]
+            try:
+                raw = gh.get_text("Inbox/jobs/" + name)
+                if not raw:
+                    continue
+                job = core.json.loads(raw)
+                jid = job.get("job_id", Path(name).stem)
+                existing = gh.get_text("Inbox/status/" + str(jid) + ".json")
+                if existing:
+                    try:
+                        if core.json.loads(existing).get("state") in {"completed", "rejected"}:
+                            continue
+                    except core.json.JSONDecodeError:
+                        pass
+                status = core.process_one(gh, job)
+                print("Completed", status["job_id"], "->", status["output"], flush=True)
+            except Exception as exc:
+                msg = str(exc).lower()
+                retryable = isinstance(exc, (core.urllib.error.URLError, TimeoutError, ConnectionError)) or any(
+                    marker in msg for marker in ("github api 5", "timed out", "temporary failure",
+                    "connection reset", "remote end closed", "rate limit", "remote verification failed",
+                    "remote checksum mismatch"))
+                if retryable:
+                    print("Temporary delivery issue; job will retry next poll:", name, exc,
+                          file=sys.stderr, flush=True)
+                    continue
+                jid = core.slugify(Path(name).stem)
+                status = {"schema":"pixel-art-status/v2","job_id":jid,"state":"rejected",
+                          "error":str(exc)[:1000],
+                          "completed_at":core.time.strftime("%Y-%m-%dT%H:%M:%SZ", core.time.gmtime())}
+                try:
+                    gh.put_json("Inbox/status/" + jid + ".json", status, "Pixel Art V3: rejected " + jid)
+                except Exception as write_exc:
+                    print("Could not publish rejection status:", write_exc, file=sys.stderr)
+                print("Rejected", name, ":", exc, file=sys.stderr, flush=True)
+        if once:
+            return
+        core.time.sleep(1)
+
 def main():
     parser = argparse.ArgumentParser(description='Pixel Art Studio V3')
     parser.add_argument('--once', action='store_true', help='process inbox once')
@@ -59,7 +104,7 @@ def main():
     cfg['poll_seconds'] = args.poll_seconds
     gh = core.GitHub(cfg)
     print('Pixel Art Studio V3 —', gh.repo, '— polling every 1 second', flush=True)
-    core.process_queue(gh, once=args.once)
+    process_queue_v3(gh, once=args.once)
 
 if __name__ == '__main__':
     try: main()
