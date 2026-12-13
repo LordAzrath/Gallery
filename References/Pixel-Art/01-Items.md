@@ -38,33 +38,33 @@ Twenty-five strong item and prop references, arranged as five visual themes. Stu
 
 ### 006 — Wooden box
 
-![Wooden box](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20(64px)/box.png)
+![Wooden box](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20%2864px)/box.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20(64px)/box.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20(64px))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20%2864px)/box.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20%2864px))
 
 ### 007 — Treasure box
 
-![Treasure box](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20(64px)/box_treasure.png)
+![Treasure box](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20%2864px)/box_treasure.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20(64px)/box_treasure.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20(64px))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20%2864px)/box_treasure.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20%2864px))
 
 ### 008 — Wide box
 
-![Wide box](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20(64px)/box_wide.png)
+![Wide box](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20%2864px)/box_wide.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20(64px)/box_wide.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20(64px))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20%2864px)/box_wide.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20%2864px))
 
 ### 009 — Hand cart
 
-![Hand cart](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20(64px)/cart.png)
+![Hand cart](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20%2864px)/cart.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20(64px)/cart.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20(64px))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20%2864px)/cart.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20%2864px))
 
 ### 010 — Horse cart
 
-![Horse cart](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20(64px)/cart_horse.png)
+![Horse cart](https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/block-pack/PNG/Default%20%2864px)/cart_horse.png)
 
-[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20(64px)/cart_horse.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20(64px))
+[Open original file](https://github.com/Tiddybub/2d-assets/blob/main/fantasy/block-pack/PNG/Default%20%2864px)/cart_horse.png) · [Source pack](https://github.com/Tiddybub/2d-assets/tree/main/fantasy/block-pack/PNG/Default%20%2864px))
 
 ## RPG inventory and world objects
 
