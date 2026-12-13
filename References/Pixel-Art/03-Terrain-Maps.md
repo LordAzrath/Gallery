@@ -94,7 +94,7 @@ Twenty-five terrain and map references across five themes. Prioritise tile adjac
 
 ### 015 — 1-bit tilemap
 
-![1-bit tilemap]%28https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/1-bit-pack/Tilemap/tileset_legacy.png%29
+![1-bit tilemap]%28https://raw.githubusercontent.com/Tiddybub/2d-assets/main/fantasy/1-bit-pack/Tilesheet/colored-transparent_packed.png%29
 
 [Open original file]%28https://github.com/Tiddybub/2d-assets/blob/main/fantasy/1-bit-pack/Tilemap/tileset_legacy.png%29 · [Source pack]%28https://github.com/Tiddybub/2d-assets/tree/main/fantasy/1-bit-pack/Tilemap%29
 
