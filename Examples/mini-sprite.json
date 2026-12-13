@@ -1,0 +1,22 @@
+{
+  "schema": "pixel-art-job/v2",
+  "job_id": "mini-sprite-example-001",
+  "project": "Mini Sprite Example",
+  "revision": 1,
+  "canvas": {"width": 24, "height": 24, "background": "#171923"},
+  "palette": {"bone": "#E8D9B5", "shadow": "#8A806F", "dark": "#252936"},
+  "frames": [{
+    "name": "idle",
+    "layers": [{
+      "name": "body",
+      "operations": [
+        {"op": "rect", "x1": 8, "y1": 5, "x2": 15, "y2": 12, "color": "$bone", "fill": true},
+        {"op": "rect", "x1": 7, "y1": 12, "x2": 16, "y2": 19, "color": "$shadow", "fill": true},
+        {"op": "line", "x1": 9, "y1": 20, "x2": 7, "y2": 22, "color": "$bone"},
+        {"op": "line", "x1": 14, "y1": 20, "x2": 16, "y2": 22, "color": "$bone"},
+        {"op": "pixel", "x": 10, "y": 8, "color": "$dark"},
+        {"op": "pixel", "x": 13, "y": 8, "color": "$dark"}
+      ]
+    }]
+  }]
+}
