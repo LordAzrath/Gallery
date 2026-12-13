@@ -1,0 +1,69 @@
+{
+  "schema": "pixel-art-job/v2",
+  "job_id": "v3-live-delivery-check-001",
+  "project": "V3 Live Delivery Check",
+  "revision": 1,
+  "canvas": {
+    "width": 32,
+    "height": 32,
+    "background": "#171923"
+  },
+  "palette": {
+    "bone": "#E8D9B5",
+    "shadow": "#8A806F",
+    "dark": "#252936",
+    "glow": "#B9A8D2"
+  },
+  "frames": [
+    {
+      "name": "verification",
+      "layers": [
+        {
+          "name": "test-mark",
+          "operations": [
+            {
+              "op": "rect",
+              "x1": 5,
+              "y1": 5,
+              "x2": 26,
+              "y2": 26,
+              "color": "#252936",
+              "fill": true
+            },
+            {
+              "op": "rect",
+              "x1": 9,
+              "y1": 9,
+              "x2": 22,
+              "y2": 22,
+              "color": "#E8D9B5",
+              "fill": true
+            },
+            {
+              "op": "line",
+              "x1": 9,
+              "y1": 16,
+              "x2": 14,
+              "y2": 21,
+              "color": "#8A806F"
+            },
+            {
+              "op": "line",
+              "x1": 14,
+              "y1": 21,
+              "x2": 23,
+              "y2": 10,
+              "color": "#B9A8D2"
+            },
+            {
+              "op": "pixel",
+              "x": 16,
+              "y": 16,
+              "color": "#171923"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
