@@ -1,10 +1,10 @@
-# Pixel Art Studio V5 — assistant and agent instructions
+# Pixel Art Studio V6 Final — assistant and agent instructions
 
 1. Prefer the user's own Gallery engine. No external image generators, paid APIs or unrelated services unless explicitly requested.
 2. Canonical checkout: ~/pixel-art-engine; repository: LordAzrath/Gallery; active branch: main.
-3. Phone runtime remains pixel_art_v3.py; pixel_art_v2.py is internal compatibility code. V5 is the assistant workflow and asset-library layer.
+3. Phone runtime remains pixel_art_v3.py; pixel_art_v2.py is internal compatibility code. V6 adds project tools without changing the runner or job schema.
 4. Job schema remains pixel-art-job/v2.
-5. Read CHATGPT.md, README.md, docs/V5-WORKFLOW.md, docs/CHATGPT-IMAGE-DELIVERY.md and docs/TERMUX-COMMANDS.md before substantial work.
+5. Read CHATGPT.md, README.md, docs/V6-FINAL.md, docs/V5-WORKFLOW.md, docs/CHATGPT-IMAGE-DELIVERY.md and docs/TERMUX-COMMANDS.md before substantial work.
 6. Respect Assisted, Autonomous or Experimental mode. Autonomous is the recommended default. Do not change an explicit selection.
 7. Hard limit: five successful render iterations per requested asset, including the initial render. Track per asset. No sixth render without explicit authorisation.
 8. Inspect actual pixels and compare each candidate against acceptance criteria. Keep the strongest candidate, not automatically the newest.
@@ -20,3 +20,8 @@
 18. Run is foreground-only and must not install dependencies or update code. Update fast-forwards clean main only. Stop runner with Ctrl+C.
 19. Commands are directory-scoped; never silently change directory or run against the wrong project.
 20. Keep tokens in the existing owner-only local credential file. Never put secrets in jobs, commits, logs, prompts or public repository files.
+21. Keep reusable technical sources in References/README.md and project-specific inspiration in Projects/<slug>/REFERENCES.md.
+22. Create new projects with project_tools.py; never overwrite existing metadata, revisions or source jobs.
+23. Review state is an overlay in asset-review.json; refresh the catalogue with Index.
+24. Run Preflight before export/delivery. Export creates a ZIP and must never modify source assets.
+25. Treat V6 as the final planned feature release; later work is maintenance-only unless a serious architectural limitation is demonstrated.

@@ -63,7 +63,14 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
     revision_match = re.search(r"/revisions/(\d+)/", relative)
     revision = int(revision_match.group(1)) if revision_match else None
     source = load_source(project_dir, revision) if revision is not None else {}
-    project_name = str(source.get("project") or project_slug.replace("-", " ").title())
+    project_meta = {}
+    try:
+        project_meta = json.loads((project_dir / "project.json").read_text("utf-8")) if (project_dir / "project.json").is_file() else {}
+    except (OSError, json.JSONDecodeError):
+        project_meta = {}
+    if not isinstance(project_meta, dict):
+        project_meta = {}
+    project_name = str(source.get("project") or project_meta.get("name") or project_slug.replace("-", " ").title())
     frame_name = frame_name_from_path(path)
     role = role_for(path)
     asset_label = frame_name or ("Animation" if role == "animation" else role.title())
@@ -95,6 +102,16 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
         "path": relative, "recommended_export_name": recommended_name,
         "bytes": path.stat().st_size, "sha256": digest, "palette": colors,
     }
+    review_path = project_dir / "asset-review.json"
+    try:
+        review_data = json.loads(review_path.read_text("utf-8")) if review_path.is_file() else {}
+        review = review_data.get("assets", {}).get(relative, {})
+        if isinstance(review, dict):
+            record["status"] = str(review.get("status") or record["status"]).lower()
+            record["review_note"] = str(review.get("note") or "")
+            record["reviewed_at"] = review.get("reviewed_at")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        record["review_warning"] = "Could not read asset-review.json"
     record.update(image_info(path))
     return record
 

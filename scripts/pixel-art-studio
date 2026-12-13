@@ -24,7 +24,7 @@ credential_path() {
 case "$COMMAND" in
   help|-h|--help)
     cat <<EOF
-Pixel Art Studio V5 — directory-scoped commands
+Pixel Art Studio V6 Final — directory-scoped commands
 
   Help                 Show this help
   Update / Pull        Fast-forward this checkout from origin/main
@@ -36,6 +36,11 @@ Pixel Art Studio V5 — directory-scoped commands
   Search <terms>       Search asset names, tags, projects, paths and palettes
   Assets               Show asset-library totals and duplicate groups
   Asset <asset-id>     Show one catalogue record
+  New-Project          Create a project scaffold and REFERENCES.md
+  Reference            Add a source to a project's REFERENCES.md
+  Review               Set draft/approved/archived/unreviewed status
+  Preflight            Check image integrity and project structure
+  Export               Package selected assets into a ZIP
   Test / Tests         Run all unit tests
   Check                Run tests and Python syntax validation
   Status               Show branch, worktree and key files
@@ -45,6 +50,7 @@ Pixel Art Studio V5 — directory-scoped commands
   Setup                Install or refresh project-scoped shortcuts
 
 Modes: Assisted, Autonomous, Experimental. Maximum five renders per asset.
+References: repository References/ plus Projects/<slug>/REFERENCES.md.
 Images are displayed only when the user explicitly asks to see them.
 Commands only run while the current directory is exactly:
   $ROOT
@@ -88,6 +94,26 @@ EOF
     need_python
     exec python scripts/asset_library.py stats "$@"
     ;;
+  new-project|project-new)
+    need_python
+    exec python scripts/project_tools.py new "$@"
+    ;;
+  reference|references)
+    need_python
+    exec python scripts/project_tools.py reference "$@"
+    ;;
+  review|asset-review)
+    need_python
+    exec python scripts/project_tools.py review "$@"
+    ;;
+  preflight|audit)
+    need_python
+    exec python scripts/project_tools.py preflight "$@"
+    ;;
+  export|package)
+    need_python
+    exec python scripts/project_tools.py export "$@"
+    ;;
   asset|show-asset)
     [ "$#" -ge 1 ] || { echo "Usage: Asset <asset-id>" >&2; exit 2; }
     need_python
@@ -99,16 +125,18 @@ EOF
     ;;
   check|verify)
     need_python
-    python -m py_compile pixel_art_v2.py pixel_art_v3.py scripts/asset_library.py test_v3.py test_asset_library.py
+    python -m py_compile pixel_art_v2.py pixel_art_v3.py scripts/asset_library.py scripts/project_tools.py test_v2.py test_v3.py test_asset_library.py test_project_tools.py
     python -m unittest discover -v
     ;;
   status)
-    printf 'Pixel Art Studio V5 workflow / V3 runner\n'
+    printf 'Pixel Art Studio V6 Final / V3 runner\n'
     printf 'Directory: %s\nBranch: ' "$ROOT"
     git branch --show-current
     git status --short --branch
     printf 'Runner: '; [ -f pixel_art_v3.py ] && echo present || echo MISSING
     printf 'Asset library: '; [ -f scripts/asset_library.py ] && echo present || echo MISSING
+    printf 'Project tools: '; [ -f scripts/project_tools.py ] && echo present || echo MISSING
+    printf 'Reference library: '; [ -f References/README.md ] && echo present || echo missing
     printf 'Catalogue: '; [ -f Manifest/asset-catalog.json ] && echo present || echo not-built
     printf 'Config: '; [ -f config.json ] && echo present || echo MISSING
     TOKEN_FILE=$(credential_path)
@@ -116,7 +144,7 @@ EOF
     if [ -f "$TOKEN_FILE" ]; then echo present; else echo missing; fi
     ;;
   version)
-    printf 'Pixel Art Studio workflow: V5\nPhone runtime: V3 (pixel_art_v3.py)\nJob schema: pixel-art-job/v2\nIteration cap: 5 renders per asset\nImage display: explicit request only\nCommit: '
+    printf 'Pixel Art Studio workflow: V6 Final\nPhone runtime: V3 (pixel_art_v3.py)\nJob schema: pixel-art-job/v2\nIteration cap: 5 renders per asset\nImage display: explicit request only\nCommit: '
     git rev-parse --short HEAD
     ;;
   doctor|diagnose)
@@ -140,12 +168,13 @@ EOF
 Pixel Art Studio shell commands:
 Help, Update, Pull, Run, Start, Once, Validate, Render, Preview,
 Index, Catalog, Search, Find-Asset, Assets, Asset,
+New-Project, Reference, Review, Preflight, Export,
 Test, Tests, Check, Verify, Status, Version, Doctor, Diagnose,
 Shortcuts, Setup, Stop, Logs.
 EOF
     ;;
   setup|install-shortcuts)
-    exec sh "$ROOT/scripts/install-termux-shortcuts.sh"
+    exec bash "$ROOT/scripts/install-termux-shortcuts.sh"
     ;;
   stop)
     echo "Run is a foreground process. Press Ctrl+C in its Termux session to stop it."
