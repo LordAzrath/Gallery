@@ -25,7 +25,7 @@ PANewProject --name "My Game" --slug my-game
 - `PA <command>` is its short alias.
 - Bare `Pixel`, `PixelArt` or `PA` changes the current shell directory to `~/pixel-art-engine`.
 - `PAHelp`, `PAUpdate`, `PARun`, etc. are explicit command shortcuts.
-- These wrappers resolve the canonical checkout, enter it in a subshell, and invoke the engine dispatcher. They do not change the user's interactive working directory.
+- `Pixel`, `PixelArt` and `PA` change the current shell into the canonical checkout before dispatch, so the directory remains open afterwards. The named `PA...` helper shortcuts dispatch in a subshell.
 - Older unprefixed commands remain project-directory-scoped to avoid collisions with Aster and other Termux projects.
 
 ## Install or refresh
@@ -165,7 +165,7 @@ Index scans image files under Projects, reads source-job metadata where availabl
 - Index requires the existing config/token file to publish; use --local-only without publishing credentials.
 - Search requires a built catalogue.
 - No command deletes or renames existing assets. Review status is stored separately from source jobs. Export copies selected files and never changes originals. Preflight is read-only.
-- Global shell wrappers use a subshell, so your current directory is unchanged after a command finishes.
+- `Pixel`, `PixelArt` and `PA` change the current shell into the project directory before dispatch. The named `PA...` helper shortcuts use a subshell.
 - Legacy unprefixed aliases still depend on being inside their owning project directory; use `PixelArt` / `PA` to avoid ambiguity.
 
 ## Troubleshooting
