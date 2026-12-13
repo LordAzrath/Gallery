@@ -15,7 +15,7 @@ Install in Termux:
 
 Setup asks for a fine-grained GitHub token scoped only to LordAzrath/Gallery with Contents read/write. It is stored in ~/.config/pixel-art-studio/github.env with owner-only permissions. Never commit or share it.
 
-Start continuous polling with bash run.sh. Process the current queue once with python pixel_art_v2.py --once. Run offline tests with python -m unittest -v test_v2.
+Start continuous polling with bash run.sh (polls every 2 seconds by default; config.json can set poll_seconds to 1 or 2). Process the current queue once with python pixel_art_v2.py --once. Run offline tests with python -m unittest -v test_v2.
 
 Repository layout: Inbox/jobs contains ChatGPT-created JSON jobs; Inbox/status contains phone runner reports; Projects contains source jobs and exported images; Manifest contains the project index.
 
