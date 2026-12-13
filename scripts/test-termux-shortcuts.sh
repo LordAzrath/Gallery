@@ -12,6 +12,7 @@ printf 'ARGS:'
 for arg in "$@"; do printf ' <%s>' "$arg"; done
 printf '\n'
 EOF
+cp "$REPO_ROOT/scripts/project-shortcut-dispatch.sh" "$TEST_HOME/pixel-art-engine/scripts/project-shortcut-dispatch.sh"
 chmod +x "$TEST_HOME/pixel-art-engine/scripts/pixel-art-studio"
 : > "$TEST_HOME/pixel-art-engine/pixel_art_v3.py"
 cat > "$TEST_HOME/.bashrc" <<'EOF'
