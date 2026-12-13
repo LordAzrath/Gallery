@@ -69,6 +69,8 @@ class GitHub:
     def put_bytes(self, path, data, message):
         q = urllib.parse.quote(path, safe="/")
         current = self.request("GET", "/repos/" + self.repo + "/contents/" + q)
+        if immutable_write_is_noop(current, path, data):
+            return
         body = {"message": message, "content": base64.b64encode(data).decode("ascii")}
         if current and current.get("sha"):
             body["sha"] = current["sha"]
@@ -80,6 +82,36 @@ class GitHub:
         q = urllib.parse.quote(path, safe="/")
         data = self.request("GET", "/repos/" + self.repo + "/contents/" + q)
         return data if isinstance(data, list) else []
+
+IMMUTABLE_PROJECT_PATH = re.compile(
+    r"^Projects/[a-z0-9-]+/(?:revisions/[1-9][0-9]*/[^/]+|source-[1-9][0-9]*\.json)$"
+)
+
+def is_immutable_project_path(path):
+    """Return true for revision outputs and source jobs, which must never be replaced."""
+    return bool(IMMUTABLE_PROJECT_PATH.fullmatch(str(path)))
+
+def immutable_write_is_noop(current, path, data):
+    """Allow an identical retry, but fail closed if an immutable target differs."""
+    if not is_immutable_project_path(path) or not current or not current.get("sha"):
+        return False
+    encoded = current.get("content")
+    if not encoded or current.get("encoding") != "base64":
+        raise JobError("Cannot verify existing immutable project file; refusing to overwrite: " + path)
+    existing = base64.b64decode(re.sub(r"\s+", "", encoded))
+    if existing == data:
+        return True
+    raise JobError("Refusing to overwrite existing immutable project file: " + path)
+
+def preflight_immutable_targets(gh, targets):
+    """Check every immutable destination before the first revision upload."""
+    for path, data in targets:
+        if not is_immutable_project_path(path):
+            continue
+        q = urllib.parse.quote(path, safe="/")
+        current = gh.request("GET", "/repos/" + gh.repo + "/contents/" + q)
+        immutable_write_is_noop(current, path, data)
+
 
 def resolve_color(value, palette):
     if isinstance(value, str) and value.startswith("$"):
@@ -236,14 +268,17 @@ def process_one(gh, job):
     revision = job.get("revision", 1)
     if type(revision) is not int or not (1 <= revision <= 999999):
         raise JobError("revision must be an integer from 1 to 999999")
-    local = ROOT / "work" / jid
+    fingerprint = hashlib.sha256(json.dumps(job, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:12]
+    local = ROOT / "work" / (jid + "-" + fingerprint)
     result = render_job(job, local)
     base = "Projects/" + project_slug + "/revisions/" + str(revision)
-    for file in sorted(local.iterdir()):
-        gh.put_bytes(base + "/" + file.name, file.read_bytes(), "Pixel Art V2: " + jid + " " + file.name)
-    gh.put_bytes("Projects/" + project_slug + "/source-" + str(revision) + ".json",
-                 (json.dumps(job, indent=2, ensure_ascii=False) + "\n").encode(),
-                 "Pixel Art V2: save source job " + jid)
+    outputs = [(base + "/" + file.name, file.read_bytes()) for file in sorted(local.iterdir()) if file.is_file()]
+    source_path = "Projects/" + project_slug + "/source-" + str(revision) + ".json"
+    source_data = (json.dumps(job, indent=2, ensure_ascii=False) + "\n").encode()
+    preflight_immutable_targets(gh, outputs + [(source_path, source_data)])
+    for path, data in outputs:
+        gh.put_bytes(path, data, "Pixel Art V2: " + jid + " " + Path(path).name)
+    gh.put_bytes(source_path, source_data, "Pixel Art V2: save source job " + jid)
     status = {"schema":"pixel-art-status/v2","job_id":jid,"state":"completed",
               "project":job["project"],"revision":revision,"output":base,"render":result,
               "completed_at":time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
