@@ -90,7 +90,8 @@ def build_asset_record(path: Path, project_dir: Path, project_slug: str, root: P
     record = {
         "asset_id": asset_id, "name": f"{project_name} — {asset_label}",
         "project": project_name, "project_slug": project_slug, "revision": revision,
-        "role": role, "asset_type": asset_type or None, "status": status,\n        "iteration": iteration, "mode": mode or None, "tags": sorted(tags),
+        "role": role, "asset_type": asset_type or None, "status": status,
+        "iteration": iteration, "mode": mode or None, "tags": sorted(tags),
         "path": relative, "recommended_export_name": recommended_name,
         "bytes": path.stat().st_size, "sha256": digest, "palette": colors,
     }
