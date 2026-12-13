@@ -15,7 +15,7 @@ class AssetLibraryTests(unittest.TestCase):
         (project / "source-2.json").write_text(json.dumps({
             "project": "Astral Phoenix Drake", "tags": ["creature", "fantasy"],
             "palette": {"fire": "#FF4400", "gold": "#FFCC00"},
-            "metadata": {"status": "approved", "asset_type": "character"},
+            "metadata": {"status": "approved", "asset_type": "character", "iteration": 2, "mode": "autonomous"},
             "frames": [{"name": "idle", "layers": []}]
         }), "utf-8")
         Image.new("RGBA", (32, 32), (255, 0, 0, 255)).save(revision / "preview.png")
@@ -30,6 +30,8 @@ class AssetLibraryTests(unittest.TestCase):
         self.assertEqual(catalog["project_count"], 1)
         self.assertEqual(catalog["duplicate_groups"], 1)
         self.assertEqual(catalog["assets"][0]["width"], 32)
+        self.assertEqual(catalog["assets"][0]["iteration"], 2)
+        self.assertEqual(catalog["assets"][0]["mode"], "autonomous")
 
     def test_search_matches_multiple_terms_and_filters(self):
         catalog = asset_library.build_catalog(self.root)
